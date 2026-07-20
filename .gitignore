@@ -1,0 +1,37 @@
+# Unrelated local study folders
+/ruankao-architect-calendar/
+/tmp/
+/本地单词本/
+
+# Secrets
+**/.env
+!**/.env.example
+
+# JavaScript / React
+**/node_modules/
+**/dist/
+**/*.tsbuildinfo
+/ruankao-question-bank/frontend/vite.config.js
+/ruankao-question-bank/frontend/vite.config.d.ts
+
+# Go runtime output
+**/bin/
+**/tmp/
+**/*.exe
+
+# Generated OCR and preview output
+/ruankao-question-bank/data/ocr/
+/ruankao-question-bank/data/ocr-windows/
+/ruankao-question-bank/data/text/
+/ruankao-question-bank/data/text-index.json
+/ruankao-question-bank/data/extraction-summary.json
+/ruankao-question-bank/data/build-summary.json
+/ruankao-question-bank/output/
+**/__pycache__/
+**/*.pyc
+
+# Editor and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

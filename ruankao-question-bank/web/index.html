@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>系统架构设计师题库</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080b10;
+      --header: #0b0e13;
+      --surface: #101622;
+      --surface-2: #151d2b;
+      --surface-3: #1b2535;
+      --line: #293448;
+      --line-strong: #3a4960;
+      --text: #f3f6fa;
+      --text-soft: #d2d9e4;
+      --muted: #8c98ab;
+      --accent: #70d6ee;
+      --accent-strong: #25a9cb;
+      --accent-soft: #143442;
+      --violet: #9b83ee;
+      --memory: #efaa55;
+      --memory-soft: #332719;
+      --danger: #ef7b7b;
+      --danger-soft: #351d24;
+      --success: #6bd49a;
+      --success-soft: #173328;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #edf1f5;
+      --header: #ffffff;
+      --surface: #ffffff;
+      --surface-2: #f5f7fa;
+      --surface-3: #e9eef4;
+      --line: #d4dce5;
+      --line-strong: #b8c4d1;
+      --text: #17202b;
+      --text-soft: #384555;
+      --muted: #687688;
+      --accent: #087f9d;
+      --accent-strong: #07677f;
+      --accent-soft: #e1f2f6;
+      --violet: #765dc7;
+      --memory: #9a5a0a;
+      --memory-soft: #fff1dd;
+      --danger: #af3d4d;
+      --danger-soft: #fbe9ec;
+      --success: #24734d;
+      --success-soft: #e5f4eb;
+      --shadow: 0 14px 36px rgba(34, 47, 62, 0.1);
+    }
+
+    * { box-sizing: border-box; }
+    html { min-width: 320px; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      letter-spacing: 0;
+    }
+
+    button, select, input { font: inherit; letter-spacing: 0; }
+    button { cursor: pointer; }
+    button:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      min-height: 72px;
+      display: grid;
+      grid-template-columns: minmax(210px, 1fr) auto minmax(210px, 1fr);
+      align-items: center;
+      gap: 24px;
+      padding: 0 28px;
+      border-bottom: 1px solid var(--line);
+      background: var(--header);
+    }
+
+    .brand { min-width: 0; }
+    .brand h1 { margin: 0; font-size: 17px; line-height: 1.25; font-weight: 760; }
+    .brand p { margin: 4px 0 0; color: var(--muted); font-size: 10px; font-weight: 700; }
+
+    .main-nav { display: flex; align-items: stretch; height: 72px; }
+    .nav-button {
+      position: relative;
+      min-width: 92px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 680;
+    }
+    .nav-button:hover, .nav-button.active { color: var(--accent); }
+    .nav-button.active::after {
+      content: "";
+      position: absolute;
+      right: 28px;
+      bottom: 0;
+      left: 28px;
+      height: 3px;
+      background: var(--accent);
+    }
+
+    .header-tools { display: flex; align-items: center; justify-content: flex-end; gap: 18px; }
+    .header-stats { display: flex; gap: 18px; }
+    .stat { min-width: 48px; text-align: right; }
+    .stat strong { display: block; font-size: 15px; line-height: 1.2; }
+    .stat span { color: var(--muted); font-size: 10px; }
+
+    .icon-button {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1;
+    }
+    .icon-button:hover { border-color: var(--line-strong); color: var(--text); }
+    .icon-button.active { color: var(--memory); border-color: var(--memory); background: var(--memory-soft); }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 232px minmax(0, 820px) 224px;
+      justify-content: center;
+      gap: 24px;
+      width: min(100%, 1370px);
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .sidebar, .session-panel { align-self: start; position: sticky; top: 96px; }
+
+    .filter-section {
+      padding: 0 0 20px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .filter-section:last-child { border-bottom: 0; }
+    .filter-title {
+      margin: 0 0 11px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 760;
+      text-transform: uppercase;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--surface);
+    }
+    .segmented button {
+      min-height: 34px;
+      border: 0;
+      border-radius: 5px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .segmented button.active { background: var(--surface-3); color: var(--text); font-weight: 700; }
+
+    .field { display: grid; gap: 7px; margin-top: 13px; }
+    .field label { color: var(--muted); font-size: 12px; }
+    .field select, .search-input, .mobile-filter select {
+      width: 100%;
+      min-height: 40px;
+      padding: 0 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+    }
+    .check-row { display: flex; align-items: center; gap: 9px; min-height: 39px; font-size: 13px; }
+    .check-row input { width: 17px; height: 17px; accent-color: var(--accent-strong); }
+
+    .question-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .topic-banner {
+      position: relative;
+      min-height: 154px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 24px 28px;
+      border-bottom: 1px solid var(--line);
+      background: #101c2c;
+    }
+    :root[data-theme="light"] .topic-banner { background: #dce9f2; }
+    .topic-banner::before, .topic-banner::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      background: var(--line-strong);
+      opacity: 0.42;
+    }
+    .topic-banner::before { top: 28px; right: 128px; width: 72px; height: 1px; }
+    .topic-banner::after { top: 28px; right: 128px; width: 1px; height: 72px; }
+    .banner-copy { min-width: 0; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 15px;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 780;
+    }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .topic-title { margin: 0; font-size: 29px; line-height: 1.2; font-weight: 800; }
+    .topic-subtitle { margin: 8px 0 0; color: var(--text-soft); font-size: 13px; line-height: 1.45; }
+    .banner-count { flex: 0 0 auto; text-align: right; }
+    .banner-count span { display: block; color: var(--muted); font-size: 10px; }
+    .banner-count strong { display: block; margin-top: 5px; color: var(--accent); font-size: 19px; }
+
+    .question-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 60px;
+      padding: 11px 28px;
+      border-bottom: 1px solid var(--line);
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 7px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 25px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: var(--surface-3);
+      color: var(--text-soft);
+      font-size: 11px;
+      font-weight: 680;
+    }
+    .badge.memory { background: var(--memory-soft); color: var(--memory); }
+    .badge.verified { background: var(--accent-soft); color: var(--accent); }
+
+    .question-body { padding: 27px 28px 16px; }
+    .section-label {
+      margin: 0 0 15px;
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .question-number { margin: 0 0 12px; color: var(--muted); font-size: 12px; font-weight: 690; }
+    .question-stem { margin: 0; font-size: 18px; line-height: 1.75; font-weight: 580; white-space: pre-wrap; }
+
+    .options { display: grid; gap: 10px; padding: 8px 28px 27px; }
+    .option {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 58px;
+      padding: 10px 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--text-soft);
+      text-align: left;
+      line-height: 1.55;
+    }
+    .option:hover { border-color: var(--accent-strong); background: var(--surface-2); color: var(--text); }
+    .option.selected { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
+    .option.correct { border-color: var(--success); background: var(--success-soft); color: var(--text); }
+    .option.wrong { border-color: var(--danger); background: var(--danger-soft); color: var(--text); }
+    .option-key {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      color: var(--accent);
+      font-weight: 790;
+    }
+    .option.correct .option-key { color: var(--success); }
+    .option.wrong .option-key { color: var(--danger); }
+
+    .memory-note {
+      margin: 0 28px 24px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--memory);
+      background: var(--memory-soft);
+      color: var(--memory);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .answer-panel {
+      display: none;
+      padding: 25px 28px 28px;
+      border-top: 1px solid var(--line);
+      background: var(--surface-2);
+    }
+    .answer-panel.visible { display: block; }
+    .answer-summary {
+      padding: 15px 17px;
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+    }
+    .answer-result { margin: 0; font-size: 16px; font-weight: 780; }
+    .answer-result.correct-text { color: var(--success); }
+    .answer-result.wrong-text { color: var(--danger); }
+    .analysis-title { margin: 22px 0 9px; color: var(--accent); font-size: 10px; font-weight: 800; }
+    .analysis { margin: 0; color: var(--text-soft); font-size: 14px; line-height: 1.78; white-space: pre-wrap; }
+    .source {
+      margin: 20px 0 0;
+      padding-top: 15px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .card-progress {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) 44px;
+      align-items: center;
+      gap: 18px;
+      min-height: 84px;
+      padding: 16px 28px;
+      border-top: 1px solid var(--line);
+    }
+    .nav-square {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--surface-2);
+      color: var(--accent);
+      font-size: 21px;
+    }
+    .nav-square:disabled { cursor: not-allowed; opacity: 0.34; }
+    .progress-head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 9px; font-size: 11px; }
+    .progress-head strong { overflow: hidden; color: var(--text-soft); text-overflow: ellipsis; white-space: nowrap; }
+    .progress-head span { flex: 0 0 auto; color: var(--muted); }
+    .progress-track { overflow: hidden; height: 6px; border-radius: 3px; background: var(--surface-3); }
+    .progress-fill { width: 0; height: 100%; background: var(--accent); transition: width 180ms ease; }
+
+    .question-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 14px 28px 20px;
+      background: var(--surface);
+    }
+    .button {
+      min-height: 46px;
+      padding: 0 16px;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+    }
+    .button.primary { border-color: var(--accent-strong); background: var(--accent-strong); color: #041017; }
+    :root[data-theme="light"] .button.primary { color: #fff; }
+    .button:disabled { cursor: not-allowed; opacity: 0.42; }
+    .button.primary:disabled {
+      border-color: var(--line);
+      background: var(--surface-3);
+      color: var(--muted);
+      opacity: 1;
+    }
+
+    .rating-actions { display: none; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .rating-actions.visible { display: grid; }
+    .rating-button {
+      min-height: 52px;
+      padding: 6px 8px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 750;
+    }
+    .rating-button span { display: block; margin-bottom: 2px; font-size: 10px; font-weight: 620; opacity: 0.8; }
+    .rating-button.again { background: #a9444b; }
+    .rating-button.hard { background: #b46c16; }
+    .rating-button.good { background: #23845b; }
+    .rating-button.easy { background: #276da8; }
+
+    .session-panel h2 { margin: 0 0 13px; font-size: 13px; }
+    .mini-list { display: grid; gap: 10px; margin-top: 20px; }
+    .mini-row { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; }
+    .mini-row span { color: var(--muted); }
+    .question-map { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 18px; }
+    .map-dot {
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 10px;
+    }
+    .map-dot.current { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .map-dot.answered { color: var(--success); border-color: var(--success); }
+
+    .mobile-filter { display: none; }
+    .empty-state { min-height: 280px; }
+
+    @media (max-width: 1110px) {
+      .app-shell { grid-template-columns: 220px minmax(0, 780px); }
+      .session-panel { display: none; }
+      .app-header { grid-template-columns: minmax(190px, 1fr) auto minmax(190px, 1fr); }
+      .header-stats .stat:nth-child(2) { display: none; }
+    }
+
+    @media (max-width: 760px) {
+      .app-header {
+        min-height: 62px;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 12px;
+        padding: 8px 13px;
+      }
+      .brand h1 { font-size: 15px; }
+      .brand p, .main-nav, .header-stats .stat:not(:first-child) { display: none; }
+      .header-tools { gap: 10px; }
+      .header-stats { gap: 0; }
+      .stat { min-width: 45px; }
+      .app-shell { display: block; padding: 10px 9px 116px; }
+      .sidebar { display: none; }
+      .mobile-filter { display: flex; gap: 8px; margin-bottom: 9px; }
+      .mobile-filter select { min-width: 0; flex: 1; min-height: 38px; font-size: 12px; }
+      .question-card { box-shadow: none; }
+      .topic-banner { min-height: 132px; padding: 20px 17px; }
+      .topic-banner::before, .topic-banner::after { display: none; }
+      .eyebrow { margin-bottom: 12px; }
+      .topic-title { font-size: 23px; }
+      .topic-subtitle { max-width: 240px; font-size: 12px; }
+      .banner-count strong { font-size: 17px; }
+      .question-meta { min-height: 55px; padding: 9px 13px; }
+      .badges .badge:nth-child(2), .badges .badge:nth-child(4) { display: none; }
+      .question-body { padding: 23px 17px 14px; }
+      .question-stem { font-size: 16px; line-height: 1.72; }
+      .options { padding: 7px 13px 22px; }
+      .option { grid-template-columns: 32px minmax(0, 1fr); min-height: 58px; padding: 10px 11px; font-size: 14px; }
+      .memory-note { margin: 0 17px 20px; }
+      .answer-panel { padding: 22px 17px 24px; }
+      .analysis { font-size: 13px; }
+      .card-progress { grid-template-columns: 42px minmax(0, 1fr) 42px; gap: 12px; padding: 14px 13px; }
+      .nav-square { width: 42px; height: 42px; }
+      .question-actions {
+        position: fixed;
+        z-index: 18;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        padding: 9px max(10px, env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+        border-top: 1px solid var(--line);
+        background: var(--header);
+        box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.32);
+      }
+      .rating-actions { gap: 5px; }
+      .rating-button { min-width: 0; min-height: 56px; padding: 5px 3px; font-size: 11px; }
+      .rating-button span { font-size: 9px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <h1>系统架构设计师题库</h1>
+      <p>SYSTEM ARCHITECT · LOCAL QUESTION BANK</p>
+    </div>
+    <nav class="main-nav" aria-label="主导航">
+      <button class="nav-button active" type="button">练习</button>
+      <button class="nav-button" type="button">题库</button>
+      <button class="nav-button" type="button">错题</button>
+      <button class="nav-button" type="button">收藏</button>
+    </nav>
+    <div class="header-tools">
+      <div class="header-stats" aria-label="学习统计">
+        <div class="stat"><strong id="answeredCount">0</strong><span>已答</span></div>
+        <div class="stat"><strong id="accuracy">--</strong><span>正确率</span></div>
+        <div class="stat"><strong id="favoriteCount">0</strong><span>收藏</span></div>
+      </div>
+      <button id="themeButton" class="icon-button" type="button" title="切换明暗主题" aria-label="切换明暗主题">☀</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="题库筛选">
+      <section class="filter-section">
+        <div class="segmented" aria-label="学习模式">
+          <button class="active" type="button">顺序练习</button>
+          <button type="button">题库浏览</button>
+        </div>
+      </section>
+      <section class="filter-section">
+        <h2 class="filter-title">筛选</h2>
+        <div class="field">
+          <label for="yearFilter">考试年份</label>
+          <select id="yearFilter"><option value="all">全部年份</option></select>
+        </div>
+        <div class="field">
+          <label for="subjectFilter">考试科目</label>
+          <select id="subjectFilter">
+            <option value="all">全部科目</option>
+            <option value="综合知识">综合知识</option>
+          </select>
+        </div>
+        <label class="check-row"><input id="memoryOnly" type="checkbox">只看回忆真题</label>
+        <label class="check-row"><input id="favoriteOnly" type="checkbox">只看收藏题</label>
+      </section>
+      <section class="filter-section">
+        <h2 class="filter-title">题目搜索</h2>
+        <input id="searchInput" class="search-input" type="search" placeholder="关键词、知识点">
+      </section>
+    </aside>
+
+    <main>
+      <div class="mobile-filter" aria-label="移动端筛选">
+        <select id="mobileYear" aria-label="考试年份"><option value="all">全部年份</option></select>
+        <select id="mobileSource" aria-label="来源类型">
+          <option value="all">全部真题</option>
+          <option value="memory">回忆真题</option>
+        </select>
+      </div>
+
+      <article class="question-card" aria-live="polite">
+        <header class="topic-banner">
+          <div class="banner-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span><span id="bannerEyebrow">综合知识</span></p>
+            <h2 id="topicTitle" class="topic-title">软件架构</h2>
+            <p id="topicSubtitle" class="topic-subtitle">系统架构设计师 · 历年真题练习</p>
+          </div>
+          <div class="banner-count"><span>本组进度</span><strong id="bannerCount">1 / 1</strong></div>
+        </header>
+        <div class="question-meta">
+          <div class="badges" id="badges"></div>
+          <button id="favoriteButton" class="icon-button" type="button" title="收藏本题" aria-label="收藏本题">☆</button>
+        </div>
+        <div class="question-body">
+          <p class="section-label">QUESTION · SINGLE CHOICE</p>
+          <p class="question-number" id="questionNumber"></p>
+          <p class="question-stem" id="questionStem"></p>
+        </div>
+        <div class="options" id="options"></div>
+        <div id="memoryNote" class="memory-note" hidden></div>
+        <section id="answerPanel" class="answer-panel">
+          <p class="section-label">ANSWER · ANALYSIS</p>
+          <div class="answer-summary"><p id="answerResult" class="answer-result"></p></div>
+          <h3 class="analysis-title">原题解析</h3>
+          <p id="analysis" class="analysis"></p>
+          <p id="source" class="source"></p>
+        </section>
+        <div class="card-progress">
+          <button id="previousButton" class="nav-square" type="button" title="上一题" aria-label="上一题">‹</button>
+          <div>
+            <div class="progress-head"><strong id="progressTopic">综合知识</strong><span id="progressText">1 / 1</span></div>
+            <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+          </div>
+          <button id="nextButton" class="nav-square" type="button" title="下一题" aria-label="下一题">›</button>
+        </div>
+        <div class="question-actions">
+          <button id="submitButton" class="button primary" type="button" disabled>确认答案</button>
+          <div id="ratingActions" class="rating-actions" aria-label="复习难度">
+            <button class="rating-button again" type="button" data-rating="again"><span>&lt;1 分钟</span>重来</button>
+            <button class="rating-button hard" type="button" data-rating="hard"><span>&lt;10 分钟</span>困难</button>
+            <button class="rating-button good" type="button" data-rating="good"><span>1 天</span>良好</button>
+            <button class="rating-button easy" type="button" data-rating="easy"><span>3 天</span>简单</button>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <aside class="session-panel" aria-label="本组状态">
+      <h2>本组状态</h2>
+      <div class="progress-track"><div id="sideProgressFill" class="progress-fill"></div></div>
+      <div class="progress-head"><span id="sideProgressText">1 / 1</span><span id="progressPercent">0%</span></div>
+      <div id="questionMap" class="question-map" aria-label="题目索引"></div>
+      <div class="mini-list">
+        <div class="mini-row"><span>题目来源</span><strong>历年真题</strong></div>
+        <div class="mini-row"><span>当前科目</span><strong id="sideSubject">综合知识</strong></div>
+        <div class="mini-row"><span>本地保存</span><strong>已开启</strong></div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="questions-preview.js"></script>
+  <script>
+    const fallbackQuestions = [{
+      id: "2025-h2-recall-knowledge-001",
+      year: 2025,
+      season: "下半年",
+      subject: "综合知识",
+      number: "第 1 题",
+      topic: "计算机网络 / 线路编码",
+      isRecall: true,
+      verified: false,
+      stem: "下列编码方式中，自带同步时钟信号的典型编码是（ ）。",
+      options: { A: "归零码", B: "不归零码", C: "曼彻斯特编码", D: "定比码" },
+      answer: "C",
+      analysis: "曼彻斯特编码在每个比特周期的中间都有一次电平跳变。接收端可以从这种固定跳变中恢复时钟，因此它是典型的自同步线路编码。",
+      source: "202511 系统架构设计师真题回忆.pdf，第 3 页（回忆真题，OCR 待人工复核）"
+    }];
+
+    const allQuestions = window.RUANKAO_QUESTIONS?.length ? window.RUANKAO_QUESTIONS : fallbackQuestions;
+    let questions = [...allQuestions];
+    const storedTheme = localStorage.getItem("ruankao-theme");
+    if (storedTheme === "light") document.documentElement.dataset.theme = "light";
+
+    const state = {
+      index: 0,
+      selected: null,
+      revealed: false,
+      answered: JSON.parse(localStorage.getItem("ruankao-answered") || "{}"),
+      favorites: new Set(JSON.parse(localStorage.getItem("ruankao-favorites") || "[]"))
+    };
+
+    const byId = id => document.getElementById(id);
+    const elements = {
+      badges: byId("badges"), favoriteButton: byId("favoriteButton"), questionNumber: byId("questionNumber"),
+      questionStem: byId("questionStem"), options: byId("options"), memoryNote: byId("memoryNote"),
+      answerPanel: byId("answerPanel"), answerResult: byId("answerResult"), analysis: byId("analysis"), source: byId("source"),
+      previousButton: byId("previousButton"), submitButton: byId("submitButton"), nextButton: byId("nextButton"),
+      ratingActions: byId("ratingActions"), progressFill: byId("progressFill"), sideProgressFill: byId("sideProgressFill"),
+      progressText: byId("progressText"), sideProgressText: byId("sideProgressText"), progressPercent: byId("progressPercent"),
+      progressTopic: byId("progressTopic"), questionMap: byId("questionMap"), sideSubject: byId("sideSubject"),
+      bannerEyebrow: byId("bannerEyebrow"), topicTitle: byId("topicTitle"), topicSubtitle: byId("topicSubtitle"), bannerCount: byId("bannerCount"),
+      answeredCount: byId("answeredCount"), accuracy: byId("accuracy"), favoriteCount: byId("favoriteCount"), themeButton: byId("themeButton")
+    };
+
+    const filters = {
+      year: byId("yearFilter"), subject: byId("subjectFilter"), memoryOnly: byId("memoryOnly"), favoriteOnly: byId("favoriteOnly"),
+      search: byId("searchInput"), mobileYear: byId("mobileYear"), mobileSource: byId("mobileSource")
+    };
+
+    function topicParts(topic = "综合知识") {
+      const parts = topic.split("/").map(part => part.trim()).filter(Boolean);
+      return { title: parts[0] || "综合知识", detail: parts.slice(1).join(" · ") || "系统架构设计师" };
+    }
+
+    function populateFilters() {
+      const years = [...new Set(allQuestions.map(item => item.year))].sort((a, b) => b - a);
+      const yearOptions = '<option value="all">全部年份</option>' + years.map(year => `<option value="${year}">${year}</option>`).join("");
+      filters.year.innerHTML = yearOptions;
+      filters.mobileYear.innerHTML = yearOptions;
+    }
+
+    function applyFilters(source = "desktop") {
+      if (source === "mobile") {
+        filters.year.value = filters.mobileYear.value;
+        filters.memoryOnly.checked = filters.mobileSource.value === "memory";
+      } else {
+        filters.mobileYear.value = filters.year.value;
+        filters.mobileSource.value = filters.memoryOnly.checked ? "memory" : "all";
+      }
+      const search = filters.search.value.trim().toLowerCase();
+      questions = allQuestions.filter(question => {
+        if (filters.year.value !== "all" && String(question.year) !== filters.year.value) return false;
+        if (filters.subject.value !== "all" && question.subject !== filters.subject.value) return false;
+        if (filters.memoryOnly.checked && !question.isRecall) return false;
+        if (filters.favoriteOnly.checked && !state.favorites.has(question.id)) return false;
+        if (search) {
+          const haystack = [question.stem, question.topic, question.analysis, ...Object.values(question.options)].join(" ").toLowerCase();
+          if (!haystack.includes(search)) return false;
+        }
+        return true;
+      });
+      state.index = 0;
+      state.selected = null;
+      state.revealed = false;
+      render();
+    }
+
+    function renderQuestionMap() {
+      elements.questionMap.innerHTML = "";
+      questions.slice(0, 25).forEach((question, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "map-dot";
+        button.textContent = index + 1;
+        button.title = `第 ${index + 1} 题`;
+        if (index === state.index) button.classList.add("current");
+        if (state.answered[question.id]) button.classList.add("answered");
+        button.addEventListener("click", () => jumpTo(index));
+        elements.questionMap.appendChild(button);
+      });
+    }
+
+    function renderEmpty() {
+      elements.badges.innerHTML = '<span class="badge">无匹配结果</span>';
+      elements.bannerEyebrow.textContent = "筛选结果";
+      elements.topicTitle.textContent = "没有匹配题目";
+      elements.topicSubtitle.textContent = "请调整年份、来源或搜索关键词";
+      elements.bannerCount.textContent = "0 / 0";
+      elements.questionNumber.textContent = "调整筛选条件";
+      elements.questionStem.textContent = "当前条件下没有可预览的题目。";
+      elements.questionStem.parentElement.classList.add("empty-state");
+      elements.options.innerHTML = "";
+      elements.memoryNote.hidden = true;
+      elements.answerPanel.classList.remove("visible");
+      elements.previousButton.disabled = true;
+      elements.nextButton.disabled = true;
+      elements.submitButton.disabled = true;
+      elements.submitButton.style.display = "block";
+      elements.ratingActions.classList.remove("visible");
+      updateProgress(0);
+      renderQuestionMap();
+      updateStats();
+    }
+
+    function render() {
+      if (!questions.length) return renderEmpty();
+      elements.questionStem.parentElement.classList.remove("empty-state");
+      const question = questions[state.index];
+      const topic = topicParts(question.topic);
+      elements.bannerEyebrow.textContent = `${question.year} ${question.season} · ${question.subject}`;
+      elements.topicTitle.textContent = topic.title;
+      elements.topicSubtitle.textContent = `${topic.detail} · ${question.isRecall ? "回忆真题" : "历年真题"}`;
+      elements.bannerCount.textContent = `${state.index + 1} / ${questions.length}`;
+      elements.badges.innerHTML = [
+        `<span class="badge">${question.year} ${question.season}</span>`,
+        `<span class="badge">${question.subject}</span>`,
+        question.isRecall ? '<span class="badge memory">回忆真题</span>' : '<span class="badge">历年真题</span>',
+        `<span class="badge ${question.verified ? "verified" : ""}">${question.verified ? "已校验" : "待校验"}</span>`
+      ].join("");
+      elements.questionNumber.textContent = `${question.number} · ${question.topic}`;
+      elements.questionStem.textContent = question.stem;
+      elements.options.innerHTML = "";
+
+      Object.entries(question.options).forEach(([key, value]) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "option";
+        button.dataset.key = key;
+        button.innerHTML = `<span class="option-key">${key}</span><span>${value}</span>`;
+        if (state.selected === key) button.classList.add("selected");
+        if (state.revealed && key === question.answer) button.classList.add("correct");
+        if (state.revealed && state.selected === key && key !== question.answer) button.classList.add("wrong");
+        button.disabled = state.revealed;
+        button.addEventListener("click", () => selectOption(key));
+        elements.options.appendChild(button);
+      });
+
+      elements.memoryNote.hidden = !question.isRecall;
+      elements.memoryNote.textContent = question.isRecall
+        ? "回忆真题：按真实考试后的整理收录；题面措辞、选项顺序或题号可能与正式试卷存在差异。"
+        : "";
+      elements.answerPanel.classList.toggle("visible", state.revealed);
+      if (state.revealed) {
+        const correct = state.selected === question.answer;
+        elements.answerResult.textContent = correct ? `回答正确 · 答案 ${question.answer}` : `回答错误 · 你选择 ${state.selected}，正确答案 ${question.answer}`;
+        elements.answerResult.className = `answer-result ${correct ? "correct-text" : "wrong-text"}`;
+        elements.analysis.textContent = question.analysis;
+        elements.source.textContent = `来源：${question.source}`;
+      }
+
+      const isFavorite = state.favorites.has(question.id);
+      elements.favoriteButton.classList.toggle("active", isFavorite);
+      elements.favoriteButton.textContent = isFavorite ? "★" : "☆";
+      elements.submitButton.disabled = !state.selected || state.revealed;
+      elements.submitButton.style.display = state.revealed ? "none" : "block";
+      elements.ratingActions.classList.toggle("visible", state.revealed);
+      elements.previousButton.disabled = state.index === 0;
+      elements.nextButton.disabled = state.index === questions.length - 1;
+      elements.progressTopic.textContent = topic.title;
+      elements.sideSubject.textContent = question.subject;
+      updateProgress(Math.round(((state.index + 1) / questions.length) * 100));
+      renderQuestionMap();
+      updateStats();
+    }
+
+    function updateProgress(progress) {
+      elements.progressFill.style.width = `${progress}%`;
+      elements.sideProgressFill.style.width = `${progress}%`;
+      const copy = questions.length ? `${state.index + 1} / ${questions.length}` : "0 / 0";
+      elements.progressText.textContent = copy;
+      elements.sideProgressText.textContent = copy;
+      elements.progressPercent.textContent = `${progress}%`;
+    }
+
+    function selectOption(key) {
+      if (state.revealed || !questions.length) return;
+      state.selected = key;
+      render();
+    }
+
+    function submitAnswer() {
+      if (!state.selected || state.revealed || !questions.length) return;
+      const question = questions[state.index];
+      state.revealed = true;
+      state.answered[question.id] = {
+        selected: state.selected,
+        correct: state.selected === question.answer,
+        answeredAt: new Date().toISOString(),
+        rating: state.answered[question.id]?.rating || null
+      };
+      saveAnswered();
+      render();
+    }
+
+    function rateAnswer(rating) {
+      if (!state.revealed || !questions.length) return;
+      const question = questions[state.index];
+      state.answered[question.id] = { ...state.answered[question.id], rating };
+      saveAnswered();
+      if (state.index < questions.length - 1) move(1);
+      else render();
+    }
+
+    function saveAnswered() { localStorage.setItem("ruankao-answered", JSON.stringify(state.answered)); }
+
+    function resetQuestionState() {
+      state.selected = null;
+      state.revealed = false;
+    }
+
+    function move(delta) { jumpTo(state.index + delta); }
+
+    function jumpTo(index) {
+      if (index < 0 || index >= questions.length) return;
+      state.index = index;
+      resetQuestionState();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleFavorite() {
+      if (!questions.length) return;
+      const id = questions[state.index].id;
+      if (state.favorites.has(id)) state.favorites.delete(id);
+      else state.favorites.add(id);
+      localStorage.setItem("ruankao-favorites", JSON.stringify([...state.favorites]));
+      render();
+    }
+
+    function toggleTheme() {
+      const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+      if (next === "dark") delete document.documentElement.dataset.theme;
+      else document.documentElement.dataset.theme = "light";
+      localStorage.setItem("ruankao-theme", next);
+      updateThemeButton();
+    }
+
+    function updateThemeButton() {
+      const light = document.documentElement.dataset.theme === "light";
+      elements.themeButton.textContent = light ? "☾" : "☀";
+      elements.themeButton.title = light ? "切换到深色主题" : "切换到浅色主题";
+      elements.themeButton.setAttribute("aria-label", elements.themeButton.title);
+    }
+
+    function updateStats() {
+      const records = Object.values(state.answered);
+      const correct = records.filter(item => item.correct).length;
+      elements.answeredCount.textContent = records.length;
+      elements.accuracy.textContent = records.length ? `${Math.round(correct / records.length * 100)}%` : "--";
+      elements.favoriteCount.textContent = state.favorites.size;
+    }
+
+    elements.submitButton.addEventListener("click", submitAnswer);
+    elements.previousButton.addEventListener("click", () => move(-1));
+    elements.nextButton.addEventListener("click", () => move(1));
+    elements.favoriteButton.addEventListener("click", toggleFavorite);
+    elements.themeButton.addEventListener("click", toggleTheme);
+    elements.ratingActions.addEventListener("click", event => {
+      const button = event.target.closest("[data-rating]");
+      if (button) rateAnswer(button.dataset.rating);
+    });
+    [filters.year, filters.subject, filters.memoryOnly, filters.favoriteOnly].forEach(element => {
+      element.addEventListener("change", () => applyFilters("desktop"));
+    });
+    filters.search.addEventListener("input", () => applyFilters("desktop"));
+    filters.mobileYear.addEventListener("change", () => applyFilters("mobile"));
+    filters.mobileSource.addEventListener("change", () => applyFilters("mobile"));
+    document.addEventListener("keydown", event => {
+      if (/input|select/i.test(event.target.tagName)) return;
+      const key = event.key.toUpperCase();
+      if (["A", "B", "C", "D"].includes(key)) selectOption(key);
+      if (event.key === "Enter") submitAnswer();
+      if (event.key === "ArrowLeft") move(-1);
+      if (event.key === "ArrowRight") move(1);
+    });
+
+    populateFilters();
+    updateThemeButton();
+    render();
+  </script>
+</body>
+</html>

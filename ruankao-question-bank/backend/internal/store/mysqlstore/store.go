@@ -1,0 +1,344 @@
+package mysqlstore
+
+import (
+	"context"
+	"database/sql"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"sort"
+	"strings"
+	"time"
+
+	_ "github.com/go-sql-driver/mysql"
+	"ruankao-question-bank/backend/internal/domain"
+)
+
+type Store struct{ db *sql.DB }
+
+func Open(dsn string) (*Store, error) {
+	db, err := sql.Open("mysql", dsn)
+	if err != nil {
+		return nil, err
+	}
+	db.SetMaxOpenConns(12)
+	db.SetMaxIdleConns(4)
+	db.SetConnMaxLifetime(5 * time.Minute)
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	if err := db.PingContext(ctx); err != nil {
+		db.Close()
+		return nil, fmt.Errorf("ping mysql: %w", err)
+	}
+	return &Store{db: db}, nil
+}
+
+func (s *Store) Close() error { return s.db.Close() }
+
+func (s *Store) ListQuestions(ctx context.Context, filter domain.QuestionFilter) ([]domain.Question, error) {
+	query := `SELECT q.id, q.exam_year, q.season, q.subject, q.question_number, q.topic,
+q.is_recall, q.verified, q.status, q.stem, q.answer, q.analysis, q.source,
+q.source_id, q.source_page, q.raw_block, EXISTS(SELECT 1 FROM rq_favorites f WHERE f.question_id=q.id)
+FROM rq_questions q WHERE 1=1`
+	args := make([]any, 0, 5)
+	if filter.Year > 0 {
+		query += " AND q.exam_year=?"
+		args = append(args, filter.Year)
+	}
+	if filter.Subject != "" {
+		query += " AND q.subject=?"
+		args = append(args, filter.Subject)
+	}
+	if filter.RecallOnly {
+		query += " AND q.is_recall=1"
+	}
+	if filter.FavoriteOnly {
+		query += " AND EXISTS(SELECT 1 FROM rq_favorites f WHERE f.question_id=q.id)"
+	}
+	if filter.Search != "" {
+		like := "%" + filter.Search + "%"
+		query += " AND (q.stem LIKE ? OR q.topic LIKE ? OR q.analysis LIKE ?)"
+		args = append(args, like, like, like)
+	}
+	query += " ORDER BY q.exam_year DESC, q.season DESC, q.id"
+
+	rows, err := s.db.QueryContext(ctx, query, args...)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	questions := make([]domain.Question, 0)
+	for rows.Next() {
+		question, err := scanQuestion(rows)
+		if err != nil {
+			return nil, err
+		}
+		questions = append(questions, question)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	if err := s.loadOptions(ctx, questions); err != nil {
+		return nil, err
+	}
+	return questions, nil
+}
+
+func (s *Store) GetQuestion(ctx context.Context, id string) (domain.Question, error) {
+	row := s.db.QueryRowContext(ctx, `SELECT q.id, q.exam_year, q.season, q.subject, q.question_number, q.topic,
+q.is_recall, q.verified, q.status, q.stem, q.answer, q.analysis, q.source,
+q.source_id, q.source_page, q.raw_block, EXISTS(SELECT 1 FROM rq_favorites f WHERE f.question_id=q.id)
+FROM rq_questions q WHERE q.id=?`, id)
+	question, err := scanQuestion(row)
+	if errors.Is(err, sql.ErrNoRows) {
+		return domain.Question{}, domain.ErrNotFound
+	}
+	if err != nil {
+		return domain.Question{}, err
+	}
+	questions := []domain.Question{question}
+	if err := s.loadOptions(ctx, questions); err != nil {
+		return domain.Question{}, err
+	}
+	return questions[0], nil
+}
+
+func (s *Store) loadOptions(ctx context.Context, questions []domain.Question) error {
+	if len(questions) == 0 {
+		return nil
+	}
+	placeholders := make([]string, len(questions))
+	args := make([]any, len(questions))
+	index := make(map[string]int, len(questions))
+	for i := range questions {
+		placeholders[i] = "?"
+		args[i] = questions[i].ID
+		index[questions[i].ID] = i
+		questions[i].Options = make(map[string]string)
+	}
+	rows, err := s.db.QueryContext(ctx, `SELECT question_id, option_key, content FROM rq_question_options
+WHERE question_id IN (`+strings.Join(placeholders, ",")+`) ORDER BY display_order`, args...)
+	if err != nil {
+		return err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var id, key, content string
+		if err := rows.Scan(&id, &key, &content); err != nil {
+			return err
+		}
+		questions[index[id]].Options[key] = content
+	}
+	return rows.Err()
+}
+
+func (s *Store) SaveAttempt(ctx context.Context, input domain.AttemptInput) (domain.AttemptResult, error) {
+	question, err := s.GetQuestion(ctx, input.QuestionID)
+	if err != nil {
+		return domain.AttemptResult{}, err
+	}
+	if _, ok := question.Options[input.Selected]; !ok {
+		return domain.AttemptResult{}, fmt.Errorf("invalid selected option")
+	}
+	if input.Rating != "" && input.Rating != "again" && input.Rating != "hard" && input.Rating != "good" && input.Rating != "easy" {
+		return domain.AttemptResult{}, fmt.Errorf("invalid rating")
+	}
+	answeredAt := time.Now()
+	dbResult, err := s.db.ExecContext(ctx, `INSERT INTO rq_attempts
+(question_id, selected_answer, is_correct, rating, answered_at) VALUES (?, ?, ?, NULLIF(?, ''), ?)`,
+		question.ID, input.Selected, input.Selected == question.Answer, input.Rating, answeredAt)
+	if err != nil {
+		return domain.AttemptResult{}, err
+	}
+	attemptID, err := dbResult.LastInsertId()
+	if err != nil {
+		return domain.AttemptResult{}, err
+	}
+	return domain.AttemptResult{
+		ID: attemptID, QuestionID: question.ID, Selected: input.Selected, Correct: input.Selected == question.Answer,
+		Answer: question.Answer, Analysis: question.Analysis, Source: question.Source,
+		Rating: input.Rating, AnsweredAt: answeredAt,
+	}, nil
+}
+
+func (s *Store) UpdateAttemptRating(ctx context.Context, id int64, rating string) error {
+	if rating != "again" && rating != "hard" && rating != "good" && rating != "easy" {
+		return fmt.Errorf("invalid rating")
+	}
+	result, err := s.db.ExecContext(ctx, "UPDATE rq_attempts SET rating=? WHERE id=?", rating, id)
+	if err != nil {
+		return err
+	}
+	count, err := result.RowsAffected()
+	if err != nil {
+		return err
+	}
+	if count == 0 {
+		return domain.ErrNotFound
+	}
+	return nil
+}
+
+func (s *Store) SetFavorite(ctx context.Context, id string, favorite bool) error {
+	if favorite {
+		result, err := s.db.ExecContext(ctx, `INSERT INTO rq_favorites (question_id) VALUES (?)
+ON DUPLICATE KEY UPDATE created_at=created_at`, id)
+		if err != nil {
+			return err
+		}
+		if count, _ := result.RowsAffected(); count == 0 {
+			if _, err := s.GetQuestion(ctx, id); err != nil {
+				return err
+			}
+		}
+		return nil
+	}
+	_, err := s.db.ExecContext(ctx, "DELETE FROM rq_favorites WHERE question_id=?", id)
+	return err
+}
+
+func (s *Store) GetStats(ctx context.Context) (domain.Stats, error) {
+	var stats domain.Stats
+	err := s.db.QueryRowContext(ctx, `SELECT COUNT(*), COALESCE(SUM(is_correct), 0) FROM rq_attempts`).Scan(&stats.Answered, &stats.Correct)
+	if err != nil {
+		return stats, err
+	}
+	if err := s.db.QueryRowContext(ctx, `SELECT COUNT(*) FROM rq_favorites`).Scan(&stats.Favorites); err != nil {
+		return stats, err
+	}
+	if stats.Answered > 0 {
+		stats.Accuracy = float64(stats.Correct) / float64(stats.Answered)
+	}
+	return stats, nil
+}
+
+func (s *Store) ListVersions(ctx context.Context) ([]domain.AppVersion, error) {
+	rows, err := s.db.QueryContext(ctx, `SELECT version, title, description, changes, released_at
+FROM rq_app_versions ORDER BY released_at DESC, id DESC`)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	versions := make([]domain.AppVersion, 0)
+	for rows.Next() {
+		var version domain.AppVersion
+		var changes []byte
+		if err := rows.Scan(&version.Version, &version.Title, &version.Description, &changes, &version.ReleasedAt); err != nil {
+			return nil, err
+		}
+		if err := json.Unmarshal(changes, &version.Changes); err != nil {
+			return nil, err
+		}
+		versions = append(versions, version)
+	}
+	return versions, rows.Err()
+}
+
+func (s *Store) ImportQuestions(ctx context.Context, questions []domain.Question) error {
+	return s.ImportCorpus(ctx, nil, nil, questions)
+}
+
+func (s *Store) ImportCorpus(ctx context.Context, sources []domain.Source, drafts, questions []domain.Question) error {
+	tx, err := s.db.BeginTx(ctx, nil)
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	if err := importSources(ctx, tx, sources); err != nil {
+		return err
+	}
+	if err := importDrafts(ctx, tx, drafts); err != nil {
+		return err
+	}
+	if err := importQuestions(ctx, tx, questions); err != nil {
+		return err
+	}
+	return tx.Commit()
+}
+
+func importSources(ctx context.Context, tx *sql.Tx, sources []domain.Source) error {
+	const query = `INSERT INTO rq_sources
+(id, exam_year, season, subject, is_recall, is_authentic_exam, source_label, verification_note,
+canonical, relative_path, absolute_path, file_name, page_count, size_bytes)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+ON DUPLICATE KEY UPDATE exam_year=VALUES(exam_year), season=VALUES(season), subject=VALUES(subject),
+is_recall=VALUES(is_recall), is_authentic_exam=VALUES(is_authentic_exam), source_label=VALUES(source_label),
+verification_note=VALUES(verification_note), canonical=VALUES(canonical), relative_path=VALUES(relative_path),
+absolute_path=VALUES(absolute_path), file_name=VALUES(file_name), page_count=VALUES(page_count), size_bytes=VALUES(size_bytes)`
+	for _, source := range sources {
+		if _, err := tx.ExecContext(ctx, query, source.ID, source.Year, source.Season, source.Subject,
+			source.IsRecall, source.IsAuthenticExam, source.SourceLabel, source.VerificationNote,
+			source.Canonical, source.RelativePath, source.AbsolutePath, source.FileName,
+			source.PageCount, source.SizeBytes); err != nil {
+			return fmt.Errorf("upsert source %s: %w", source.ID, err)
+		}
+	}
+	return nil
+}
+
+func importDrafts(ctx context.Context, tx *sql.Tx, drafts []domain.Question) error {
+	const query = `INSERT INTO rq_question_drafts
+(id, source_id, exam_year, season, subject, question_number, topic, is_recall, verified,
+status, stem, options, answer, analysis, source, source_page, raw_block)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+ON DUPLICATE KEY UPDATE source_id=VALUES(source_id), exam_year=VALUES(exam_year), season=VALUES(season),
+subject=VALUES(subject), question_number=VALUES(question_number), topic=VALUES(topic), is_recall=VALUES(is_recall),
+verified=VALUES(verified), status=VALUES(status), stem=VALUES(stem), options=VALUES(options), answer=VALUES(answer),
+analysis=VALUES(analysis), source=VALUES(source), source_page=VALUES(source_page), raw_block=VALUES(raw_block)`
+	for _, draft := range drafts {
+		options, err := json.Marshal(draft.Options)
+		if err != nil {
+			return fmt.Errorf("encode draft options %s: %w", draft.ID, err)
+		}
+		if _, err := tx.ExecContext(ctx, query, draft.ID, draft.SourceID, draft.Year, draft.Season,
+			draft.Subject, draft.Number, draft.Topic, draft.IsRecall, draft.Verified, draft.Status,
+			draft.Stem, options, draft.Answer, draft.Analysis, draft.Source, draft.SourcePage,
+			draft.RawBlock); err != nil {
+			return fmt.Errorf("upsert draft %s: %w", draft.ID, err)
+		}
+	}
+	return nil
+}
+
+func importQuestions(ctx context.Context, tx *sql.Tx, questions []domain.Question) error {
+	questionSQL := `INSERT INTO rq_questions
+(id, exam_year, season, subject, question_number, topic, is_recall, verified, status, stem, answer, analysis, source, source_id, source_page, raw_block)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+ON DUPLICATE KEY UPDATE exam_year=VALUES(exam_year), season=VALUES(season), subject=VALUES(subject),
+question_number=VALUES(question_number), topic=VALUES(topic), is_recall=VALUES(is_recall), verified=VALUES(verified),
+status=VALUES(status), stem=VALUES(stem), answer=VALUES(answer), analysis=VALUES(analysis), source=VALUES(source),
+source_id=VALUES(source_id), source_page=VALUES(source_page), raw_block=VALUES(raw_block)`
+	for _, question := range questions {
+		if _, err := tx.ExecContext(ctx, questionSQL, question.ID, question.Year, question.Season, question.Subject,
+			question.Number, question.Topic, question.IsRecall, question.Verified, question.Status, question.Stem,
+			question.Answer, question.Analysis, question.Source, question.SourceID, question.SourcePage, question.RawBlock); err != nil {
+			return fmt.Errorf("upsert question %s: %w", question.ID, err)
+		}
+		if _, err := tx.ExecContext(ctx, "DELETE FROM rq_question_options WHERE question_id=?", question.ID); err != nil {
+			return err
+		}
+		keys := make([]string, 0, len(question.Options))
+		for key := range question.Options {
+			keys = append(keys, key)
+		}
+		sort.Strings(keys)
+		for order, key := range keys {
+			if _, err := tx.ExecContext(ctx, `INSERT INTO rq_question_options
+(question_id, option_key, content, display_order) VALUES (?, ?, ?, ?)`, question.ID, key, question.Options[key], order); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
+}
+
+type scanner interface{ Scan(...any) error }
+
+func scanQuestion(row scanner) (domain.Question, error) {
+	var question domain.Question
+	err := row.Scan(&question.ID, &question.Year, &question.Season, &question.Subject, &question.Number,
+		&question.Topic, &question.IsRecall, &question.Verified, &question.Status, &question.Stem,
+		&question.Answer, &question.Analysis, &question.Source, &question.SourceID, &question.SourcePage,
+		&question.RawBlock, &question.Favorite)
+	return question, err
+}
