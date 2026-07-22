@@ -13,7 +13,7 @@ backend/cmd/dbstatus/      MySQL 题库状态只读检查
 backend/internal/          领域模型、API、内存/MySQL 存储实现
 backend/migrations/        按版本排列的数据库迁移
 backend/schema/            新数据库完整建表快照
-backend/seed/              1003 道可刷题目的标准 JSON 种子
+backend/seed/              综合知识、案例分析与论文的标准 JSON 种子
 data/                      OCR、文本语料、待校验题目与人工校订清单
 scripts/                   PDF 提取、校订应用与 Anki 构建脚本
 web/                       旧版单文件 UI 原型，仅作设计对照
@@ -86,6 +86,26 @@ cd ../frontend
 npm run build
 ```
 
+## 三科题库与主观题
+
+刷题工作台按软考高级三个科目组织：
+
+- `综合知识`：1003 道选择题，继续使用选项提交、解析、双语知识点和收藏。
+- `案例分析`：按小问分别作答，提交后逐问对照参考答案并自评。
+- `论文`：使用标题、摘要和正文三段结构写作，提交后对照题目要求。
+
+案例和论文输入停顿 1 秒后会保存到 MySQL，提交时另存一份不可覆盖的作答快照。每道题的历次作答原文会保留在 `rq_subjective_attempts`。
+
+主观题语料由以下命令重新生成：
+
+```powershell
+python -m unittest scripts.test_extract_subjective_corpus
+python scripts/extract_subjective_corpus.py --check
+python scripts/extract_subjective_corpus.py
+```
+
+只有题干、作答要求和参考内容通过质量闸门的题才会写入 `backend/seed/subjective-items.json`。图片依赖、答案未对齐或回忆不完整的内容保留在 `data/subjective-drafts.json`；导入 MySQL 时它们会以“草稿”状态入库，但不会出现在练习 API 中。
+
 ## 题目校订与 Anki
 
 正式题的修订记录保存在 `data/question-curation-v1.json`，OCR 复原批次保存在 `data/question-recovery-batch-1.json`，原始 OCR 内容继续保留在每题的 `rawBlock` 中。修改清单后，在仓库根目录执行：
@@ -147,6 +167,8 @@ go run ./cmd/dbstatus
 - 视频解析不进入题库。
 - 回忆版按真实考试题收录，并单独标记“回忆真题”。
 - API 列出题目时不返回答案；提交选项后才返回答案、解析与中英文知识点。
+- 案例分析在提交前不返回参考答案；论文提交后返回写作要求作为自评依据。
+- 主观题工作草稿可覆盖，每次正式提交的作答原文不覆盖。
 - 原始 OCR 保留来源文件、页码与原文，便于后续校对。
 - 已整理题目进入 `rq_questions`，待校验草稿进入 `rq_question_drafts`，两者不会混入同一个刷题列表。
 - 2024 年目前只有回忆考点和原始 OCR 页，年份筛选会显示“资料待恢复”，不会用虚构题目填补断层。

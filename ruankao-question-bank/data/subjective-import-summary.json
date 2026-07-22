@@ -1,0 +1,311 @@
+{
+  "paperCount": 38,
+  "publishedCount": 37,
+  "draftCount": 53,
+  "byPaper": [
+    {
+      "paperId": "paper-2009-h2-case",
+      "year": 2009,
+      "season": "下半年",
+      "subject": "案例分析",
+      "published": 1,
+      "draft": 3
+    },
+    {
+      "paperId": "paper-2010-h2-case",
+      "year": 2010,
+      "season": "下半年",
+      "subject": "案例分析",
+      "published": 1,
+      "draft": 3
+    },
+    {
+      "paperId": "paper-2011-h2-case",
+      "year": 2011,
+      "season": "下半年",
+      "subject": "案例分析",
+      "published": 1,
+      "draft": 3
+    },
+    {
+      "paperId": "paper-2012-h2-case",
+      "year": 2012,
+      "season": "下半年",
+      "subject": "案例分析",
+      "published": 1,
+      "draft": 3
+    },
+    {
+      "paperId": "paper-2013-h2-case",
+      "year": 2013,
+      "season": "下半年",
+      "subject": "案例分析",
+      "published": 1,
+      "draft": 3
+    },
+    {
+      "paperId": "paper-2014-h2-case",
+      "year": 2014,
+      "season": "下半年",
+      "subject": "案例分析",
+      "published": 1,
+      "draft": 3
+    },
+    {
+      "paperId": "paper-2015-h2-case",
+      "year": 2015,
+      "season": "下半年",
+      "subject": "案例分析",
+      "published": 2,
+      "draft": 2
+    },
+    {
+      "paperId": "paper-2016-h2-case",
+      "year": 2016,
+      "season": "下半年",
+      "subject": "案例分析",
+      "published": 1,
+      "draft": 4
+    },
+    {
+      "paperId": "paper-2017-h2-case",
+      "year": 2017,
+      "season": "下半年",
+      "subject": "案例分析",
+      "published": 0,
+      "draft": 4
+    },
+    {
+      "paperId": "paper-2018-h2-case",
+      "year": 2018,
+      "season": "下半年",
+      "subject": "案例分析",
+      "published": 0,
+      "draft": 4
+    },
+    {
+      "paperId": "paper-2019-h2-case",
+      "year": 2019,
+      "season": "下半年",
+      "subject": "案例分析",
+      "published": 1,
+      "draft": 4
+    },
+    {
+      "paperId": "paper-2020-h2-case",
+      "year": 2020,
+      "season": "下半年",
+      "subject": "案例分析",
+      "published": 0,
+      "draft": 3
+    },
+    {
+      "paperId": "paper-2021-h2-case",
+      "year": 2021,
+      "season": "下半年",
+      "subject": "案例分析",
+      "published": 0,
+      "draft": 5
+    },
+    {
+      "paperId": "paper-2022-h2-case",
+      "year": 2022,
+      "season": "下半年",
+      "subject": "案例分析",
+      "published": 0,
+      "draft": 5
+    },
+    {
+      "paperId": "paper-2023-h2-case",
+      "year": 2023,
+      "season": "下半年",
+      "subject": "案例分析",
+      "published": 0,
+      "draft": 2
+    },
+    {
+      "paperId": "paper-2024-h1-case",
+      "year": 2024,
+      "season": "上半年",
+      "subject": "案例分析",
+      "published": 0,
+      "draft": 0
+    },
+    {
+      "paperId": "paper-2024-h2-case",
+      "year": 2024,
+      "season": "下半年",
+      "subject": "案例分析",
+      "published": 0,
+      "draft": 0
+    },
+    {
+      "paperId": "paper-2025-h1-case",
+      "year": 2025,
+      "season": "上半年",
+      "subject": "案例分析",
+      "published": 0,
+      "draft": 0
+    },
+    {
+      "paperId": "paper-2025-h2-case",
+      "year": 2025,
+      "season": "下半年",
+      "subject": "案例分析",
+      "published": 0,
+      "draft": 0
+    },
+    {
+      "paperId": "paper-2009-h2-essay",
+      "year": 2009,
+      "season": "下半年",
+      "subject": "论文",
+      "published": 1,
+      "draft": 1
+    },
+    {
+      "paperId": "paper-2010-h2-essay",
+      "year": 2010,
+      "season": "下半年",
+      "subject": "论文",
+      "published": 2,
+      "draft": 0
+    },
+    {
+      "paperId": "paper-2011-h2-essay",
+      "year": 2011,
+      "season": "下半年",
+      "subject": "论文",
+      "published": 3,
+      "draft": 0
+    },
+    {
+      "paperId": "paper-2012-h2-essay",
+      "year": 2012,
+      "season": "下半年",
+      "subject": "论文",
+      "published": 3,
+      "draft": 0
+    },
+    {
+      "paperId": "paper-2013-h2-essay",
+      "year": 2013,
+      "season": "下半年",
+      "subject": "论文",
+      "published": 2,
+      "draft": 0
+    },
+    {
+      "paperId": "paper-2014-h2-essay",
+      "year": 2014,
+      "season": "下半年",
+      "subject": "论文",
+      "published": 2,
+      "draft": 0
+    },
+    {
+      "paperId": "paper-2015-h2-essay",
+      "year": 2015,
+      "season": "下半年",
+      "subject": "论文",
+      "published": 0,
+      "draft": 0
+    },
+    {
+      "paperId": "paper-2016-h2-essay",
+      "year": 2016,
+      "season": "下半年",
+      "subject": "论文",
+      "published": 2,
+      "draft": 0
+    },
+    {
+      "paperId": "paper-2017-h2-essay",
+      "year": 2017,
+      "season": "下半年",
+      "subject": "论文",
+      "published": 1,
+      "draft": 0
+    },
+    {
+      "paperId": "paper-2018-h2-essay",
+      "year": 2018,
+      "season": "下半年",
+      "subject": "论文",
+      "published": 2,
+      "draft": 0
+    },
+    {
+      "paperId": "paper-2019-h2-essay",
+      "year": 2019,
+      "season": "下半年",
+      "subject": "论文",
+      "published": 2,
+      "draft": 0
+    },
+    {
+      "paperId": "paper-2020-h2-essay",
+      "year": 2020,
+      "season": "下半年",
+      "subject": "论文",
+      "published": 1,
+      "draft": 1
+    },
+    {
+      "paperId": "paper-2021-h2-essay",
+      "year": 2021,
+      "season": "下半年",
+      "subject": "论文",
+      "published": 4,
+      "draft": 0
+    },
+    {
+      "paperId": "paper-2022-h2-essay",
+      "year": 2022,
+      "season": "下半年",
+      "subject": "论文",
+      "published": 2,
+      "draft": 0
+    },
+    {
+      "paperId": "paper-2023-h2-essay",
+      "year": 2023,
+      "season": "下半年",
+      "subject": "论文",
+      "published": 0,
+      "draft": 0
+    },
+    {
+      "paperId": "paper-2024-h1-essay",
+      "year": 2024,
+      "season": "上半年",
+      "subject": "论文",
+      "published": 0,
+      "draft": 0
+    },
+    {
+      "paperId": "paper-2024-h2-essay",
+      "year": 2024,
+      "season": "下半年",
+      "subject": "论文",
+      "published": 0,
+      "draft": 0
+    },
+    {
+      "paperId": "paper-2025-h1-essay",
+      "year": 2025,
+      "season": "上半年",
+      "subject": "论文",
+      "published": 0,
+      "draft": 0
+    },
+    {
+      "paperId": "paper-2025-h2-essay",
+      "year": 2025,
+      "season": "下半年",
+      "subject": "论文",
+      "published": 0,
+      "draft": 0
+    }
+  ]
+}

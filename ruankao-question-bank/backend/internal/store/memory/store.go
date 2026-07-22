@@ -14,11 +14,15 @@ import (
 )
 
 type Store struct {
-	mu        sync.RWMutex
-	questions []domain.Question
-	attempts  []domain.AttemptResult
-	favorites map[string]bool
-	versions  []domain.AppVersion
+	mu                 sync.RWMutex
+	questions          []domain.Question
+	attempts           []domain.AttemptResult
+	favorites          map[string]bool
+	versions           []domain.AppVersion
+	papers             []domain.Paper
+	subjectiveItems    []domain.SubjectiveItem
+	subjectiveDrafts   map[string]domain.SubjectiveDraft
+	subjectiveAttempts []domain.SubjectiveAttempt
 }
 
 func Load(seedFile string) (*Store, error) {
@@ -33,11 +37,47 @@ func Load(seedFile string) (*Store, error) {
 	return New(questions), nil
 }
 
+func LoadCorpus(questionFile, paperFile, subjectiveFile string) (*Store, error) {
+	questionData, err := os.ReadFile(questionFile)
+	if err != nil {
+		return nil, fmt.Errorf("read question seed file: %w", err)
+	}
+	var questions []domain.Question
+	if err := json.Unmarshal(questionData, &questions); err != nil {
+		return nil, fmt.Errorf("decode question seed file: %w", err)
+	}
+
+	paperData, err := os.ReadFile(paperFile)
+	if err != nil {
+		return nil, fmt.Errorf("read paper seed file: %w", err)
+	}
+	var papers []domain.Paper
+	if err := json.Unmarshal(paperData, &papers); err != nil {
+		return nil, fmt.Errorf("decode paper seed file: %w", err)
+	}
+
+	subjectiveData, err := os.ReadFile(subjectiveFile)
+	if err != nil {
+		return nil, fmt.Errorf("read subjective seed file: %w", err)
+	}
+	var items []domain.SubjectiveItem
+	if err := json.Unmarshal(subjectiveData, &items); err != nil {
+		return nil, fmt.Errorf("decode subjective seed file: %w", err)
+	}
+	return NewWithSubjective(questions, papers, items), nil
+}
+
 func New(questions []domain.Question) *Store {
 	return &Store{
-		questions: questions,
-		favorites: make(map[string]bool),
+		questions:        questions,
+		favorites:        make(map[string]bool),
+		subjectiveDrafts: make(map[string]domain.SubjectiveDraft),
 		versions: []domain.AppVersion{{
+			Version: "0.11.0", Title: "三科练习与主观题作答",
+			Description: "按综合知识、案例分析和论文组织题库，并保存主观题草稿与历次作答。",
+			Changes:     []string{"三科独立练习入口", "案例按小问作答", "论文结构化写作", "服务端草稿与历史记录"},
+			ReleasedAt:  time.Date(2026, 7, 22, 18, 0, 0, 0, time.FixedZone("Asia/Shanghai", 8*60*60)),
+		}, {
 			Version: "0.5.0", Title: "OCR 复原第一批",
 			Description: "分类 103 个 OCR 草稿块，并对照原 PDF 复原第一批题目。",
 			Changes:     []string{"新增 OCR 草稿分类与复原报告", "复原 29 道题，正式题增至 69 道", "新增题目补齐中英文知识点", "生成 Anki V4 OCR 复原版"},
@@ -64,6 +104,167 @@ func New(questions []domain.Question) *Store {
 			ReleasedAt:  time.Date(2026, 7, 19, 0, 0, 0, 0, time.FixedZone("Asia/Shanghai", 8*60*60)),
 		}},
 	}
+}
+
+func NewWithSubjective(questions []domain.Question, papers []domain.Paper, items []domain.SubjectiveItem) *Store {
+	store := New(questions)
+	store.papers = append([]domain.Paper(nil), papers...)
+	store.subjectiveItems = append([]domain.SubjectiveItem(nil), items...)
+	return store
+}
+
+func (s *Store) ListSubjectiveItems(_ context.Context, filter domain.SubjectiveFilter) ([]domain.PublicSubjectiveItem, error) {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	search := strings.ToLower(strings.TrimSpace(filter.Search))
+	items := make([]domain.PublicSubjectiveItem, 0, len(s.subjectiveItems))
+	for _, item := range s.subjectiveItems {
+		if item.Status != domain.StatusPublished || filter.Year > 0 && item.Year != filter.Year || filter.Subject != "" && item.Subject != filter.Subject {
+			continue
+		}
+		if search != "" && !strings.Contains(strings.ToLower(item.Title+" "+item.Topic+" "+item.Prompt), search) {
+			continue
+		}
+		items = append(items, item.Public())
+	}
+	return items, nil
+}
+
+func (s *Store) GetSubjectiveItem(_ context.Context, id string) (domain.SubjectiveItem, error) {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	for _, item := range s.subjectiveItems {
+		if item.ID == id && item.Status == domain.StatusPublished {
+			return item, nil
+		}
+	}
+	return domain.SubjectiveItem{}, domain.ErrNotFound
+}
+
+func (s *Store) SaveSubjectiveDraft(ctx context.Context, input domain.SubjectiveDraftInput) (domain.SubjectiveDraft, error) {
+	item, err := s.GetSubjectiveItem(ctx, input.ItemID)
+	if err != nil {
+		return domain.SubjectiveDraft{}, err
+	}
+	if input.ElapsedSeconds < 0 || domain.ValidateDraftAnswer(item, input.Answer) != nil {
+		return domain.SubjectiveDraft{}, domain.ErrInvalidAnswer
+	}
+	draft := domain.SubjectiveDraft{ItemID: item.ID, Answer: input.Answer, ElapsedSeconds: input.ElapsedSeconds, UpdatedAt: time.Now()}
+	s.mu.Lock()
+	s.subjectiveDrafts[item.ID] = draft
+	s.mu.Unlock()
+	return draft, nil
+}
+
+func (s *Store) GetSubjectiveDraft(_ context.Context, itemID string) (domain.SubjectiveDraft, error) {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	draft, ok := s.subjectiveDrafts[itemID]
+	if !ok {
+		return domain.SubjectiveDraft{}, domain.ErrNotFound
+	}
+	return draft, nil
+}
+
+func (s *Store) SubmitSubjectiveAttempt(ctx context.Context, input domain.SubjectiveAttemptInput) (domain.SubjectiveAttempt, error) {
+	item, err := s.GetSubjectiveItem(ctx, input.ItemID)
+	if err != nil {
+		return domain.SubjectiveAttempt{}, err
+	}
+	if input.ElapsedSeconds < 0 || !validRating(input.Rating) || domain.ValidateSubmittedAnswer(item, input.Answer) != nil {
+		return domain.SubjectiveAttempt{}, domain.ErrInvalidAnswer
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	attempt := domain.SubjectiveAttempt{
+		ID: int64(len(s.subjectiveAttempts) + 1), ItemID: item.ID, Answer: input.Answer,
+		ReferenceAnswer: item.ReferenceAnswer, ScoringPoints: item.ScoringPoints,
+		ElapsedSeconds: input.ElapsedSeconds, Rating: input.Rating, SubmittedAt: time.Now(),
+	}
+	s.subjectiveAttempts = append(s.subjectiveAttempts, attempt)
+	delete(s.subjectiveDrafts, item.ID)
+	return attempt, nil
+}
+
+func (s *Store) ListSubjectiveAttempts(ctx context.Context, itemID string) ([]domain.SubjectiveAttempt, error) {
+	item, err := s.GetSubjectiveItem(ctx, itemID)
+	if err != nil {
+		return nil, err
+	}
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	result := make([]domain.SubjectiveAttempt, 0)
+	for index := len(s.subjectiveAttempts) - 1; index >= 0; index-- {
+		attempt := s.subjectiveAttempts[index]
+		if attempt.ItemID == itemID {
+			attempt.ReferenceAnswer = item.ReferenceAnswer
+			attempt.ScoringPoints = item.ScoringPoints
+			result = append(result, attempt)
+		}
+	}
+	return result, nil
+}
+
+func (s *Store) UpdateSubjectiveAttemptRating(_ context.Context, id int64, rating string) error {
+	if !domain.ValidRating(rating, true) {
+		return fmt.Errorf("invalid rating")
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	for index := range s.subjectiveAttempts {
+		if s.subjectiveAttempts[index].ID == id {
+			s.subjectiveAttempts[index].Rating = rating
+			return nil
+		}
+	}
+	return domain.ErrNotFound
+}
+
+func (s *Store) ListSubjectCatalog(_ context.Context) ([]domain.SubjectCatalogEntry, error) {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	entries := []domain.SubjectCatalogEntry{
+		{Subject: domain.SubjectKnowledge, Kind: "objective"},
+		{Subject: domain.SubjectCase, Kind: "subjective"},
+		{Subject: domain.SubjectEssay, Kind: "subjective"},
+	}
+	years := make([]map[int]bool, len(entries))
+	for index := range years {
+		years[index] = make(map[int]bool)
+	}
+	for _, question := range s.questions {
+		if question.Subject == domain.SubjectKnowledge {
+			entries[0].PublishedCount++
+			years[0][question.Year] = true
+		}
+	}
+	for _, paper := range s.papers {
+		if paper.Subject == domain.SubjectCase {
+			years[1][paper.Year] = true
+		} else if paper.Subject == domain.SubjectEssay {
+			years[2][paper.Year] = true
+		}
+	}
+	for _, item := range s.subjectiveItems {
+		index := 1
+		if item.Subject == domain.SubjectEssay {
+			index = 2
+		} else if item.Subject != domain.SubjectCase {
+			continue
+		}
+		if item.Status == domain.StatusPublished {
+			entries[index].PublishedCount++
+		} else {
+			entries[index].DraftCount++
+		}
+	}
+	for index := range entries {
+		for year := range years[index] {
+			entries[index].Years = append(entries[index].Years, year)
+		}
+		sort.Sort(sort.Reverse(sort.IntSlice(entries[index].Years)))
+	}
+	return entries, nil
 }
 
 func (s *Store) ListQuestions(_ context.Context, filter domain.QuestionFilter) ([]domain.Question, error) {
@@ -193,5 +394,5 @@ func matches(question domain.Question, search string) bool {
 }
 
 func validRating(rating string) bool {
-	return rating == "" || rating == "again" || rating == "hard" || rating == "good" || rating == "easy"
+	return domain.ValidRating(rating, false)
 }

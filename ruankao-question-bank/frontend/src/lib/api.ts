@@ -1,4 +1,7 @@
-import type { AppVersion, AttemptResult, Filters, Meta, Question, Rating, Stats } from "../types";
+import type {
+  AppVersion, AttemptResult, ExamSubject, Filters, Meta, Question, Rating, Stats,
+  SubjectCatalogEntry, SubjectiveAnswer, SubjectiveAttempt, SubjectiveDraft, SubjectiveItem,
+} from "../types";
 
 const API_BASE = import.meta.env.VITE_API_BASE ?? "/api/v1";
 
@@ -44,4 +47,37 @@ export const setFavorite = (questionId: string, favorite: boolean) =>
   request<{ favorite: boolean }>(`/questions/${encodeURIComponent(questionId)}/favorite`, {
     method: "PUT",
     body: JSON.stringify({ favorite }),
+  });
+
+export const getSubjectCatalog = () => request<{ subjects: SubjectCatalogEntry[] }>("/catalog");
+
+export async function getSubjectiveItems(subject: ExamSubject, year = "", search = "", signal?: AbortSignal) {
+  const params = new URLSearchParams({ subject });
+  if (year) params.set("year", year);
+  if (search.trim()) params.set("q", search.trim());
+  return request<{ items: SubjectiveItem[]; total: number }>(`/subjective-items?${params}`, { signal });
+}
+
+export const getSubjectiveDraft = (itemId: string) =>
+  request<{ draft: SubjectiveDraft | null }>(`/subjective-items/${encodeURIComponent(itemId)}/draft`);
+
+export const saveSubjectiveDraft = (itemId: string, answer: SubjectiveAnswer, elapsedSeconds: number) =>
+  request<SubjectiveDraft>(`/subjective-items/${encodeURIComponent(itemId)}/draft`, {
+    method: "PUT",
+    body: JSON.stringify({ answer, elapsedSeconds }),
+  });
+
+export const getSubjectiveAttempts = (itemId: string) =>
+  request<{ items: SubjectiveAttempt[]; total: number }>(`/subjective-items/${encodeURIComponent(itemId)}/attempts`);
+
+export const submitSubjectiveAttempt = (itemId: string, answer: SubjectiveAnswer, elapsedSeconds: number) =>
+  request<SubjectiveAttempt>(`/subjective-items/${encodeURIComponent(itemId)}/attempts`, {
+    method: "POST",
+    body: JSON.stringify({ answer, elapsedSeconds, rating: "" }),
+  });
+
+export const rateSubjectiveAttempt = (attemptId: number, rating: Rating) =>
+  request<{ rating: Rating }>(`/subjective-attempts/${attemptId}/rating`, {
+    method: "PUT",
+    body: JSON.stringify({ rating }),
   });

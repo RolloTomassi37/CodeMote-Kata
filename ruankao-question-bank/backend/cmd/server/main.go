@@ -28,7 +28,7 @@ func main() {
 	if cfg.StoreDriver == "mysql" {
 		store, err = mysqlstore.Open(cfg.MySQLDSN(false))
 	} else {
-		store, err = memory.Load(cfg.SeedFile)
+		store, err = memory.LoadCorpus(cfg.SeedFile, cfg.PapersSeedFile, cfg.SubjectiveSeedFile)
 	}
 	if err != nil {
 		logger.Error("open store", "driver", cfg.StoreDriver, "error", err)

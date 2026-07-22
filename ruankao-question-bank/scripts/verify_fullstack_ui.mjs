@@ -22,6 +22,10 @@ desktop.on("pageerror", (error) => errors.push(error.message));
 desktop.on("requestfailed", (request) => failedRequests.push(`${request.method()} ${request.url()}`));
 await desktop.goto("http://127.0.0.1:5173", { waitUntil: "networkidle" });
 assert.equal(await desktop.title(), "系统架构设计师题库");
+assert.equal(await desktop.locator(".subject-tab").count(), 3);
+assert.equal(await desktop.getByRole("tab", { name: "综合知识" }).count(), 1);
+assert.equal(await desktop.getByRole("tab", { name: "案例分析" }).count(), 1);
+assert.equal(await desktop.getByRole("tab", { name: "论文" }).count(), 1);
 await desktop.locator(".option").first().waitFor();
 assert.equal(await desktop.locator(".option").count(), 4);
 assert.equal(await desktop.locator(".workspace-sidebar").count(), 1);
@@ -77,11 +81,69 @@ if (!readOnly) {
   await desktop.getByText("2 / 1003", { exact: true }).first().waitFor();
   await desktop.getByRole("button", { name: "收藏本题" }).click();
 }
+
+if (readOnly) {
+  await desktop.route("**/api/v1/subjective-items/*/draft", async (route) => {
+    const itemId = decodeURIComponent(route.request().url().split("/subjective-items/")[1].split("/draft")[0]);
+    if (route.request().method() === "GET") {
+      await route.fulfill({ contentType: "application/json", body: JSON.stringify({ draft: null }) });
+      return;
+    }
+    const input = route.request().postDataJSON();
+    await route.fulfill({
+      contentType: "application/json",
+      body: JSON.stringify({ itemId, answer: input.answer, elapsedSeconds: input.elapsedSeconds, updatedAt: new Date().toISOString() }),
+    });
+  });
+  await desktop.route("**/api/v1/subjective-items/*/attempts", async (route) => {
+    const itemId = decodeURIComponent(route.request().url().split("/subjective-items/")[1].split("/attempts")[0]);
+    if (route.request().method() === "GET") {
+      await route.fulfill({ contentType: "application/json", body: JSON.stringify({ items: [], total: 0 }) });
+      return;
+    }
+    const input = route.request().postDataJSON();
+    const responses = Object.fromEntries(Object.keys(input.answer.responses ?? {}).map((key) => [key, `这是 ${key.toUpperCase()} 的参考答案，用于验证提交后的逐问对照界面。`]));
+    await route.fulfill({
+      status: 201,
+      contentType: "application/json",
+      body: JSON.stringify({
+        id: 910001, itemId, answer: input.answer, referenceAnswer: { kind: "case", responses },
+        scoringPoints: Object.entries(responses).map(([requirementId, text]) => ({ requirementId, text })),
+        elapsedSeconds: input.elapsedSeconds, submittedAt: new Date().toISOString(),
+      }),
+    });
+  });
+  await desktop.route("**/api/v1/subjective-attempts/*/rating", async (route) => {
+    await route.fulfill({ contentType: "application/json", body: JSON.stringify(route.request().postDataJSON()) });
+  });
+}
+
+await desktop.getByRole("tab", { name: "案例分析" }).click();
+await desktop.locator(".subjective-card").waitFor();
+assert.ok((await desktop.locator(".case-answer-block textarea").count()) >= 2);
+for (const textarea of await desktop.locator(".case-answer-block textarea").all()) {
+  await textarea.fill("先明确质量属性和约束，再给出可落地的架构策略、取舍与验证方法。");
+}
+await desktop.getByText("已保存到服务器", { exact: true }).waitFor({ timeout: 5000 });
+await desktop.getByRole("button", { name: "提交作答" }).click();
+await desktop.locator(".subjective-review").waitFor();
+assert.equal(await desktop.locator(".reference-block").count(), await desktop.locator(".case-answer-block").count());
+assert.equal(await desktop.locator(".subjective-rating .rating-button").count(), 4);
+await desktop.locator(".subjective-rating .rating-button").filter({ hasText: "良好" }).click();
+await desktop.locator(".history-entry").waitFor();
+await desktop.screenshot({ path: path.join(outputDir, "fullstack-subjective-case.png"), fullPage: true });
+
+await desktop.getByRole("tab", { name: "论文" }).click();
+await desktop.locator(".essay-editor").waitFor();
+assert.equal(await desktop.getByLabel("论文摘要").count(), 1);
+assert.equal(await desktop.getByLabel("论文正文").count(), 1);
+await desktop.screenshot({ path: path.join(outputDir, "fullstack-subjective-essay.png"), fullPage: true });
+
 await desktop.getByRole("button", { name: "版本记录" }).click();
 await desktop.getByRole("heading", { name: "版本记录" }).waitFor();
 await desktop.locator(".version-entry").first().waitFor();
-assert.equal(await desktop.locator(".version-entry").count(), 10);
-assert.equal(await desktop.locator(".version-entry").first().getByText("v0.10.0").count(), 1);
+assert.equal(await desktop.locator(".version-entry").count(), 11);
+assert.equal(await desktop.locator(".version-entry").first().getByText("v0.11.0").count(), 1);
 await desktop.screenshot({ path: path.join(outputDir, "fullstack-versions.png"), fullPage: true });
 
 const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
@@ -95,6 +157,11 @@ assert.ok(overflow <= 1, `mobile horizontal overflow: ${overflow}px`);
 const actionBox = await mobile.locator(".question-actions").boundingBox();
 assert.ok(actionBox && actionBox.x >= 0 && actionBox.x + actionBox.width <= 390, "mobile action bar overflows the viewport");
 await mobile.screenshot({ path: path.join(outputDir, "fullstack-mobile.png"), fullPage: true });
+await mobile.getByRole("tab", { name: "案例分析" }).click();
+await mobile.locator(".subjective-card").waitFor();
+const subjectiveOverflow = await mobile.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+assert.ok(subjectiveOverflow <= 1, `mobile subjective horizontal overflow: ${subjectiveOverflow}px`);
+await mobile.screenshot({ path: path.join(outputDir, "fullstack-subjective-mobile.png"), fullPage: true });
 
 const dark = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 dark.on("pageerror", (error) => errors.push(error.message));
@@ -111,10 +178,14 @@ assert.deepEqual(failedRequests, []);
 console.log(JSON.stringify({
   desktop: path.join(outputDir, "fullstack-desktop.png"),
   bilingualAnswer: path.join(outputDir, "fullstack-bilingual-answer.png"),
+  subjectiveCase: path.join(outputDir, "fullstack-subjective-case.png"),
+  subjectiveEssay: path.join(outputDir, "fullstack-subjective-essay.png"),
+  subjectiveMobile: path.join(outputDir, "fullstack-subjective-mobile.png"),
   mobile: path.join(outputDir, "fullstack-mobile.png"),
   dark: path.join(outputDir, "fullstack-dark.png"),
   versions: path.join(outputDir, "fullstack-versions.png"),
   mobileHorizontalOverflow: overflow,
+  mobileSubjectiveHorizontalOverflow: subjectiveOverflow,
   pageErrors: errors,
   failedRequests,
 }, null, 2));

@@ -128,5 +128,13 @@ type Store interface {
 	SetFavorite(context.Context, string, bool) error
 	GetStats(context.Context) (Stats, error)
 	ListVersions(context.Context) ([]AppVersion, error)
+	ListSubjectCatalog(context.Context) ([]SubjectCatalogEntry, error)
+	ListSubjectiveItems(context.Context, SubjectiveFilter) ([]PublicSubjectiveItem, error)
+	GetSubjectiveItem(context.Context, string) (SubjectiveItem, error)
+	GetSubjectiveDraft(context.Context, string) (SubjectiveDraft, error)
+	SaveSubjectiveDraft(context.Context, SubjectiveDraftInput) (SubjectiveDraft, error)
+	SubmitSubjectiveAttempt(context.Context, SubjectiveAttemptInput) (SubjectiveAttempt, error)
+	ListSubjectiveAttempts(context.Context, string) ([]SubjectiveAttempt, error)
+	UpdateSubjectiveAttemptRating(context.Context, int64, string) error
 	Close() error
 }

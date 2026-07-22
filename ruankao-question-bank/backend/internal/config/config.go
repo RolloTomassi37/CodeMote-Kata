@@ -11,16 +11,18 @@ import (
 )
 
 type Config struct {
-	Environment    string
-	HTTPAddr       string
-	StoreDriver    string
-	FrontendOrigin string
-	SeedFile       string
-	DBHost         string
-	DBPort         string
-	DBName         string
-	DBUser         string
-	DBPassword     string
+	Environment        string
+	HTTPAddr           string
+	StoreDriver        string
+	FrontendOrigin     string
+	SeedFile           string
+	PapersSeedFile     string
+	SubjectiveSeedFile string
+	DBHost             string
+	DBPort             string
+	DBName             string
+	DBUser             string
+	DBPassword         string
 }
 
 func Load() (Config, error) {
@@ -31,8 +33,11 @@ func Load() (Config, error) {
 	cfg := Config{
 		Environment: env("APP_ENV", "development"), HTTPAddr: env("HTTP_ADDR", "127.0.0.1:8080"),
 		StoreDriver: env("STORE_DRIVER", "memory"), FrontendOrigin: env("FRONTEND_ORIGIN", "http://localhost:5173"),
-		SeedFile: env("SEED_FILE", "seed/questions.json"), DBHost: env("DB_HOST", "127.0.0.1"),
-		DBPort: env("DB_PORT", "3306"), DBName: env("DB_NAME", "ruankao"), DBUser: env("DB_USER", "ruankao"),
+		SeedFile:           env("SEED_FILE", "seed/questions.json"),
+		PapersSeedFile:     env("PAPERS_SEED_FILE", "seed/papers.json"),
+		SubjectiveSeedFile: env("SUBJECTIVE_SEED_FILE", "seed/subjective-items.json"),
+		DBHost:             env("DB_HOST", "127.0.0.1"),
+		DBPort:             env("DB_PORT", "3306"), DBName: env("DB_NAME", "ruankao"), DBUser: env("DB_USER", "ruankao"),
 		DBPassword: os.Getenv("DB_PASSWORD"),
 	}
 	if cfg.StoreDriver != "memory" && cfg.StoreDriver != "mysql" {

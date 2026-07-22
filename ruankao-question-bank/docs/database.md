@@ -25,12 +25,18 @@ go run ./cmd/dbstatus
 | `rq_question_drafts` | OCR 草稿与仍依赖图片的历史候选题 | 147 |
 | `rq_questions` | 可以进入刷题 API 的正式题目 | 1003 |
 | `rq_question_options` | 正式题的选项 | 4012 |
-| `rq_attempts` | 每次作答、正确性和复习难度 | 动态 |
+| `rq_attempts` | 综合知识的每次作答、正确性和复习难度 | 动态 |
 | `rq_favorites` | 收藏题目 | 动态 |
-| `rq_app_versions` | 前端版本记录页面的数据来源 | 10 |
-| `rq_schema_migrations` | 已执行的迁移文件 | 10 |
+| `rq_papers` | 案例分析和论文试卷及来源 | 38 |
+| `rq_subjective_items` | 案例与论文题（已发布 37，草稿 53） | 90 |
+| `rq_subjective_working_drafts` | 每道主观题当前可覆盖的自动保存草稿 | 动态 |
+| `rq_subjective_attempts` | 主观题每次正式提交的作答原文和自评 | 动态 |
+| `rq_app_versions` | 前端版本记录页面的数据来源 | 11 |
+| `rq_schema_migrations` | 已执行的迁移文件 | 11 |
 
 草稿不会直接出现在刷题 API。题干、A-D 文本选项、答案和解析完整且不依赖图片的历史题可以标记“待校验”后发布；图表题继续留在草稿层。发布时将题目写入 `rq_questions` 与 `rq_question_options`，来源记录继续保留以便追溯。
+
+主观题的提取草稿保存在 Git 中的 `data/subjective-drafts.json`，导入 MySQL 后以 `status='草稿'` 保留在 `rq_subjective_items`，便于后续修复和重新发布；练习 API 只返回 `status='已发布'` 的 37 道题。工作草稿以题目为单位覆盖保存；正式提交则向 `rq_subjective_attempts` 追加快照，因此能保留每次作答原文。
 
 ## 关系图
 
@@ -41,6 +47,10 @@ erDiagram
     rq_questions ||--|{ rq_question_options : has
     rq_questions ||--o{ rq_attempts : answered
     rq_questions ||--o| rq_favorites : favorited
+    rq_sources ||--o{ rq_papers : supplies
+    rq_papers ||--o{ rq_subjective_items : contains
+    rq_subjective_items ||--o| rq_subjective_working_drafts : autosaves
+    rq_subjective_items ||--o{ rq_subjective_attempts : submits
 
     rq_sources {
         varchar id PK
@@ -86,6 +96,34 @@ erDiagram
     }
     rq_favorites {
         varchar question_id PK,FK
+    }
+    rq_papers {
+        varchar id PK
+        varchar source_id FK
+        smallint exam_year
+        varchar subject
+        varchar status
+    }
+    rq_subjective_items {
+        varchar id PK
+        varchar paper_id FK
+        varchar item_type
+        longtext prompt
+        json requirements
+        json reference_answer
+        json scoring_points
+    }
+    rq_subjective_working_drafts {
+        varchar item_id PK,FK
+        json answer
+        int elapsed_seconds
+    }
+    rq_subjective_attempts {
+        bigint id PK
+        varchar item_id FK
+        json answer
+        int elapsed_seconds
+        varchar rating
     }
 ```
 

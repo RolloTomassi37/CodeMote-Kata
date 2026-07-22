@@ -134,6 +134,74 @@ CREATE TABLE IF NOT EXISTS rq_favorites (
     CONSTRAINT fk_rq_favorites_question FOREIGN KEY (question_id) REFERENCES rq_questions(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS rq_papers (
+    id VARCHAR(191) NOT NULL,
+    source_id VARCHAR(191) NOT NULL,
+    exam_year SMALLINT NOT NULL,
+    season VARCHAR(32) NOT NULL,
+    subject VARCHAR(32) NOT NULL,
+    title VARCHAR(512) NOT NULL,
+    instructions LONGTEXT NOT NULL,
+    is_recall BOOLEAN NOT NULL DEFAULT FALSE,
+    verified BOOLEAN NOT NULL DEFAULT FALSE,
+    status VARCHAR(32) NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    INDEX idx_rq_papers_filter (subject, exam_year, status),
+    CONSTRAINT fk_rq_papers_source FOREIGN KEY (source_id) REFERENCES rq_sources(id) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS rq_subjective_items (
+    id VARCHAR(191) NOT NULL,
+    paper_id VARCHAR(191) NOT NULL,
+    exam_year SMALLINT NOT NULL,
+    season VARCHAR(32) NOT NULL,
+    subject VARCHAR(32) NOT NULL,
+    item_number VARCHAR(32) NOT NULL,
+    item_type VARCHAR(16) NOT NULL,
+    title VARCHAR(512) NOT NULL,
+    topic VARCHAR(128) NOT NULL,
+    prompt LONGTEXT NOT NULL,
+    requirements JSON NOT NULL,
+    reference_answer JSON NOT NULL,
+    scoring_points JSON NOT NULL,
+    is_recall BOOLEAN NOT NULL DEFAULT FALSE,
+    verified BOOLEAN NOT NULL DEFAULT FALSE,
+    status VARCHAR(32) NOT NULL,
+    source VARCHAR(512) NOT NULL,
+    source_page_start INT NOT NULL DEFAULT 0,
+    source_page_end INT NOT NULL DEFAULT 0,
+    raw_block LONGTEXT NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_rq_subjective_item_number (paper_id, item_number),
+    INDEX idx_rq_subjective_items_filter (subject, exam_year, status),
+    CONSTRAINT fk_rq_subjective_items_paper FOREIGN KEY (paper_id) REFERENCES rq_papers(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS rq_subjective_working_drafts (
+    item_id VARCHAR(191) NOT NULL,
+    answer JSON NOT NULL,
+    elapsed_seconds INT NOT NULL DEFAULT 0,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (item_id),
+    CONSTRAINT fk_rq_subjective_drafts_item FOREIGN KEY (item_id) REFERENCES rq_subjective_items(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS rq_subjective_attempts (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    item_id VARCHAR(191) NOT NULL,
+    answer JSON NOT NULL,
+    elapsed_seconds INT NOT NULL DEFAULT 0,
+    rating VARCHAR(16) NULL,
+    submitted_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    INDEX idx_rq_subjective_attempts_item_time (item_id, submitted_at),
+    CONSTRAINT fk_rq_subjective_attempts_item FOREIGN KEY (item_id) REFERENCES rq_subjective_items(id) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE IF NOT EXISTS rq_app_versions (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     version VARCHAR(32) NOT NULL,
@@ -162,7 +230,8 @@ INSERT INTO rq_app_versions (version, title, description, changes, released_at) 
 ('0.7.0', '历史题分类与 Anki', '按知识领域和题目形式整理 2009-2016 历史候选题。', JSON_ARRAY('分类表映射 600 道历史题', '补全卷尾专业英语分类', '新增知识领域与题目形式筛选字段', '生成按知识领域分层的 Anki 卡组'), '2026-07-21 20:00:00'),
 ('0.8.0', '2017-2022 真题恢复', '恢复现代年份选择题，并将不完整题继续隔离在草稿层。', JSON_ARRAY('恢复 2017-2022 年 409 道完整选择题候选', '修正重复选项、组合填空题干和 OCR 错字', '为恢复题补充中英文知识点', '保留 41 道图表或结构残缺题供后续复原'), '2026-07-21 22:00:00'),
 ('0.9.0', '专注刷题工作台', '参考学习平台原型重构刷题界面，提升题目阅读、进度感知与移动端操作体验。', JSON_ARRAY('新增学习导航、顶部路径与专注模式状态', '重构题目卡、筛选工具栏和提交反馈流程', '新增计时器、分页答题卡与学习表现面板', '适配桌面、平板、手机及明暗主题'), '2026-07-21 23:00:00'),
-('0.10.0', '历史真题连续年份发布', '将 2009-2016 年结构完整且不依赖图片的历史真题发布到可刷题库，并明确展示尚待恢复的年份。', JSON_ARRAY('发布 550 道 2009-2016 年纯文本历史真题', '保留 50 道图表或图片选项题在草稿层继续修复', '年份筛选连续展示 2009-2025 年覆盖状态', '将 2024 年标记为资料待恢复而非假装已有完整题目'), '2026-07-22 12:00:00')
+('0.10.0', '历史真题连续年份发布', '将 2009-2016 年结构完整且不依赖图片的历史真题发布到可刷题库，并明确展示尚待恢复的年份。', JSON_ARRAY('发布 550 道 2009-2016 年纯文本历史真题', '保留 50 道图表或图片选项题在草稿层继续修复', '年份筛选连续展示 2009-2025 年覆盖状态', '将 2024 年标记为资料待恢复而非假装已有完整题目'), '2026-07-22 12:00:00'),
+('0.11.0', '三科练习与主观题作答', '按综合知识、案例分析和论文组织题库，并保存主观题草稿与历次作答。', JSON_ARRAY('三科独立练习入口', '案例按小问作答', '论文结构化写作', '服务端草稿与历史记录'), '2026-07-22 18:00:00')
 ON DUPLICATE KEY UPDATE title=VALUES(title), description=VALUES(description), changes=VALUES(changes);
 
 INSERT IGNORE INTO rq_schema_migrations (version) VALUES
@@ -175,4 +244,5 @@ INSERT IGNORE INTO rq_schema_migrations (version) VALUES
 ('007_history_question_classification.sql'),
 ('008_modern_history_recovery.sql'),
 ('009_focused_practice_workspace.sql'),
-('010_publish_history_questions.sql');
+('010_publish_history_questions.sql'),
+('011_subjective_practice.sql');

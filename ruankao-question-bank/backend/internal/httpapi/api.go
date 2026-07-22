@@ -35,6 +35,13 @@ func New(store domain.Store, logger *slog.Logger, origins string) http.Handler {
 	mux.HandleFunc("PUT /api/v1/questions/{id}/favorite", api.setFavorite)
 	mux.HandleFunc("GET /api/v1/stats", api.stats)
 	mux.HandleFunc("GET /api/v1/versions", api.versions)
+	mux.HandleFunc("GET /api/v1/catalog", api.catalog)
+	mux.HandleFunc("GET /api/v1/subjective-items", api.listSubjectiveItems)
+	mux.HandleFunc("GET /api/v1/subjective-items/{id}/draft", api.getSubjectiveDraft)
+	mux.HandleFunc("PUT /api/v1/subjective-items/{id}/draft", api.saveSubjectiveDraft)
+	mux.HandleFunc("GET /api/v1/subjective-items/{id}/attempts", api.listSubjectiveAttempts)
+	mux.HandleFunc("POST /api/v1/subjective-items/{id}/attempts", api.submitSubjectiveAttempt)
+	mux.HandleFunc("PUT /api/v1/subjective-attempts/{id}/rating", api.updateSubjectiveAttemptRating)
 	return api.middleware(mux)
 }
 

@@ -22,6 +22,15 @@ func TestParseOptionsUsesBatchSafeTimeout(t *testing.T) {
 	if options.extraDraftsFile != "../data/overtake-history-classified.json" {
 		t.Fatalf("extraDraftsFile = %q, want default history drafts", options.extraDraftsFile)
 	}
+	if options.papersFile != "seed/papers.json" {
+		t.Fatalf("papersFile = %q, want default paper seed", options.papersFile)
+	}
+	if options.subjectiveItemsFile != "seed/subjective-items.json" {
+		t.Fatalf("subjectiveItemsFile = %q, want default subjective item seed", options.subjectiveItemsFile)
+	}
+	if options.subjectiveDraftsFile != "../data/subjective-drafts.json" {
+		t.Fatalf("subjectiveDraftsFile = %q, want default subjective drafts", options.subjectiveDraftsFile)
+	}
 }
 
 func TestParseOptionsAllowsTimeoutOverride(t *testing.T) {

@@ -36,7 +36,10 @@ func main() {
 	sort.Strings(tables)
 	result := map[string]any{"database": cfg.DBName, "tables": tables, "counts": map[string]int{}, "metrics": map[string]int{}}
 	counts := result["counts"].(map[string]int)
-	for _, table := range []string{"rq_sources", "rq_question_drafts", "rq_questions", "rq_question_options", "rq_attempts", "rq_favorites", "rq_app_versions"} {
+	for _, table := range []string{
+		"rq_sources", "rq_question_drafts", "rq_questions", "rq_question_options", "rq_attempts", "rq_favorites",
+		"rq_papers", "rq_subjective_items", "rq_subjective_working_drafts", "rq_subjective_attempts", "rq_app_versions",
+	} {
 		if !contains(tables, table) {
 			continue
 		}
@@ -57,6 +60,12 @@ func main() {
 		"orphan_drafts":            "SELECT COUNT(*) FROM rq_question_drafts d LEFT JOIN rq_sources s ON s.id=d.source_id WHERE s.id IS NULL",
 		"orphan_questions":         "SELECT COUNT(*) FROM rq_questions q LEFT JOIN rq_sources s ON s.id=q.source_id WHERE s.id IS NULL",
 		"promoted_draft_conflicts": "SELECT COUNT(*) FROM rq_question_drafts d INNER JOIN rq_questions q ON q.id=d.id",
+	}
+	if contains(tables, "rq_subjective_items") {
+		metricQueries["subjective_published"] = "SELECT COUNT(*) FROM rq_subjective_items WHERE status='已发布'"
+		metricQueries["subjective_drafts"] = "SELECT COUNT(*) FROM rq_subjective_items WHERE status='草稿'"
+		metricQueries["case_published"] = "SELECT COUNT(*) FROM rq_subjective_items WHERE subject='案例分析' AND status='已发布'"
+		metricQueries["essay_published"] = "SELECT COUNT(*) FROM rq_subjective_items WHERE subject='论文' AND status='已发布'"
 	}
 	if hasColumn(ctx, db, "rq_question_drafts", "question_media") && hasColumn(ctx, db, "rq_question_drafts", "corrections") {
 		metricQueries["history_with_media"] = "SELECT COUNT(*) FROM rq_question_drafts WHERE id LIKE 'overtake-%' AND (COALESCE(JSON_LENGTH(question_media), 0)>0 OR COALESCE(JSON_LENGTH(analysis_media), 0)>0)"
