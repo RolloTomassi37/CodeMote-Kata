@@ -13,9 +13,9 @@ backend/cmd/dbstatus/      MySQL 题库状态只读检查
 backend/internal/          领域模型、API、内存/MySQL 存储实现
 backend/migrations/        按版本排列的数据库迁移
 backend/schema/            新数据库完整建表快照
-backend/seed/              39 道已整理题目的标准 JSON 种子
-data/                      OCR、文本语料与待校验题目
-scripts/                   PDF 提取与题库构建脚本
+backend/seed/              453 道已校订题目的标准 JSON 种子
+data/                      OCR、文本语料、待校验题目与人工校订清单
+scripts/                   PDF 提取、校订应用与 Anki 构建脚本
 web/                       旧版单文件 UI 原型，仅作设计对照
 CHANGELOG.md               面向人的版本变化摘要
 docs/VERSIONING.md         版本发布与记录流程
@@ -86,10 +86,63 @@ cd ../frontend
 npm run build
 ```
 
+## 题目校订与 Anki
+
+正式题的修订记录保存在 `data/question-curation-v1.json`，OCR 复原批次保存在 `data/question-recovery-batch-1.json`，原始 OCR 内容继续保留在每题的 `rawBlock` 中。修改清单后，在仓库根目录执行：
+
+```powershell
+python scripts/apply_question_curation.py --check
+python scripts/apply_question_curation.py
+python scripts/apply_question_recovery.py --check
+python scripts/apply_question_recovery.py
+python scripts/classify_draft_questions.py
+python scripts/audit_source_coverage.py
+python -m pip install -r scripts/requirements-anki.txt
+python scripts/build_personal_anki.py
+```
+
+2017-2022 年题目的自动恢复与人工校正规则集中在 `scripts/recover_modern_questions.py`。脚本默认只生成审计结果，确认后使用 `--apply` 合并到正式题库和草稿层：
+
+```powershell
+python scripts/recover_modern_questions.py
+python scripts/recover_modern_questions.py --apply
+python scripts/audit_modern_history.py
+```
+
+完整题干、A-D 选项和答案均通过校验后才会进入正式题库；依赖图表或结构残缺的题继续留在 `data/questions-draft.json`。
+
+## 2009-2016 DOCX 历史候选题
+
+`overtake/soft_examination` 的 2009-2016 年综合知识题以独立候选层导入，不会直接覆盖正式题库：
+
+```powershell
+git clone https://gitee.com/overtake/soft_examination.git tmp/open-source-research/overtake
+python -m pip install -r scripts/requirements-history.txt
+python scripts/import_overtake_history.py
+python scripts/validate_overtake_history.py
+python scripts/classify_overtake_history.py
+python -m pip install -r scripts/requirements-anki.txt
+python scripts/build_overtake_anki.py
+python scripts/validate_overtake_anki.py
+```
+
+导入结果为 `data/overtake-history-drafts.json`、`data/overtake-history-sources.json` 和配套媒体文件；分类后生成 19 个知识领域子牌组，题型以 Anki 标签保存。质量说明见 [历史题导入报告](docs/overtake-history-import.md)，卡组与预览页面输出至 `output/anki/overtake-classified/`。
+
+校验通过后，将基础语料与历史候选题增量写入 MySQL：
+
+```powershell
+cd backend
+go run ./cmd/migrate
+go run ./cmd/importer -extra-sources ../data/overtake-history-sources.json -extra-drafts ../data/overtake-history-classified.json
+go run ./cmd/dbstatus
+```
+
+脚本会检查题目 ID、A-D 选项、答案以及中英文知识点是否完整，再生成 `backend/seed/questions.json`。剩余草稿的分类报告写入 `docs/draft-recovery-plan.md`，Anki 构建结果写入 `output/anki/`。
+
 ## 数据原则
 
 - 视频解析不进入题库。
 - 回忆版按真实考试题收录，并单独标记“回忆真题”。
-- API 列出题目时不返回答案；提交选项后才返回答案与解析。
+- API 列出题目时不返回答案；提交选项后才返回答案、解析与中英文知识点。
 - 原始 OCR 保留来源文件、页码与原文，便于后续校对。
 - 已整理题目进入 `rq_questions`，待校验草稿进入 `rq_question_drafts`，两者不会混入同一个刷题列表。

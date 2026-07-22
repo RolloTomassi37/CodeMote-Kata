@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { AppHeader } from "./components/AppHeader";
+import { AppSidebar } from "./components/AppSidebar";
 import { PracticeView } from "./views/PracticeView";
 import { VersionsView } from "./views/VersionsView";
 import type { Stats, ViewName } from "./types";
@@ -11,7 +12,7 @@ function viewFromHash(): ViewName { return window.location.hash === "#/versions"
 export default function App() {
   const [view, setView] = useState<ViewName>(viewFromHash);
   const [stats, setStats] = useState<Stats>(emptyStats);
-  const [theme, setTheme] = useState<"dark" | "light">(() => localStorage.getItem("ruankao-theme") === "light" ? "light" : "dark");
+  const [theme, setTheme] = useState<"dark" | "light">(() => localStorage.getItem("ruankao-theme") === "dark" ? "dark" : "light");
   useEffect(() => {
     const handleHash = () => setView(viewFromHash());
     window.addEventListener("hashchange", handleHash);
@@ -21,9 +22,12 @@ export default function App() {
   const navigate = useCallback((next: ViewName) => { window.location.hash = next === "versions" ? "/versions" : "/"; }, []);
   const updateStats = useCallback((next: Stats) => setStats(next), []);
   return (
-    <>
-      <AppHeader view={view} stats={stats} theme={theme} onNavigate={navigate} onToggleTheme={() => setTheme((value) => value === "dark" ? "light" : "dark")} />
-      {view === "practice" ? <PracticeView onStatsChange={updateStats} /> : <VersionsView />}
-    </>
+    <div className="workspace-shell">
+      <AppSidebar view={view} stats={stats} onNavigate={navigate} />
+      <div className="workspace-main">
+        <AppHeader view={view} theme={theme} onNavigate={navigate} onToggleTheme={() => setTheme((value) => value === "dark" ? "light" : "dark")} />
+        {view === "practice" ? <PracticeView onStatsChange={updateStats} /> : <VersionsView />}
+      </div>
+    </div>
   );
 }

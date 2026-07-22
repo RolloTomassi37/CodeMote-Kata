@@ -1,0 +1,1027 @@
+{
+  "source_id": "2017-下半年-综合资料-a983bd6d07",
+  "page_number": 25,
+  "width": 1786,
+  "height": 2526,
+  "method": "windows_media_ocr",
+  "render_scale": 3.0,
+  "average_confidence": null,
+  "lines": [
+    {
+      "bbox": [
+        [
+          248.0,
+          87.0
+        ],
+        [
+          518.0,
+          87.0
+        ],
+        [
+          518.0,
+          135.0
+        ],
+        [
+          248.0,
+          135.0
+        ]
+      ],
+      "text": "／軟考达人",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          292.0,
+          150.0
+        ],
+        [
+          525.0,
+          150.0
+        ],
+        [
+          525.0,
+          169.0
+        ],
+        [
+          292.0,
+          169.0
+        ]
+      ],
+      "text": "ruankaodaren.com",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1217.0,
+          155.0
+        ],
+        [
+          1547.0,
+          155.0
+        ],
+        [
+          1547.0,
+          177.0
+        ],
+        [
+          1217.0,
+          177.0
+        ]
+      ],
+      "text": "軟考达人一高效提分的軟考题库",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          271.0,
+          240.0
+        ],
+        [
+          1515.0,
+          240.0
+        ],
+        [
+          1515.0,
+          268.0
+        ],
+        [
+          271.0,
+          268.0
+        ]
+      ],
+      "text": "time,capacity,andreliability.〖ZaretheabilitiestOprotecttheinformationsystemfrom",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          310.0
+        ],
+        [
+          1515.0,
+          310.0
+        ],
+        [
+          1515.0,
+          338.0
+        ],
+        [
+          272.0,
+          338.0
+        ]
+      ],
+      "text": "disruptionanddata|OSS,whethercausedbyanintentionalact.Culturalandpolitical",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          381.0
+        ],
+        [
+          1221.0,
+          381.0
+        ],
+        [
+          1221.0,
+          409.0
+        ],
+        [
+          272.0,
+          409.0
+        ]
+      ],
+      "text": "requirementsarespecifictOthecountriesinwhichthesystemwillbeused",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          336.0,
+          450.0
+        ],
+        [
+          719.0,
+          450.0
+        ],
+        [
+          719.0,
+          479.0
+        ],
+        [
+          336.0,
+          479.0
+        ]
+      ],
+      "text": "(71)A.functionaIrequirements",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          382.0,
+          522.0
+        ],
+        [
+          629.0,
+          522.0
+        ],
+        [
+          629.0,
+          549.0
+        ],
+        [
+          382.0,
+          549.0
+        ]
+      ],
+      "text": "C.systemconstraint",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          335.0,
+          591.0
+        ],
+        [
+          729.0,
+          591.0
+        ],
+        [
+          729.0,
+          619.0
+        ],
+        [
+          335.0,
+          619.0
+        ]
+      ],
+      "text": "(72)A.client-basedarchitecture",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          382.0,
+          661.0
+        ],
+        [
+          674.0,
+          661.0
+        ],
+        [
+          674.0,
+          684.0
+        ],
+        [
+          382.0,
+          684.0
+        ]
+      ],
+      "text": "C.networkarchitecture",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          336.0,
+          731.0
+        ],
+        [
+          742.0,
+          731.0
+        ],
+        [
+          742.0,
+          760.0
+        ],
+        [
+          336.0,
+          760.0
+        ]
+      ],
+      "text": "(73)A.OperationaIrequirements",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          382.0,
+          802.0
+        ],
+        [
+          769.0,
+          802.0
+        ],
+        [
+          769.0,
+          830.0
+        ],
+        [
+          382.0,
+          830.0
+        ]
+      ],
+      "text": "C.AccessCOntro|requirements",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          336.0,
+          872.0
+        ],
+        [
+          754.0,
+          872.0
+        ],
+        [
+          754.0,
+          900.0
+        ],
+        [
+          336.0,
+          900.0
+        ]
+      ],
+      "text": "(74)A.Environmentrequirements",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          382.0,
+          942.0
+        ],
+        [
+          750.0,
+          942.0
+        ],
+        [
+          750.0,
+          970.0
+        ],
+        [
+          382.0,
+          970.0
+        ]
+      ],
+      "text": "C.performancerequirements",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          336.0,
+          1012.0
+        ],
+        [
+          669.0,
+          1012.0
+        ],
+        [
+          669.0,
+          1041.0
+        ],
+        [
+          336.0,
+          1041.0
+        ]
+      ],
+      "text": "(75)A.Safetyrequirements",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          382.0,
+          1084.0
+        ],
+        [
+          822.0,
+          1084.0
+        ],
+        [
+          822.0,
+          1111.0
+        ],
+        [
+          382.0,
+          1111.0
+        ]
+      ],
+      "text": "C.Datamanagementrequirements",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          285.0,
+          1149.0
+        ],
+        [
+          629.0,
+          1149.0
+        ],
+        [
+          629.0,
+          1179.0
+        ],
+        [
+          285.0,
+          1179.0
+        ]
+      ],
+      "text": "〖答案〗BDAcB",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          285.0,
+          1219.0
+        ],
+        [
+          383.0,
+          1219.0
+        ],
+        [
+          383.0,
+          1249.0
+        ],
+        [
+          285.0,
+          1249.0
+        ]
+      ],
+      "text": "〖解析〗",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          966.0,
+          451.0
+        ],
+        [
+          1347.0,
+          451.0
+        ],
+        [
+          1347.0,
+          479.0
+        ],
+        [
+          966.0,
+          479.0
+        ]
+      ],
+      "text": "B.nonfunctionalrequirements",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          966.0,
+          521.0
+        ],
+        [
+          1405.0,
+          521.0
+        ],
+        [
+          1405.0,
+          549.0
+        ],
+        [
+          966.0,
+          549.0
+        ]
+      ],
+      "text": "D，systemoperationalenvironment",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          966.0,
+          591.0
+        ],
+        [
+          1316.0,
+          591.0
+        ],
+        [
+          1316.0,
+          614.0
+        ],
+        [
+          966.0,
+          614.0
+        ]
+      ],
+      "text": "B.server-basedarchitecture",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          966.0,
+          661.0
+        ],
+        [
+          1312.0,
+          661.0
+        ],
+        [
+          1312.0,
+          684.0
+        ],
+        [
+          966.0,
+          684.0
+        ]
+      ],
+      "text": "D.client-serverarchitecture",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          966.0,
+          732.0
+        ],
+        [
+          1235.0,
+          732.0
+        ],
+        [
+          1235.0,
+          760.0
+        ],
+        [
+          966.0,
+          760.0
+        ]
+      ],
+      "text": "B.Speedrequirement",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          966.0,
+          803.0
+        ],
+        [
+          1340.0,
+          803.0
+        ],
+        [
+          1340.0,
+          830.0
+        ],
+        [
+          966.0,
+          830.0
+        ]
+      ],
+      "text": "D.Customizationrequirement",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          966.0,
+          872.0
+        ],
+        [
+          1361.0,
+          872.0
+        ],
+        [
+          1361.0,
+          901.0
+        ],
+        [
+          966.0,
+          901.0
+        ]
+      ],
+      "text": "B.Maintainabilityrequirements",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          966.0,
+          944.0
+        ],
+        [
+          1330.0,
+          944.0
+        ],
+        [
+          1330.0,
+          970.0
+        ],
+        [
+          966.0,
+          970.0
+        ]
+      ],
+      "text": "D.Viruscontroequiements",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          966.0,
+          1014.0
+        ],
+        [
+          1271.0,
+          1014.0
+        ],
+        [
+          1271.0,
+          1041.0
+        ],
+        [
+          966.0,
+          1041.0
+        ]
+      ],
+      "text": "B.Securityrequirements",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          966.0,
+          1084.0
+        ],
+        [
+          1261.0,
+          1084.0
+        ],
+        [
+          1261.0,
+          1111.0
+        ],
+        [
+          966.0,
+          1111.0
+        ]
+      ],
+      "text": "D.Systemrequirements",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          335.0,
+          1265.0
+        ],
+        [
+          1515.0,
+          1265.0
+        ],
+        [
+          1515.0,
+          1322.0
+        ],
+        [
+          335.0,
+          1322.0
+        ]
+      ],
+      "text": "架构设计指定了将要使用的软件和硬件白亏《体架构和布局。架构设计是一个非常复杂",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          274.0,
+          1358.0
+        ],
+        [
+          1511.0,
+          1358.0
+        ],
+        [
+          1511.0,
+          1390.0
+        ],
+        [
+          274.0,
+          1390.0
+        ]
+      ],
+      "text": "的过程，往往留给经验丰富的架构设讠师和顾问。第一步是将（71）细化为更详细的要求，",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          1430.0
+        ],
+        [
+          1291.0,
+          1430.0
+        ],
+        [
+          1291.0,
+          1465.0
+        ],
+        [
+          272.0,
+          1465.0
+        ]
+      ],
+      "text": "然后用于帮助选择要使用的体系结构以及要放置在每个设备上的软件组件。",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          683.0,
+          1500.0
+        ],
+        [
+          1515.0,
+          1500.0
+        ],
+        [
+          1515.0,
+          1530.0
+        ],
+        [
+          683.0,
+          1530.0
+        ]
+      ],
+      "text": "用两层，三层还是n层架构。然后使用需求和体系结构设计",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          1501.0
+        ],
+        [
+          563.0,
+          1501.0
+        ],
+        [
+          563.0,
+          1530.0
+        ],
+        [
+          272.0,
+          1530.0
+        ]
+      ],
+      "text": "在（72）中，还必须、",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          1556.0
+        ],
+        [
+          1515.0,
+          1556.0
+        ],
+        [
+          1515.0,
+          1600.0
+        ],
+        [
+          272.0,
+          1600.0
+        ]
+      ],
+      "text": "来开发硬件和软亻窥范。有四种主要的非功能需求类型可能在设计架构时非常重要。（73）",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          1641.0
+        ],
+        [
+          1515.0,
+          1641.0
+        ],
+        [
+          1515.0,
+          1683.0
+        ],
+        [
+          272.0,
+          1683.0
+        ]
+      ],
+      "text": "指定系统必须执行卵操作环境以及这些操作环境如何随时间变化。（74）注重非功能性要",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          1711.0
+        ],
+        [
+          352.0,
+          1711.0
+        ],
+        [
+          352.0,
+          1740.0
+        ],
+        [
+          272.0,
+          1740.0
+        ]
+      ],
+      "text": "求是、",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          1781.0
+        ],
+        [
+          348.0,
+          1781.0
+        ],
+        [
+          348.0,
+          1810.0
+        ],
+        [
+          272.0,
+          1810.0
+        ]
+      ],
+      "text": "在（7",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          430.0,
+          1711.0
+        ],
+        [
+          724.0,
+          1711.0
+        ],
+        [
+          724.0,
+          1741.0
+        ],
+        [
+          430.0,
+          1741.0
+        ]
+      ],
+      "text": "系统将被使用的国家。",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          433.0,
+          1781.0
+        ],
+        [
+          1515.0,
+          1781.0
+        ],
+        [
+          1515.0,
+          1811.0
+        ],
+        [
+          433.0,
+          1811.0
+        ]
+      ],
+      "text": "，还必须决定是使用两层，三层还是n层架构。然后使用需求和体系结构设计",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          1852.0
+        ],
+        [
+          1515.0,
+          1852.0
+        ],
+        [
+          1515.0,
+          1881.0
+        ],
+        [
+          272.0,
+          1881.0
+        ]
+      ],
+      "text": "来开发硬件和软件规范。有四种主要的非功能需求类型可能在设计架构时非常重要。（73）",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          1922.0
+        ],
+        [
+          1516.0,
+          1922.0
+        ],
+        [
+          1516.0,
+          1952.0
+        ],
+        [
+          272.0,
+          1952.0
+        ]
+      ],
+      "text": "指定系统必须执行的操作环境以及这些操作环境如何随时间变化。（74）侧重于非功能性",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          273.0,
+          1992.0
+        ],
+        [
+          1516.0,
+          1992.0
+        ],
+        [
+          1516.0,
+          2022.0
+        ],
+        [
+          273.0,
+          2022.0
+        ]
+      ],
+      "text": "需求问题，如响应时间，容量和可靠性。（75）是否有能力保护信息系统免受故意行为造",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          2062.0
+        ],
+        [
+          1244.0,
+          2062.0
+        ],
+        [
+          1244.0,
+          2092.0
+        ],
+        [
+          272.0,
+          2092.0
+        ]
+      ],
+      "text": "成的破坏和数据丢失。文化和政治要求是特定于系统将被使用的国家。",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          2133.0
+        ],
+        [
+          1452.0,
+          2133.0
+        ],
+        [
+          1452.0,
+          2165.0
+        ],
+        [
+          272.0,
+          2165.0
+        ]
+      ],
+      "text": "71Afunctionalrequirements（功能需求）Bnonfunctionalrequirements（非功能需求）",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          2203.0
+        ],
+        [
+          1431.0,
+          2203.0
+        ],
+        [
+          1431.0,
+          2235.0
+        ],
+        [
+          272.0,
+          2235.0
+        ]
+      ],
+      "text": "Csystemconstraint（系统约束）Dsystemoperationalenvironment（系统操作环境）",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          2273.0
+        ],
+        [
+          967.0,
+          2273.0
+        ],
+        [
+          967.0,
+          2303.0
+        ],
+        [
+          272.0,
+          2303.0
+        ]
+      ],
+      "text": "72Aclient-basedarchitecture（基于客户端的架构）",
+      "confidence": null
+    }
+  ],
+  "plain_text": "／軟考达人\nruankaodaren.com\n軟考达人一高效提分的軟考题库\ntime,capacity,andreliability.〖ZaretheabilitiestOprotecttheinformationsystemfrom\ndisruptionanddata|OSS,whethercausedbyanintentionalact.Culturalandpolitical\nrequirementsarespecifictOthecountriesinwhichthesystemwillbeused\n(71)A.functionaIrequirements\nC.systemconstraint\n(72)A.client-basedarchitecture\nC.networkarchitecture\n(73)A.OperationaIrequirements\nC.AccessCOntro|requirements\n(74)A.Environmentrequirements\nC.performancerequirements\n(75)A.Safetyrequirements\nC.Datamanagementrequirements\n〖答案〗BDAcB\n〖解析〗\nB.nonfunctionalrequirements\nD，systemoperationalenvironment\nB.server-basedarchitecture\nD.client-serverarchitecture\nB.Speedrequirement\nD.Customizationrequirement\nB.Maintainabilityrequirements\nD.Viruscontroequiements\nB.Securityrequirements\nD.Systemrequirements\n架构设计指定了将要使用的软件和硬件白亏《体架构和布局。架构设计是一个非常复杂\n的过程，往往留给经验丰富的架构设讠师和顾问。第一步是将（71）细化为更详细的要求，\n然后用于帮助选择要使用的体系结构以及要放置在每个设备上的软件组件。\n用两层，三层还是n层架构。然后使用需求和体系结构设计\n在（72）中，还必须、\n来开发硬件和软亻窥范。有四种主要的非功能需求类型可能在设计架构时非常重要。（73）\n指定系统必须执行卵操作环境以及这些操作环境如何随时间变化。（74）注重非功能性要\n求是、\n在（7\n系统将被使用的国家。\n，还必须决定是使用两层，三层还是n层架构。然后使用需求和体系结构设计\n来开发硬件和软件规范。有四种主要的非功能需求类型可能在设计架构时非常重要。（73）\n指定系统必须执行的操作环境以及这些操作环境如何随时间变化。（74）侧重于非功能性\n需求问题，如响应时间，容量和可靠性。（75）是否有能力保护信息系统免受故意行为造\n成的破坏和数据丢失。文化和政治要求是特定于系统将被使用的国家。\n71Afunctionalrequirements（功能需求）Bnonfunctionalrequirements（非功能需求）\nCsystemconstraint（系统约束）Dsystemoperationalenvironment（系统操作环境）\n72Aclient-basedarchitecture（基于客户端的架构）",
+  "engine_elapsed": [
+    1.040566
+  ]
+}

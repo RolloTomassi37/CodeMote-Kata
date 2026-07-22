@@ -1,28 +1,64 @@
-import type { Question } from "../types";
+import { useEffect, useMemo, useState } from "react";
+import { Pause, Play } from "lucide-react";
+import type { Question, Stats } from "../types";
 
 interface Props {
   questions: Question[];
   index: number;
   answeredIds: Set<string>;
+  stats: Stats;
   onMove: (index: number) => void;
 }
 
-export function SessionPanel({ questions, index, answeredIds, onMove }: Props) {
-  const total = questions.length;
-  const progress = total ? Math.round(((index + 1) / total) * 100) : 0;
+export function SessionPanel({ questions, index, answeredIds, stats, onMove }: Props) {
+  const [seconds, setSeconds] = useState(0);
+  const [running, setRunning] = useState(true);
+  useEffect(() => {
+    if (!running) return;
+    const timer = window.setInterval(() => setSeconds((value) => value + 1), 1000);
+    return () => window.clearInterval(timer);
+  }, [running]);
+  useEffect(() => setSeconds(0), [questions]);
+
+  const formattedTime = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+  const pageStart = Math.floor(index / 25) * 25;
+  const visibleQuestions = useMemo(() => questions.slice(pageStart, pageStart + 25), [pageStart, questions]);
+  const sessionAnswered = questions.reduce((count, question) => count + Number(answeredIds.has(question.id)), 0);
+  const accuracy = stats.answered ? `${Math.round(stats.accuracy * 100)}%` : "--";
+
   return (
-    <aside className="session-panel" aria-label="本组状态">
-      <h2>本组状态</h2>
-      <div className="progress-track"><div className="progress-fill" style={{ width: `${progress}%` }} /></div>
-      <div className="progress-head"><span>{total ? index + 1 : 0} / {total}</span><span>{progress}%</span></div>
-      <div className="question-map">
-        {questions.slice(0, 25).map((question, questionIndex) => <button key={question.id} className={`map-dot${index === questionIndex ? " current" : ""}${answeredIds.has(question.id) ? " answered" : ""}`} type="button" onClick={() => onMove(questionIndex)}>{questionIndex + 1}</button>)}
-      </div>
-      <div className="mini-list">
-        <div><span>题目来源</span><strong>历年真题</strong></div>
-        <div><span>当前科目</span><strong>{questions[index]?.subject ?? "--"}</strong></div>
-        <div><span>服务端保存</span><strong>已开启</strong></div>
-      </div>
+    <aside className="right-column" aria-label="答题信息">
+      <section className="side-card timer-card">
+        <div className="timer-head">
+          <div><h2>本次用时</h2><p>{running ? "保持自己的节奏" : "计时已暂停"}</p></div>
+          <button className={running ? "icon-btn" : "icon-btn is-active"} type="button" onClick={() => setRunning((value) => !value)} title={running ? "暂停计时" : "继续计时"} aria-label={running ? "暂停计时" : "继续计时"}>
+            {running ? <Pause size={17} /> : <Play size={17} />}
+          </button>
+        </div>
+        <strong className="timer-value">{formattedTime}</strong>
+        <span className="timer-label">当前练习已完成 {sessionAnswered} 题</span>
+        <div className="timer-line"><span style={{ width: `${questions.length ? (sessionAnswered / questions.length) * 100 : 0}%` }} /></div>
+      </section>
+
+      <section className="side-card answer-card">
+        <div className="answer-head"><h2>答题卡</h2><span>已答 {sessionAnswered} 题</span></div>
+        <div className="question-grid" aria-label="题号导航">
+          {visibleQuestions.map((question, offset) => {
+            const questionIndex = pageStart + offset;
+            return <button key={question.id} className={`q-dot${index === questionIndex ? " current" : ""}${answeredIds.has(question.id) ? " answered" : ""}`} type="button" onClick={() => onMove(questionIndex)} aria-label={`第 ${questionIndex + 1} 题`}>{questionIndex + 1}</button>;
+          })}
+        </div>
+        <div className="legend"><span><i className="done" />已作答</span><span><i className="current" />当前题</span><span><i />未作答</span></div>
+      </section>
+
+      <section className="side-card stats-card">
+        <h2>学习表现</h2>
+        <div className="stat-list">
+          <div><span>累计完成</span><strong>{stats.answered} 题</strong></div>
+          <div><span>正确率</span><strong className="accuracy">{accuracy}</strong></div>
+          <div><span>收藏题目</span><strong>{stats.favorites} 题</strong></div>
+        </div>
+      </section>
     </aside>
   );
 }

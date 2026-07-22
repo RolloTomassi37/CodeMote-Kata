@@ -38,6 +38,16 @@ func New(questions []domain.Question) *Store {
 		questions: questions,
 		favorites: make(map[string]bool),
 		versions: []domain.AppVersion{{
+			Version: "0.5.0", Title: "OCR 复原第一批",
+			Description: "分类 103 个 OCR 草稿块，并对照原 PDF 复原第一批题目。",
+			Changes:     []string{"新增 OCR 草稿分类与复原报告", "复原 29 道题，正式题增至 69 道", "新增题目补齐中英文知识点", "生成 Anki V4 OCR 复原版"},
+			ReleasedAt:  time.Date(2026, 7, 21, 12, 0, 0, 0, time.FixedZone("Asia/Shanghai", 8*60*60)),
+		}, {
+			Version: "0.4.0", Title: "题目校订与双语知识点",
+			Description: "逐页核对正式题并补充中英文知识点。",
+			Changes:     []string{"修正题干、选项、答案与解析中的 OCR 错误", "拆分 2021 年第 16、17 题", "答题后展示中英文知识点", "Anki 卡组同步双语内容"},
+			ReleasedAt:  time.Date(2026, 7, 20, 12, 0, 0, 0, time.FixedZone("Asia/Shanghai", 8*60*60)),
+		}, {
 			Version: "0.3.0", Title: "MySQL 数据整合",
 			Description: "将资料来源、待校验草稿和正式题库统一纳入 MySQL 管理。",
 			Changes:     []string{"保存全部 PDF 来源及规范来源标记", "保存待校验与结构不完整草稿", "正式题、草稿和来源保持可追溯关联", "增加数据库状态检查命令"},
@@ -102,7 +112,8 @@ func (s *Store) SaveAttempt(ctx context.Context, input domain.AttemptInput) (dom
 	}
 	result := domain.AttemptResult{
 		QuestionID: question.ID, Selected: input.Selected, Correct: input.Selected == question.Answer,
-		Answer: question.Answer, Analysis: question.Analysis, Source: question.Source,
+		Answer: question.Answer, Analysis: question.Analysis, KnowledgeZh: question.KnowledgeZh,
+		KnowledgeEn: question.KnowledgeEn, Source: question.Source,
 		Rating: input.Rating, AnsweredAt: time.Now(),
 	}
 	s.mu.Lock()
@@ -174,7 +185,7 @@ func (s *Store) ListVersions(_ context.Context) ([]domain.AppVersion, error) {
 func (s *Store) Close() error { return nil }
 
 func matches(question domain.Question, search string) bool {
-	values := []string{question.Stem, question.Topic, question.Analysis, question.Subject}
+	values := []string{question.Stem, question.Topic, question.Analysis, question.KnowledgeZh, question.KnowledgeEn, question.Subject}
 	for _, option := range question.Options {
 		values = append(values, option)
 	}

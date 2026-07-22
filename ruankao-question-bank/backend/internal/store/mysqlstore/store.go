@@ -37,7 +37,7 @@ func (s *Store) Close() error { return s.db.Close() }
 
 func (s *Store) ListQuestions(ctx context.Context, filter domain.QuestionFilter) ([]domain.Question, error) {
 	query := `SELECT q.id, q.exam_year, q.season, q.subject, q.question_number, q.topic,
-q.is_recall, q.verified, q.status, q.stem, q.answer, q.analysis, q.source,
+q.is_recall, q.verified, q.status, q.stem, q.answer, q.analysis, q.knowledge_zh, q.knowledge_en, q.source,
 q.source_id, q.source_page, q.raw_block, EXISTS(SELECT 1 FROM rq_favorites f WHERE f.question_id=q.id)
 FROM rq_questions q WHERE 1=1`
 	args := make([]any, 0, 5)
@@ -57,8 +57,8 @@ FROM rq_questions q WHERE 1=1`
 	}
 	if filter.Search != "" {
 		like := "%" + filter.Search + "%"
-		query += " AND (q.stem LIKE ? OR q.topic LIKE ? OR q.analysis LIKE ?)"
-		args = append(args, like, like, like)
+		query += " AND (q.stem LIKE ? OR q.topic LIKE ? OR q.analysis LIKE ? OR q.knowledge_zh LIKE ? OR q.knowledge_en LIKE ?)"
+		args = append(args, like, like, like, like, like)
 	}
 	query += " ORDER BY q.exam_year DESC, q.season DESC, q.id"
 
@@ -86,7 +86,7 @@ FROM rq_questions q WHERE 1=1`
 
 func (s *Store) GetQuestion(ctx context.Context, id string) (domain.Question, error) {
 	row := s.db.QueryRowContext(ctx, `SELECT q.id, q.exam_year, q.season, q.subject, q.question_number, q.topic,
-q.is_recall, q.verified, q.status, q.stem, q.answer, q.analysis, q.source,
+q.is_recall, q.verified, q.status, q.stem, q.answer, q.analysis, q.knowledge_zh, q.knowledge_en, q.source,
 q.source_id, q.source_page, q.raw_block, EXISTS(SELECT 1 FROM rq_favorites f WHERE f.question_id=q.id)
 FROM rq_questions q WHERE q.id=?`, id)
 	question, err := scanQuestion(row)
@@ -156,7 +156,8 @@ func (s *Store) SaveAttempt(ctx context.Context, input domain.AttemptInput) (dom
 	}
 	return domain.AttemptResult{
 		ID: attemptID, QuestionID: question.ID, Selected: input.Selected, Correct: input.Selected == question.Answer,
-		Answer: question.Answer, Analysis: question.Analysis, Source: question.Source,
+		Answer: question.Answer, Analysis: question.Analysis, KnowledgeZh: question.KnowledgeZh,
+		KnowledgeEn: question.KnowledgeEn, Source: question.Source,
 		Rating: input.Rating, AnsweredAt: answeredAt,
 	}, nil
 }
@@ -259,17 +260,22 @@ func (s *Store) ImportCorpus(ctx context.Context, sources []domain.Source, draft
 func importSources(ctx context.Context, tx *sql.Tx, sources []domain.Source) error {
 	const query = `INSERT INTO rq_sources
 (id, exam_year, season, subject, is_recall, is_authentic_exam, source_label, verification_note,
-canonical, relative_path, absolute_path, file_name, page_count, size_bytes)
-VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+canonical, relative_path, absolute_path, file_name, page_count, size_bytes, paragraph_count,
+source_repository, source_revision, source_license)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 ON DUPLICATE KEY UPDATE exam_year=VALUES(exam_year), season=VALUES(season), subject=VALUES(subject),
 is_recall=VALUES(is_recall), is_authentic_exam=VALUES(is_authentic_exam), source_label=VALUES(source_label),
 verification_note=VALUES(verification_note), canonical=VALUES(canonical), relative_path=VALUES(relative_path),
-absolute_path=VALUES(absolute_path), file_name=VALUES(file_name), page_count=VALUES(page_count), size_bytes=VALUES(size_bytes)`
+absolute_path=VALUES(absolute_path), file_name=VALUES(file_name), page_count=VALUES(page_count),
+size_bytes=VALUES(size_bytes), paragraph_count=VALUES(paragraph_count),
+source_repository=VALUES(source_repository), source_revision=VALUES(source_revision),
+source_license=VALUES(source_license)`
 	for _, source := range sources {
 		if _, err := tx.ExecContext(ctx, query, source.ID, source.Year, source.Season, source.Subject,
 			source.IsRecall, source.IsAuthenticExam, source.SourceLabel, source.VerificationNote,
 			source.Canonical, source.RelativePath, source.AbsolutePath, source.FileName,
-			source.PageCount, source.SizeBytes); err != nil {
+			source.PageCount, source.SizeBytes, source.ParagraphCount, source.Repository,
+			source.Revision, source.License); err != nil {
 			return fmt.Errorf("upsert source %s: %w", source.ID, err)
 		}
 	}
@@ -279,21 +285,60 @@ absolute_path=VALUES(absolute_path), file_name=VALUES(file_name), page_count=VAL
 func importDrafts(ctx context.Context, tx *sql.Tx, drafts []domain.Question) error {
 	const query = `INSERT INTO rq_question_drafts
 (id, source_id, exam_year, season, subject, question_number, topic, is_recall, verified,
-status, stem, options, answer, analysis, source, source_page, raw_block)
-VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+primary_category, categories, category_en, question_type, question_type_en, classification,
+topic_heuristic, status, stem, options, question_media, option_media, analysis_media, answer, analysis, source,
+source_page, raw_block, source_repository, source_revision, source_path, source_paragraph_start,
+source_paragraph_end, corrections, transcription, source_license, duplicate_of)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 ON DUPLICATE KEY UPDATE source_id=VALUES(source_id), exam_year=VALUES(exam_year), season=VALUES(season),
 subject=VALUES(subject), question_number=VALUES(question_number), topic=VALUES(topic), is_recall=VALUES(is_recall),
 verified=VALUES(verified), status=VALUES(status), stem=VALUES(stem), options=VALUES(options), answer=VALUES(answer),
-analysis=VALUES(analysis), source=VALUES(source), source_page=VALUES(source_page), raw_block=VALUES(raw_block)`
+analysis=VALUES(analysis), source=VALUES(source), source_page=VALUES(source_page), raw_block=VALUES(raw_block),
+primary_category=VALUES(primary_category), categories=VALUES(categories), category_en=VALUES(category_en),
+question_type=VALUES(question_type), question_type_en=VALUES(question_type_en),
+classification=VALUES(classification), topic_heuristic=VALUES(topic_heuristic),
+question_media=VALUES(question_media), option_media=VALUES(option_media), analysis_media=VALUES(analysis_media),
+source_repository=VALUES(source_repository), source_revision=VALUES(source_revision), source_path=VALUES(source_path),
+source_paragraph_start=VALUES(source_paragraph_start), source_paragraph_end=VALUES(source_paragraph_end),
+corrections=VALUES(corrections), transcription=VALUES(transcription), source_license=VALUES(source_license),
+duplicate_of=VALUES(duplicate_of)`
 	for _, draft := range drafts {
 		options, err := json.Marshal(draft.Options)
 		if err != nil {
 			return fmt.Errorf("encode draft options %s: %w", draft.ID, err)
 		}
+		categories, err := json.Marshal(draft.Categories)
+		if err != nil {
+			return fmt.Errorf("encode draft categories %s: %w", draft.ID, err)
+		}
+		classification, err := json.Marshal(draft.Classification)
+		if err != nil {
+			return fmt.Errorf("encode draft classification %s: %w", draft.ID, err)
+		}
+		questionMedia, err := json.Marshal(draft.QuestionMedia)
+		if err != nil {
+			return fmt.Errorf("encode draft question media %s: %w", draft.ID, err)
+		}
+		optionMedia, err := json.Marshal(draft.OptionMedia)
+		if err != nil {
+			return fmt.Errorf("encode draft option media %s: %w", draft.ID, err)
+		}
+		analysisMedia, err := json.Marshal(draft.AnalysisMedia)
+		if err != nil {
+			return fmt.Errorf("encode draft analysis media %s: %w", draft.ID, err)
+		}
+		corrections, err := json.Marshal(draft.Corrections)
+		if err != nil {
+			return fmt.Errorf("encode draft corrections %s: %w", draft.ID, err)
+		}
 		if _, err := tx.ExecContext(ctx, query, draft.ID, draft.SourceID, draft.Year, draft.Season,
-			draft.Subject, draft.Number, draft.Topic, draft.IsRecall, draft.Verified, draft.Status,
-			draft.Stem, options, draft.Answer, draft.Analysis, draft.Source, draft.SourcePage,
-			draft.RawBlock); err != nil {
+			draft.Subject, draft.Number, draft.Topic, draft.IsRecall, draft.Verified,
+			draft.PrimaryCategory, categories, draft.CategoryEn, draft.QuestionType, draft.QuestionTypeEn,
+			classification, draft.TopicHeuristic, draft.Status,
+			draft.Stem, options, questionMedia, optionMedia, analysisMedia, draft.Answer, draft.Analysis,
+			draft.Source, draft.SourcePage, draft.RawBlock, draft.SourceRepository, draft.SourceRevision,
+			draft.SourcePath, draft.SourceParagraphStart, draft.SourceParagraphEnd, corrections,
+			draft.Transcription, draft.License, draft.DuplicateOf); err != nil {
 			return fmt.Errorf("upsert draft %s: %w", draft.ID, err)
 		}
 	}
@@ -302,17 +347,22 @@ analysis=VALUES(analysis), source=VALUES(source), source_page=VALUES(source_page
 
 func importQuestions(ctx context.Context, tx *sql.Tx, questions []domain.Question) error {
 	questionSQL := `INSERT INTO rq_questions
-(id, exam_year, season, subject, question_number, topic, is_recall, verified, status, stem, answer, analysis, source, source_id, source_page, raw_block)
-VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+(id, exam_year, season, subject, question_number, topic, is_recall, verified, status, stem, answer, analysis, knowledge_zh, knowledge_en, source, source_id, source_page, raw_block)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 ON DUPLICATE KEY UPDATE exam_year=VALUES(exam_year), season=VALUES(season), subject=VALUES(subject),
 question_number=VALUES(question_number), topic=VALUES(topic), is_recall=VALUES(is_recall), verified=VALUES(verified),
-status=VALUES(status), stem=VALUES(stem), answer=VALUES(answer), analysis=VALUES(analysis), source=VALUES(source),
+status=VALUES(status), stem=VALUES(stem), answer=VALUES(answer), analysis=VALUES(analysis),
+knowledge_zh=VALUES(knowledge_zh), knowledge_en=VALUES(knowledge_en), source=VALUES(source),
 source_id=VALUES(source_id), source_page=VALUES(source_page), raw_block=VALUES(raw_block)`
 	for _, question := range questions {
 		if _, err := tx.ExecContext(ctx, questionSQL, question.ID, question.Year, question.Season, question.Subject,
 			question.Number, question.Topic, question.IsRecall, question.Verified, question.Status, question.Stem,
-			question.Answer, question.Analysis, question.Source, question.SourceID, question.SourcePage, question.RawBlock); err != nil {
+			question.Answer, question.Analysis, question.KnowledgeZh, question.KnowledgeEn, question.Source,
+			question.SourceID, question.SourcePage, question.RawBlock); err != nil {
 			return fmt.Errorf("upsert question %s: %w", question.ID, err)
+		}
+		if _, err := tx.ExecContext(ctx, "DELETE FROM rq_question_drafts WHERE id=?", question.ID); err != nil {
+			return fmt.Errorf("remove promoted draft %s: %w", question.ID, err)
 		}
 		if _, err := tx.ExecContext(ctx, "DELETE FROM rq_question_options WHERE question_id=?", question.ID); err != nil {
 			return err
@@ -338,7 +388,8 @@ func scanQuestion(row scanner) (domain.Question, error) {
 	var question domain.Question
 	err := row.Scan(&question.ID, &question.Year, &question.Season, &question.Subject, &question.Number,
 		&question.Topic, &question.IsRecall, &question.Verified, &question.Status, &question.Stem,
-		&question.Answer, &question.Analysis, &question.Source, &question.SourceID, &question.SourcePage,
+		&question.Answer, &question.Analysis, &question.KnowledgeZh, &question.KnowledgeEn,
+		&question.Source, &question.SourceID, &question.SourcePage,
 		&question.RawBlock, &question.Favorite)
 	return question, err
 }

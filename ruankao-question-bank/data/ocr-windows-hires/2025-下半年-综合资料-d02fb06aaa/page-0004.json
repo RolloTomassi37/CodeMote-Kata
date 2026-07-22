@@ -1,0 +1,1005 @@
+{
+  "source_id": "2025-下半年-综合资料-d02fb06aaa",
+  "page_number": 4,
+  "width": 1786,
+  "height": 2526,
+  "method": "windows_media_ocr",
+  "render_scale": 3.0,
+  "average_confidence": null,
+  "lines": [
+    {
+      "bbox": [
+        [
+          750.0,
+          56.0
+        ],
+        [
+          1035.0,
+          56.0
+        ],
+        [
+          1035.0,
+          79.0
+        ],
+        [
+          750.0,
+          79.0
+        ]
+      ],
+      "text": "淘宝搜索：文老师软考教育",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          678.0,
+          85.0
+        ],
+        [
+          1109.0,
+          85.0
+        ],
+        [
+          1109.0,
+          107.0
+        ],
+        [
+          678.0,
+          107.0
+        ]
+      ],
+      "text": "浏览器输入网址：wenlaoshi.taobao.com",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          141.0,
+          267.0
+        ],
+        [
+          879.0,
+          267.0
+        ],
+        [
+          879.0,
+          299.0
+        ],
+        [
+          141.0,
+          299.0
+        ]
+      ],
+      "text": "4．8．MuIti-agentsystemscan0perateundervarious",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1000.0,
+          267.0
+        ],
+        [
+          1677.0,
+          267.0
+        ],
+        [
+          1677.0,
+          297.0
+        ],
+        [
+          1000.0,
+          297.0
+        ]
+      ],
+      "text": "．lncentralizednetWOrkS，acentralunitcontains",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          141.0,
+          326.0
+        ],
+        [
+          186.0,
+          326.0
+        ],
+        [
+          186.0,
+          350.0
+        ],
+        [
+          141.0,
+          350.0
+        ]
+      ],
+      "text": "the",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          331.0,
+          325.0
+        ],
+        [
+          1676.0,
+          325.0
+        ],
+        [
+          1676.0,
+          357.0
+        ],
+        [
+          331.0,
+          357.0
+        ]
+      ],
+      "text": "knowledgebaseconnectstheagentsandoverseestheirinformation.AstrengthOfthis",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          142.0,
+          383.0
+        ],
+        [
+          1066.0,
+          383.0
+        ],
+        [
+          1066.0,
+          415.0
+        ],
+        [
+          142.0,
+          415.0
+        ]
+      ],
+      "text": "structureiStheeaseOfcommunicationbetweenagentsand",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1211.0,
+          383.0
+        ],
+        [
+          1677.0,
+          383.0
+        ],
+        [
+          1677.0,
+          415.0
+        ],
+        [
+          1211.0,
+          415.0
+        ]
+      ],
+      "text": "knowledge.AweaknessOfthe",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          142.0,
+          441.0
+        ],
+        [
+          1441.0,
+          441.0
+        ],
+        [
+          1441.0,
+          473.0
+        ],
+        [
+          142.0,
+          473.0
+        ]
+      ],
+      "text": "centralityisthedependenceonthecentralunit;ifitfailstheentiresystemOfagentsfails.",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          140.0,
+          508.0
+        ],
+        [
+          1019.0,
+          508.0
+        ],
+        [
+          1019.0,
+          540.0
+        ],
+        [
+          140.0,
+          540.0
+        ]
+      ],
+      "text": "Agentsindecentralizednetworksshareinformationwiththeir",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1145.0,
+          508.0
+        ],
+        [
+          1676.0,
+          508.0
+        ],
+        [
+          1676.0,
+          540.0
+        ],
+        [
+          1145.0,
+          540.0
+        ]
+      ],
+      "text": "agentsinsteadOfaglObalknowledge",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          143.0,
+          566.0
+        ],
+        [
+          1677.0,
+          566.0
+        ],
+        [
+          1677.0,
+          598.0
+        ],
+        [
+          143.0,
+          598.0
+        ]
+      ],
+      "text": "base.SomebenefitsOfdecentralizednetworksarerobustnessandmodularity.ThefailureOfoneagent",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          142.0,
+          625.0
+        ],
+        [
+          1676.0,
+          625.0
+        ],
+        [
+          1676.0,
+          656.0
+        ],
+        [
+          142.0,
+          656.0
+        ]
+      ],
+      "text": "doesnOtcausetheoverallsystemtOfailsincethereisnocentra》unit.OnechallengeOfdecentralized",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          142.0,
+          683.0
+        ],
+        [
+          272.0,
+          683.0
+        ],
+        [
+          272.0,
+          714.0
+        ],
+        [
+          142.0,
+          714.0
+        ]
+      ],
+      "text": "agentsiS",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          402.0,
+          683.0
+        ],
+        [
+          1127.0,
+          683.0
+        ],
+        [
+          1127.0,
+          714.0
+        ],
+        [
+          402.0,
+          714.0
+        ]
+      ],
+      "text": "theirbehaviortObenefitothercooperatingagents.",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          140.0,
+          750.0
+        ],
+        [
+          1055.0,
+          750.0
+        ],
+        [
+          1055.0,
+          781.0
+        ],
+        [
+          140.0,
+          781.0
+        ]
+      ],
+      "text": "A.structuresB.architecturesC.frameworksD.designs",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          318.0,
+          816.0
+        ],
+        [
+          833.0,
+          816.0
+        ],
+        [
+          833.0,
+          842.0
+        ],
+        [
+          318.0,
+          842.0
+        ]
+      ],
+      "text": "B.GlobalC.sharedD.centra|",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          140.0,
+          817.0
+        ],
+        [
+          224.0,
+          817.0
+        ],
+        [
+          224.0,
+          842.0
+        ],
+        [
+          140.0,
+          842.0
+        ]
+      ],
+      "text": "A.c",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          140.0,
+          875.0
+        ],
+        [
+          993.0,
+          875.0
+        ],
+        [
+          993.0,
+          906.0
+        ],
+        [
+          140.0,
+          906.0
+        ]
+      ],
+      "text": "A.diverseB.specializedC.uniformD.common",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          140.0,
+          933.0
+        ],
+        [
+          306.0,
+          933.0
+        ],
+        [
+          306.0,
+          964.0
+        ],
+        [
+          140.0,
+          964.0
+        ]
+      ],
+      "text": "A.adjacent",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          375.0,
+          933.0
+        ],
+        [
+          1077.0,
+          933.0
+        ],
+        [
+          1077.0,
+          964.0
+        ],
+        [
+          375.0,
+          964.0
+        ]
+      ],
+      "text": "B.neighboringC.connectedD.surrounding",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          140.0,
+          991.0
+        ],
+        [
+          1064.0,
+          991.0
+        ],
+        [
+          1064.0,
+          1022.0
+        ],
+        [
+          140.0,
+          1022.0
+        ]
+      ],
+      "text": "A.organizingB.coordinatingC.managingD.controlling",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          141.0,
+          1046.0
+        ],
+        [
+          509.0,
+          1046.0
+        ],
+        [
+          509.0,
+          1079.0
+        ],
+        [
+          141.0,
+          1079.0
+        ]
+      ],
+      "text": "答案．BBCBD",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          143.0,
+          1107.0
+        ],
+        [
+          370.0,
+          1107.0
+        ],
+        [
+          370.0,
+          1132.0
+        ],
+        [
+          143.0,
+          1132.0
+        ]
+      ],
+      "text": "B.architectures",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          141.0,
+          1162.0
+        ],
+        [
+          1678.0,
+          1162.0
+        ],
+        [
+          1678.0,
+          1196.0
+        ],
+        [
+          141.0,
+          1196.0
+        ]
+      ],
+      "text": "解析：原文指多智能体系统可以在不同的\"架构\"下运行。\"architectures\"专指系统或网络的结构十，符",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          108.0,
+          1220.0
+        ],
+        [
+          1677.0,
+          1220.0
+        ],
+        [
+          1677.0,
+          1256.0
+        ],
+        [
+          108.0,
+          1256.0
+        ]
+      ],
+      "text": "合上下文。其他选项：A.structures（结构）较泛；C.frameworks（框架）多指概念或软件框架；D.designs",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          129.0,
+          1279.0
+        ],
+        [
+          1000.0,
+          1279.0
+        ],
+        [
+          1000.0,
+          1312.0
+        ],
+        [
+          129.0,
+          1312.0
+        ]
+      ],
+      "text": "（设计）偏重设计过程或方案，均不如\"architectures\"准确。",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          141.0,
+          1337.0
+        ],
+        [
+          433.0,
+          1337.0
+        ],
+        [
+          433.0,
+          1372.0
+        ],
+        [
+          141.0,
+          1372.0
+        ]
+      ],
+      "text": "正确答案：B.global",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          141.0,
+          1395.0
+        ],
+        [
+          1677.0,
+          1395.0
+        ],
+        [
+          1677.0,
+          1429.0
+        ],
+        [
+          141.0,
+          1429.0
+        ]
+      ],
+      "text": "解析：集中式网络的特点是由中央单元持有\"全局\"知识库。A.local（本地）与集中式概念相反，c.shared",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          129.0,
+          1453.0
+        ],
+        [
+          1677.0,
+          1453.0
+        ],
+        [
+          1677.0,
+          1487.0
+        ],
+        [
+          129.0,
+          1487.0
+        ]
+      ],
+      "text": "（共享）可描述分散式网络；D.central（中心的）虽相关，但通常用于描述单元本身而非知识库的属性，而",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          142.0,
+          1511.0
+        ],
+        [
+          685.0,
+          1511.0
+        ],
+        [
+          685.0,
+          1546.0
+        ],
+        [
+          142.0,
+          1546.0
+        ]
+      ],
+      "text": "globalknowledgebase\"是固定表述。",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          141.0,
+          1569.0
+        ],
+        [
+          456.0,
+          1569.0
+        ],
+        [
+          456.0,
+          1602.0
+        ],
+        [
+          141.0,
+          1602.0
+        ]
+      ],
+      "text": "正确答案：C.uniform",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          141.0,
+          1627.0
+        ],
+        [
+          1657.0,
+          1627.0
+        ],
+        [
+          1657.0,
+          1662.0
+        ],
+        [
+          141.0,
+          1662.0
+        ]
+      ],
+      "text": "解析：集中式网络的优点之一是通信便捷和知识\"统一\"。A.diverse（多样）和B.specialized（专门化）",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          108.0,
+          1685.0
+        ],
+        [
+          1619.0,
+          1685.0
+        ],
+        [
+          1619.0,
+          1719.0
+        ],
+        [
+          108.0,
+          1719.0
+        ]
+      ],
+      "text": "与集中式特点不符；D.common（共同）虽接近，但\"uniform\"更强调标准一致，是技术文献常用表述。",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          141.0,
+          1743.0
+        ],
+        [
+          517.0,
+          1743.0
+        ],
+        [
+          517.0,
+          1778.0
+        ],
+        [
+          141.0,
+          1778.0
+        ]
+      ],
+      "text": "正确答案：巳neighboring",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          141.0,
+          1801.0
+        ],
+        [
+          1676.0,
+          1801.0
+        ],
+        [
+          1676.0,
+          1837.0
+        ],
+        [
+          141.0,
+          1837.0
+        ]
+      ],
+      "text": "解析：分散式网络中，智能体与\"相邻\"智能体共享信息。A.adjacent（毗邻）多指物理位置相邻；C.connected",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          129.0,
+          1859.0
+        ],
+        [
+          1677.0,
+          1859.0
+        ],
+        [
+          1677.0,
+          1895.0
+        ],
+        [
+          129.0,
+          1895.0
+        ]
+      ],
+      "text": "（连接的）和D.surrounding（周围的）不够准确；\"neighboringagents\"是分布式系统中的标准术语，指拓",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          108.0,
+          1917.0
+        ],
+        [
+          481.0,
+          1917.0
+        ],
+        [
+          481.0,
+          1950.0
+        ],
+        [
+          108.0,
+          1950.0
+        ]
+      ],
+      "text": "扌卜结构中的直接相邻节点。",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          141.0,
+          1975.0
+        ],
+        [
+          524.0,
+          1975.0
+        ],
+        [
+          524.0,
+          2011.0
+        ],
+        [
+          141.0,
+          2011.0
+        ]
+      ],
+      "text": "正确答案：B.coordinating",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          141.0,
+          2034.0
+        ],
+        [
+          1656.0,
+          2034.0
+        ],
+        [
+          1656.0,
+          2069.0
+        ],
+        [
+          141.0,
+          2069.0
+        ]
+      ],
+      "text": "解析：分散式智能体的挑战是\"协调\"行为以使其他合作智能体受益。A.organizing（组织）偏重整体安排；",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          109.0,
+          2091.0
+        ],
+        [
+          1672.0,
+          2091.0
+        ],
+        [
+          1672.0,
+          2127.0
+        ],
+        [
+          109.0,
+          2127.0
+        ]
+      ],
+      "text": "C.managing（管理）和D.controlling（控制）带有集中式意味；\"coordinating\"强调分布式主体间的协同，",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          108.0,
+          2150.0
+        ],
+        [
+          514.0,
+          2150.0
+        ],
+        [
+          514.0,
+          2183.0
+        ],
+        [
+          108.0,
+          2183.0
+        ]
+      ],
+      "text": "是多智能体系统的核心概念。",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          750.0,
+          2424.0
+        ],
+        [
+          1035.0,
+          2424.0
+        ],
+        [
+          1035.0,
+          2446.0
+        ],
+        [
+          750.0,
+          2446.0
+        ]
+      ],
+      "text": "淘宝搜索：文老师软考教育",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          678.0,
+          2453.0
+        ],
+        [
+          852.0,
+          2453.0
+        ],
+        [
+          852.0,
+          2475.0
+        ],
+        [
+          678.0,
+          2475.0
+        ]
+      ],
+      "text": "浏览器输入网址：",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          869.0,
+          2455.0
+        ],
+        [
+          1109.0,
+          2455.0
+        ],
+        [
+          1109.0,
+          2473.0
+        ],
+        [
+          869.0,
+          2473.0
+        ]
+      ],
+      "text": "wenlaoshi.taobao.COIII",
+      "confidence": null
+    }
+  ],
+  "plain_text": "淘宝搜索：文老师软考教育\n浏览器输入网址：wenlaoshi.taobao.com\n4．8．MuIti-agentsystemscan0perateundervarious\n．lncentralizednetWOrkS，acentralunitcontains\nthe\nknowledgebaseconnectstheagentsandoverseestheirinformation.AstrengthOfthis\nstructureiStheeaseOfcommunicationbetweenagentsand\nknowledge.AweaknessOfthe\ncentralityisthedependenceonthecentralunit;ifitfailstheentiresystemOfagentsfails.\nAgentsindecentralizednetworksshareinformationwiththeir\nagentsinsteadOfaglObalknowledge\nbase.SomebenefitsOfdecentralizednetworksarerobustnessandmodularity.ThefailureOfoneagent\ndoesnOtcausetheoverallsystemtOfailsincethereisnocentra》unit.OnechallengeOfdecentralized\nagentsiS\ntheirbehaviortObenefitothercooperatingagents.\nA.structuresB.architecturesC.frameworksD.designs\nB.GlobalC.sharedD.centra|\nA.c\nA.diverseB.specializedC.uniformD.common\nA.adjacent\nB.neighboringC.connectedD.surrounding\nA.organizingB.coordinatingC.managingD.controlling\n答案．BBCBD\nB.architectures\n解析：原文指多智能体系统可以在不同的\"架构\"下运行。\"architectures\"专指系统或网络的结构十，符\n合上下文。其他选项：A.structures（结构）较泛；C.frameworks（框架）多指概念或软件框架；D.designs\n（设计）偏重设计过程或方案，均不如\"architectures\"准确。\n正确答案：B.global\n解析：集中式网络的特点是由中央单元持有\"全局\"知识库。A.local（本地）与集中式概念相反，c.shared\n（共享）可描述分散式网络；D.central（中心的）虽相关，但通常用于描述单元本身而非知识库的属性，而\nglobalknowledgebase\"是固定表述。\n正确答案：C.uniform\n解析：集中式网络的优点之一是通信便捷和知识\"统一\"。A.diverse（多样）和B.specialized（专门化）\n与集中式特点不符；D.common（共同）虽接近，但\"uniform\"更强调标准一致，是技术文献常用表述。\n正确答案：巳neighboring\n解析：分散式网络中，智能体与\"相邻\"智能体共享信息。A.adjacent（毗邻）多指物理位置相邻；C.connected\n（连接的）和D.surrounding（周围的）不够准确；\"neighboringagents\"是分布式系统中的标准术语，指拓\n扌卜结构中的直接相邻节点。\n正确答案：B.coordinating\n解析：分散式智能体的挑战是\"协调\"行为以使其他合作智能体受益。A.organizing（组织）偏重整体安排；\nC.managing（管理）和D.controlling（控制）带有集中式意味；\"coordinating\"强调分布式主体间的协同，\n是多智能体系统的核心概念。\n淘宝搜索：文老师软考教育\n浏览器输入网址：\nwenlaoshi.taobao.COIII",
+  "engine_elapsed": [
+    1.146868
+  ]
+}

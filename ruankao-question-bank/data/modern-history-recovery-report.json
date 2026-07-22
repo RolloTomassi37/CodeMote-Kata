@@ -1,0 +1,95 @@
+{
+  "scope": "2017-2022 modern question recovery",
+  "references": [
+    "https://www.educity.cn/rk/zt/201711fenshu/zhentipdf/jiagou1.pdf?fcode=h58_e1178",
+    "https://cloud.tencent.com/developer/article/2079684",
+    "https://www.lightsoft.tech/doquestion/subject?doType=0&subjectId=5a54594b40e24123843cb0cda46eaa8a"
+  ],
+  "totalCandidates": 450,
+  "ready": 409,
+  "drafts": 41,
+  "readyByYear": {
+    "2017": 65,
+    "2018": 68,
+    "2019": 66,
+    "2020": 72,
+    "2021": 68,
+    "2022": 70
+  },
+  "draftsByYear": {
+    "2017": 10,
+    "2018": 7,
+    "2019": 9,
+    "2020": 3,
+    "2021": 7,
+    "2022": 5
+  },
+  "issueCounts": {
+    "依赖缺失或未打包的原题图表": 16,
+    "题面未从参考文本中切出": 1,
+    "A-D 选项不完整": 5,
+    "题干不完整": 3,
+    "存在完全重复的选项，需核对原卷": 4,
+    "题目依赖图表，媒体尚未接入本地题库": 23
+  },
+  "answerCrossCheckDisagreements": 54,
+  "draftQuestionNumbers": {
+    "2017": [
+      6,
+      7,
+      8,
+      11,
+      25,
+      52,
+      64,
+      65,
+      69,
+      70
+    ],
+    "2018": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      69
+    ],
+    "2019": [
+      1,
+      2,
+      3,
+      44,
+      45,
+      46,
+      47,
+      48,
+      70
+    ],
+    "2020": [
+      1,
+      6,
+      10
+    ],
+    "2021": [
+      1,
+      2,
+      4,
+      7,
+      8,
+      34,
+      70
+    ],
+    "2022": [
+      1,
+      2,
+      4,
+      8,
+      70
+    ]
+  },
+  "applied": true,
+  "skippedExistingReady": 25,
+  "mergedReady": 384,
+  "removedPromotedDrafts": 47
+}

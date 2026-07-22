@@ -17,6 +17,8 @@ func main() {
 	sourcesFile := flag.String("sources", "../data/sources.json", "source JSON file")
 	draftsFile := flag.String("drafts", "../data/questions-draft.json", "draft question JSON file")
 	questionsFile := flag.String("questions", "seed/questions.json", "ready question JSON file")
+	extraSourcesFile := flag.String("extra-sources", "", "optional additional source JSON file")
+	extraDraftsFile := flag.String("extra-drafts", "", "optional additional draft question JSON file")
 	flag.Parse()
 	cfg, err := config.Load()
 	fail(err)
@@ -25,6 +27,17 @@ func main() {
 	fail(readJSON(*sourcesFile, &sources))
 	fail(readJSON(*draftsFile, &drafts))
 	fail(readJSON(*questionsFile, &questions))
+	if (*extraSourcesFile == "") != (*extraDraftsFile == "") {
+		fail(fmt.Errorf("extra-sources and extra-drafts must be provided together"))
+	}
+	if *extraSourcesFile != "" {
+		var extraSources []domain.Source
+		var extraDrafts []domain.Question
+		fail(readJSON(*extraSourcesFile, &extraSources))
+		fail(readJSON(*extraDraftsFile, &extraDrafts))
+		sources = append(sources, extraSources...)
+		drafts = append(drafts, extraDrafts...)
+	}
 	if len(sources) == 0 || len(questions) == 0 {
 		fail(fmt.Errorf("source and ready question files must not be empty"))
 	}

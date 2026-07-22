@@ -1,0 +1,2083 @@
+{
+  "version": "1.0.0",
+  "generatedOn": "2026-07-21",
+  "summary": {
+    "totalDraftBlocks": 103,
+    "alreadyCuratedBlocks": 53,
+    "pendingRecoveryBlocks": 50,
+    "countsByCategory": {
+      "already_curated": 53,
+      "multi_question_block": 1,
+      "missing_3_options": 10,
+      "partially_recovered": 1,
+      "missing_1_option": 21,
+      "missing_2_options": 17
+    },
+    "countsByYear": {
+      "2009": {
+        "already_curated": 1
+      },
+      "2020": {
+        "multi_question_block": 1
+      },
+      "2021": {
+        "missing_3_options": 2,
+        "already_curated": 19,
+        "partially_recovered": 1,
+        "missing_1_option": 6,
+        "missing_2_options": 5
+      },
+      "2023": {
+        "already_curated": 15,
+        "missing_1_option": 7,
+        "missing_2_options": 5,
+        "missing_3_options": 5
+      },
+      "2025": {
+        "already_curated": 18,
+        "missing_2_options": 7,
+        "missing_1_option": 8,
+        "missing_3_options": 3
+      }
+    }
+  },
+  "categories": {
+    "already_curated": {
+      "label": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯"
+    },
+    "partially_recovered": {
+      "label": "部分复原，仍有子题缺失",
+      "priority": "P1",
+      "action": "保留已恢复子题，继续查找缺失题面"
+    },
+    "complete_single_review": {
+      "label": "四选项完整，待人工校对",
+      "priority": "P0",
+      "action": "逐页核对后可直接晋升"
+    },
+    "multi_question_block": {
+      "label": "多题粘连或复合答案",
+      "priority": "P1",
+      "action": "按题号拆分并重建独立选项"
+    },
+    "missing_1_option": {
+      "label": "缺 1 个选项",
+      "priority": "P1",
+      "action": "对照同页版面补齐一个选项"
+    },
+    "missing_2_options": {
+      "label": "缺 2 个选项",
+      "priority": "P2",
+      "action": "结合页面图像重排选项"
+    },
+    "missing_3_options": {
+      "label": "仅识别 1 个选项",
+      "priority": "P3",
+      "action": "需要页面级重建或表格识别"
+    }
+  },
+  "items": [
+    {
+      "id": "2009-下半年-综合资料-cba06b8ea3-p0030-q0",
+      "year": 2009,
+      "sourceId": "2009-下半年-综合资料-cba06b8ea3",
+      "sourcePage": 30,
+      "number": "第 0 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 1,
+      "optionKeys": [
+        "A"
+      ],
+      "answer": "D",
+      "flags": [
+        "题号识别异常"
+      ]
+    },
+    {
+      "id": "2020-下半年-综合知识-077e2c6c89-p0007-q10",
+      "year": 2020,
+      "sourceId": "2020-下半年-综合知识-077e2c6c89",
+      "sourcePage": 7,
+      "number": "第 10 题",
+      "category": "multi_question_block",
+      "categoryLabel": "多题粘连或复合答案",
+      "priority": "P1",
+      "action": "按题号拆分并重建独立选项",
+      "optionCount": 2,
+      "optionKeys": [
+        "B",
+        "C"
+      ],
+      "answer": "BADC",
+      "flags": [
+        "复合答案 BADC"
+      ]
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0002-q2",
+      "year": 2021,
+      "sourceId": "2021-下半年-综合资料-38c4e4341e",
+      "sourcePage": 2,
+      "number": "第 2 题",
+      "category": "missing_3_options",
+      "categoryLabel": "仅识别 1 个选项",
+      "priority": "P3",
+      "action": "需要页面级重建或表格识别",
+      "optionCount": 1,
+      "optionKeys": [
+        "A"
+      ],
+      "answer": "C",
+      "flags": []
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0002-q3",
+      "year": 2021,
+      "sourceId": "2021-下半年-综合资料-38c4e4341e",
+      "sourcePage": 2,
+      "number": "第 3 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "C",
+      "flags": []
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0003-q4",
+      "year": 2021,
+      "sourceId": "2021-下半年-综合资料-38c4e4341e",
+      "sourcePage": 3,
+      "number": "第 4 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "B",
+      "flags": []
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0003-q5&6",
+      "year": 2021,
+      "sourceId": "2021-下半年-综合资料-38c4e4341e",
+      "sourcePage": 3,
+      "number": "第 5&6 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "BC",
+      "flags": [
+        "复合答案 BC"
+      ]
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0004-q7&8",
+      "year": 2021,
+      "sourceId": "2021-下半年-综合资料-38c4e4341e",
+      "sourcePage": 4,
+      "number": "第 7&8 题",
+      "category": "partially_recovered",
+      "categoryLabel": "部分复原，仍有子题缺失",
+      "priority": "P1",
+      "action": "保留已恢复子题，继续查找缺失题面",
+      "optionCount": 1,
+      "optionKeys": [
+        "A"
+      ],
+      "answer": "C",
+      "flags": []
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0004-q9",
+      "year": 2021,
+      "sourceId": "2021-下半年-综合资料-38c4e4341e",
+      "sourcePage": 4,
+      "number": "第 9 题",
+      "category": "missing_1_option",
+      "categoryLabel": "缺 1 个选项",
+      "priority": "P1",
+      "action": "对照同页版面补齐一个选项",
+      "optionCount": 3,
+      "optionKeys": [
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "B",
+      "flags": []
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0005-q10",
+      "year": 2021,
+      "sourceId": "2021-下半年-综合资料-38c4e4341e",
+      "sourcePage": 5,
+      "number": "第 10 题",
+      "category": "missing_2_options",
+      "categoryLabel": "缺 2 个选项",
+      "priority": "P2",
+      "action": "结合页面图像重排选项",
+      "optionCount": 2,
+      "optionKeys": [
+        "A",
+        "D"
+      ],
+      "answer": "C",
+      "flags": []
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0005-q11",
+      "year": 2021,
+      "sourceId": "2021-下半年-综合资料-38c4e4341e",
+      "sourcePage": 5,
+      "number": "第 11 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "C",
+      "flags": []
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0006-q14",
+      "year": 2021,
+      "sourceId": "2021-下半年-综合资料-38c4e4341e",
+      "sourcePage": 6,
+      "number": "第 14 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "A",
+      "flags": []
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0006-q15",
+      "year": 2021,
+      "sourceId": "2021-下半年-综合资料-38c4e4341e",
+      "sourcePage": 6,
+      "number": "第 15 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "A",
+      "flags": []
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0006-q16&17",
+      "year": 2021,
+      "sourceId": "2021-下半年-综合资料-38c4e4341e",
+      "sourcePage": 6,
+      "number": "第 16&17 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "A",
+      "flags": []
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0007-q19",
+      "year": 2021,
+      "sourceId": "2021-下半年-综合资料-38c4e4341e",
+      "sourcePage": 7,
+      "number": "第 19 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "D",
+      "flags": []
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0008-q22",
+      "year": 2021,
+      "sourceId": "2021-下半年-综合资料-38c4e4341e",
+      "sourcePage": 8,
+      "number": "第 22 题",
+      "category": "missing_2_options",
+      "categoryLabel": "缺 2 个选项",
+      "priority": "P2",
+      "action": "结合页面图像重排选项",
+      "optionCount": 2,
+      "optionKeys": [
+        "A",
+        "B"
+      ],
+      "answer": "B",
+      "flags": []
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0008-q23",
+      "year": 2021,
+      "sourceId": "2021-下半年-综合资料-38c4e4341e",
+      "sourcePage": 8,
+      "number": "第 23 题",
+      "category": "missing_1_option",
+      "categoryLabel": "缺 1 个选项",
+      "priority": "P1",
+      "action": "对照同页版面补齐一个选项",
+      "optionCount": 3,
+      "optionKeys": [
+        "A",
+        "B",
+        "D"
+      ],
+      "answer": "D",
+      "flags": []
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0008-q24",
+      "year": 2021,
+      "sourceId": "2021-下半年-综合资料-38c4e4341e",
+      "sourcePage": 8,
+      "number": "第 24 题",
+      "category": "missing_1_option",
+      "categoryLabel": "缺 1 个选项",
+      "priority": "P1",
+      "action": "对照同页版面补齐一个选项",
+      "optionCount": 3,
+      "optionKeys": [
+        "A",
+        "B",
+        "D"
+      ],
+      "answer": "A",
+      "flags": []
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0008-q25",
+      "year": 2021,
+      "sourceId": "2021-下半年-综合资料-38c4e4341e",
+      "sourcePage": 8,
+      "number": "第 25 题",
+      "category": "missing_2_options",
+      "categoryLabel": "缺 2 个选项",
+      "priority": "P2",
+      "action": "结合页面图像重排选项",
+      "optionCount": 2,
+      "optionKeys": [
+        "A",
+        "D"
+      ],
+      "answer": "D",
+      "flags": []
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0009-q28",
+      "year": 2021,
+      "sourceId": "2021-下半年-综合资料-38c4e4341e",
+      "sourcePage": 9,
+      "number": "第 28 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "C",
+      "flags": []
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0009-q29",
+      "year": 2021,
+      "sourceId": "2021-下半年-综合资料-38c4e4341e",
+      "sourcePage": 9,
+      "number": "第 29 题",
+      "category": "missing_2_options",
+      "categoryLabel": "缺 2 个选项",
+      "priority": "P2",
+      "action": "结合页面图像重排选项",
+      "optionCount": 2,
+      "optionKeys": [
+        "A",
+        "B"
+      ],
+      "answer": "B",
+      "flags": []
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0009-q30",
+      "year": 2021,
+      "sourceId": "2021-下半年-综合资料-38c4e4341e",
+      "sourcePage": 9,
+      "number": "第 30 题",
+      "category": "missing_1_option",
+      "categoryLabel": "缺 1 个选项",
+      "priority": "P1",
+      "action": "对照同页版面补齐一个选项",
+      "optionCount": 3,
+      "optionKeys": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": "C",
+      "flags": []
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0010-q31&32",
+      "year": 2021,
+      "sourceId": "2021-下半年-综合资料-38c4e4341e",
+      "sourcePage": 10,
+      "number": "第 31&32 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "BC",
+      "flags": [
+        "复合答案 BC"
+      ]
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0010-q33",
+      "year": 2021,
+      "sourceId": "2021-下半年-综合资料-38c4e4341e",
+      "sourcePage": 10,
+      "number": "第 33 题",
+      "category": "missing_3_options",
+      "categoryLabel": "仅识别 1 个选项",
+      "priority": "P3",
+      "action": "需要页面级重建或表格识别",
+      "optionCount": 1,
+      "optionKeys": [
+        "B"
+      ],
+      "answer": "D",
+      "flags": []
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0011-q35",
+      "year": 2021,
+      "sourceId": "2021-下半年-综合资料-38c4e4341e",
+      "sourcePage": 11,
+      "number": "第 35 题",
+      "category": "missing_2_options",
+      "categoryLabel": "缺 2 个选项",
+      "priority": "P2",
+      "action": "结合页面图像重排选项",
+      "optionCount": 2,
+      "optionKeys": [
+        "A",
+        "C"
+      ],
+      "answer": "D",
+      "flags": []
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0011-q36",
+      "year": 2021,
+      "sourceId": "2021-下半年-综合资料-38c4e4341e",
+      "sourcePage": 11,
+      "number": "第 36 题",
+      "category": "missing_1_option",
+      "categoryLabel": "缺 1 个选项",
+      "priority": "P1",
+      "action": "对照同页版面补齐一个选项",
+      "optionCount": 3,
+      "optionKeys": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": "A",
+      "flags": []
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0011-q37&38",
+      "year": 2021,
+      "sourceId": "2021-下半年-综合资料-38c4e4341e",
+      "sourcePage": 11,
+      "number": "第 37&38 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "BD",
+      "flags": [
+        "复合答案 BD",
+        "解析为空"
+      ]
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0012-q42",
+      "year": 2021,
+      "sourceId": "2021-下半年-综合资料-38c4e4341e",
+      "sourcePage": 12,
+      "number": "第 42 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 3,
+      "optionKeys": [
+        "A",
+        "C",
+        "D"
+      ],
+      "answer": "AC",
+      "flags": [
+        "复合答案 AC"
+      ]
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0013-q48",
+      "year": 2021,
+      "sourceId": "2021-下半年-综合资料-38c4e4341e",
+      "sourcePage": 13,
+      "number": "第 48 题",
+      "category": "missing_1_option",
+      "categoryLabel": "缺 1 个选项",
+      "priority": "P1",
+      "action": "对照同页版面补齐一个选项",
+      "optionCount": 3,
+      "optionKeys": [
+        "A",
+        "B",
+        "D"
+      ],
+      "answer": "A",
+      "flags": []
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0014-q51",
+      "year": 2021,
+      "sourceId": "2021-下半年-综合资料-38c4e4341e",
+      "sourcePage": 14,
+      "number": "第 51 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 3,
+      "optionKeys": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": "DA",
+      "flags": [
+        "复合答案 DA"
+      ]
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0014-q53",
+      "year": 2021,
+      "sourceId": "2021-下半年-综合资料-38c4e4341e",
+      "sourcePage": 14,
+      "number": "第 53 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "BA",
+      "flags": [
+        "复合答案 BA"
+      ]
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0014-q55",
+      "year": 2021,
+      "sourceId": "2021-下半年-综合资料-38c4e4341e",
+      "sourcePage": 14,
+      "number": "第 55 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "B",
+      "flags": []
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0015-q64",
+      "year": 2021,
+      "sourceId": "2021-下半年-综合资料-38c4e4341e",
+      "sourcePage": 15,
+      "number": "第 64 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "B",
+      "flags": []
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0016-q65",
+      "year": 2021,
+      "sourceId": "2021-下半年-综合资料-38c4e4341e",
+      "sourcePage": 16,
+      "number": "第 65 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "A",
+      "flags": []
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0016-q66",
+      "year": 2021,
+      "sourceId": "2021-下半年-综合资料-38c4e4341e",
+      "sourcePage": 16,
+      "number": "第 66 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "B",
+      "flags": []
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0016-q69",
+      "year": 2021,
+      "sourceId": "2021-下半年-综合资料-38c4e4341e",
+      "sourcePage": 16,
+      "number": "第 69 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "B",
+      "flags": []
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0001-q5",
+      "year": 2023,
+      "sourceId": "2023-下半年-待分类-5692c38412",
+      "sourcePage": 1,
+      "number": "第 5 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 3,
+      "optionKeys": [
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "AB",
+      "flags": [
+        "复合答案 AB"
+      ]
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0001-q3",
+      "year": 2023,
+      "sourceId": "2023-下半年-待分类-5692c38412",
+      "sourcePage": 1,
+      "number": "第 3 题",
+      "category": "missing_1_option",
+      "categoryLabel": "缺 1 个选项",
+      "priority": "P1",
+      "action": "对照同页版面补齐一个选项",
+      "optionCount": 3,
+      "optionKeys": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": "A",
+      "flags": []
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0001-q4",
+      "year": 2023,
+      "sourceId": "2023-下半年-待分类-5692c38412",
+      "sourcePage": 1,
+      "number": "第 4 题",
+      "category": "missing_1_option",
+      "categoryLabel": "缺 1 个选项",
+      "priority": "P1",
+      "action": "对照同页版面补齐一个选项",
+      "optionCount": 3,
+      "optionKeys": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": "B",
+      "flags": []
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0002-q6",
+      "year": 2023,
+      "sourceId": "2023-下半年-待分类-5692c38412",
+      "sourcePage": 2,
+      "number": "第 6 题",
+      "category": "missing_1_option",
+      "categoryLabel": "缺 1 个选项",
+      "priority": "P1",
+      "action": "对照同页版面补齐一个选项",
+      "optionCount": 3,
+      "optionKeys": [
+        "A",
+        "B",
+        "D"
+      ],
+      "answer": "C",
+      "flags": []
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0002-q7",
+      "year": 2023,
+      "sourceId": "2023-下半年-待分类-5692c38412",
+      "sourcePage": 2,
+      "number": "第 7 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "D",
+      "flags": []
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0003-q9",
+      "year": 2023,
+      "sourceId": "2023-下半年-待分类-5692c38412",
+      "sourcePage": 3,
+      "number": "第 9 题",
+      "category": "missing_1_option",
+      "categoryLabel": "缺 1 个选项",
+      "priority": "P1",
+      "action": "对照同页版面补齐一个选项",
+      "optionCount": 3,
+      "optionKeys": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": "D",
+      "flags": []
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0004-q14",
+      "year": 2023,
+      "sourceId": "2023-下半年-待分类-5692c38412",
+      "sourcePage": 4,
+      "number": "第 14 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "B",
+      "flags": []
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0004-q15",
+      "year": 2023,
+      "sourceId": "2023-下半年-待分类-5692c38412",
+      "sourcePage": 4,
+      "number": "第 15 题",
+      "category": "missing_2_options",
+      "categoryLabel": "缺 2 个选项",
+      "priority": "P2",
+      "action": "结合页面图像重排选项",
+      "optionCount": 2,
+      "optionKeys": [
+        "A",
+        "B"
+      ],
+      "answer": "A",
+      "flags": []
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0004-q16",
+      "year": 2023,
+      "sourceId": "2023-下半年-待分类-5692c38412",
+      "sourcePage": 4,
+      "number": "第 16 题",
+      "category": "missing_1_option",
+      "categoryLabel": "缺 1 个选项",
+      "priority": "P1",
+      "action": "对照同页版面补齐一个选项",
+      "optionCount": 3,
+      "optionKeys": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": "D",
+      "flags": []
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0005-q17",
+      "year": 2023,
+      "sourceId": "2023-下半年-待分类-5692c38412",
+      "sourcePage": 5,
+      "number": "第 17 题",
+      "category": "missing_3_options",
+      "categoryLabel": "仅识别 1 个选项",
+      "priority": "P3",
+      "action": "需要页面级重建或表格识别",
+      "optionCount": 1,
+      "optionKeys": [
+        "A"
+      ],
+      "answer": "B",
+      "flags": []
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0005-q19",
+      "year": 2023,
+      "sourceId": "2023-下半年-待分类-5692c38412",
+      "sourcePage": 5,
+      "number": "第 19 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "A",
+      "flags": []
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0005-q20",
+      "year": 2023,
+      "sourceId": "2023-下半年-待分类-5692c38412",
+      "sourcePage": 5,
+      "number": "第 20 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "D",
+      "flags": []
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0006-q21",
+      "year": 2023,
+      "sourceId": "2023-下半年-待分类-5692c38412",
+      "sourcePage": 6,
+      "number": "第 21 题",
+      "category": "missing_1_option",
+      "categoryLabel": "缺 1 个选项",
+      "priority": "P1",
+      "action": "对照同页版面补齐一个选项",
+      "optionCount": 3,
+      "optionKeys": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": "D",
+      "flags": []
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0006-q22",
+      "year": 2023,
+      "sourceId": "2023-下半年-待分类-5692c38412",
+      "sourcePage": 6,
+      "number": "第 22 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "A",
+      "flags": []
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0007-q26",
+      "year": 2023,
+      "sourceId": "2023-下半年-待分类-5692c38412",
+      "sourcePage": 7,
+      "number": "第 26 题",
+      "category": "missing_3_options",
+      "categoryLabel": "仅识别 1 个选项",
+      "priority": "P3",
+      "action": "需要页面级重建或表格识别",
+      "optionCount": 1,
+      "optionKeys": [
+        "A"
+      ],
+      "answer": "B",
+      "flags": [
+        "题干过短"
+      ]
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0008-q32",
+      "year": 2023,
+      "sourceId": "2023-下半年-待分类-5692c38412",
+      "sourcePage": 8,
+      "number": "第 32 题",
+      "category": "missing_1_option",
+      "categoryLabel": "缺 1 个选项",
+      "priority": "P1",
+      "action": "对照同页版面补齐一个选项",
+      "optionCount": 3,
+      "optionKeys": [
+        "A",
+        "B",
+        "D"
+      ],
+      "answer": "B",
+      "flags": [
+        "题干过短"
+      ]
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0008-q33",
+      "year": 2023,
+      "sourceId": "2023-下半年-待分类-5692c38412",
+      "sourcePage": 8,
+      "number": "第 33 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "B",
+      "flags": []
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0008-q34",
+      "year": 2023,
+      "sourceId": "2023-下半年-待分类-5692c38412",
+      "sourcePage": 8,
+      "number": "第 34 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "B",
+      "flags": []
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0009-q37",
+      "year": 2023,
+      "sourceId": "2023-下半年-待分类-5692c38412",
+      "sourcePage": 9,
+      "number": "第 37 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "C",
+      "flags": []
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0011-q40",
+      "year": 2023,
+      "sourceId": "2023-下半年-待分类-5692c38412",
+      "sourcePage": 11,
+      "number": "第 40 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "A",
+      "flags": [
+        "题干过短"
+      ]
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0011-q41",
+      "year": 2023,
+      "sourceId": "2023-下半年-待分类-5692c38412",
+      "sourcePage": 11,
+      "number": "第 41 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "B",
+      "flags": [
+        "题干过短"
+      ]
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0012-q45",
+      "year": 2023,
+      "sourceId": "2023-下半年-待分类-5692c38412",
+      "sourcePage": 12,
+      "number": "第 45 题",
+      "category": "missing_2_options",
+      "categoryLabel": "缺 2 个选项",
+      "priority": "P2",
+      "action": "结合页面图像重排选项",
+      "optionCount": 2,
+      "optionKeys": [
+        "A",
+        "C"
+      ],
+      "answer": "C",
+      "flags": []
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0013-q47",
+      "year": 2023,
+      "sourceId": "2023-下半年-待分类-5692c38412",
+      "sourcePage": 13,
+      "number": "第 47 题",
+      "category": "missing_3_options",
+      "categoryLabel": "仅识别 1 个选项",
+      "priority": "P3",
+      "action": "需要页面级重建或表格识别",
+      "optionCount": 1,
+      "optionKeys": [
+        "A"
+      ],
+      "answer": "D",
+      "flags": [
+        "题干过短"
+      ]
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0014-q51",
+      "year": 2023,
+      "sourceId": "2023-下半年-待分类-5692c38412",
+      "sourcePage": 14,
+      "number": "第 51 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "A",
+      "flags": []
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0014-q52",
+      "year": 2023,
+      "sourceId": "2023-下半年-待分类-5692c38412",
+      "sourcePage": 14,
+      "number": "第 52 题",
+      "category": "missing_3_options",
+      "categoryLabel": "仅识别 1 个选项",
+      "priority": "P3",
+      "action": "需要页面级重建或表格识别",
+      "optionCount": 1,
+      "optionKeys": [
+        "A"
+      ],
+      "answer": "B",
+      "flags": []
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0015-q4",
+      "year": 2023,
+      "sourceId": "2023-下半年-待分类-5692c38412",
+      "sourcePage": 15,
+      "number": "第 4 题",
+      "category": "missing_3_options",
+      "categoryLabel": "仅识别 1 个选项",
+      "priority": "P3",
+      "action": "需要页面级重建或表格识别",
+      "optionCount": 1,
+      "optionKeys": [
+        "A"
+      ],
+      "answer": "A",
+      "flags": [
+        "题干过短"
+      ]
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0015-q60",
+      "year": 2023,
+      "sourceId": "2023-下半年-待分类-5692c38412",
+      "sourcePage": 15,
+      "number": "第 60 题",
+      "category": "missing_2_options",
+      "categoryLabel": "缺 2 个选项",
+      "priority": "P2",
+      "action": "结合页面图像重排选项",
+      "optionCount": 2,
+      "optionKeys": [
+        "A",
+        "B"
+      ],
+      "answer": "D",
+      "flags": []
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0017-q61",
+      "year": 2023,
+      "sourceId": "2023-下半年-待分类-5692c38412",
+      "sourcePage": 17,
+      "number": "第 61 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "D",
+      "flags": []
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0017-q62",
+      "year": 2023,
+      "sourceId": "2023-下半年-待分类-5692c38412",
+      "sourcePage": 17,
+      "number": "第 62 题",
+      "category": "missing_2_options",
+      "categoryLabel": "缺 2 个选项",
+      "priority": "P2",
+      "action": "结合页面图像重排选项",
+      "optionCount": 2,
+      "optionKeys": [
+        "A",
+        "C"
+      ],
+      "answer": "D",
+      "flags": []
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0019-q65",
+      "year": 2023,
+      "sourceId": "2023-下半年-待分类-5692c38412",
+      "sourcePage": 19,
+      "number": "第 65 题",
+      "category": "missing_2_options",
+      "categoryLabel": "缺 2 个选项",
+      "priority": "P2",
+      "action": "结合页面图像重排选项",
+      "optionCount": 2,
+      "optionKeys": [
+        "A",
+        "B"
+      ],
+      "answer": "B",
+      "flags": []
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0019-q66",
+      "year": 2023,
+      "sourceId": "2023-下半年-待分类-5692c38412",
+      "sourcePage": 19,
+      "number": "第 66 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "A",
+      "flags": [
+        "题干过短"
+      ]
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0020-q55",
+      "year": 2023,
+      "sourceId": "2023-下半年-待分类-5692c38412",
+      "sourcePage": 20,
+      "number": "第 55 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "C",
+      "flags": []
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0003-q1",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 3,
+      "number": "第 1 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 2,
+      "optionKeys": [
+        "A",
+        "D"
+      ],
+      "answer": "C",
+      "flags": []
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0003-q2",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 3,
+      "number": "第 2 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "AC",
+      "flags": [
+        "复合答案 AC"
+      ]
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0004-q4",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 4,
+      "number": "第 4 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 1,
+      "optionKeys": [
+        "A"
+      ],
+      "answer": "BBCBD",
+      "flags": [
+        "复合答案 BBCBD"
+      ]
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0005-q9",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 5,
+      "number": "第 9 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 2,
+      "optionKeys": [
+        "B",
+        "D"
+      ],
+      "answer": "C",
+      "flags": []
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0006-q11",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 6,
+      "number": "第 11 题",
+      "category": "missing_2_options",
+      "categoryLabel": "缺 2 个选项",
+      "priority": "P2",
+      "action": "结合页面图像重排选项",
+      "optionCount": 2,
+      "optionKeys": [
+        "A",
+        "D"
+      ],
+      "answer": "B",
+      "flags": []
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0006-q12",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 6,
+      "number": "第 12 题",
+      "category": "missing_1_option",
+      "categoryLabel": "缺 1 个选项",
+      "priority": "P1",
+      "action": "对照同页版面补齐一个选项",
+      "optionCount": 3,
+      "optionKeys": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": "D",
+      "flags": []
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0007-q13",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 7,
+      "number": "第 13 题",
+      "category": "missing_2_options",
+      "categoryLabel": "缺 2 个选项",
+      "priority": "P2",
+      "action": "结合页面图像重排选项",
+      "optionCount": 2,
+      "optionKeys": [
+        "B",
+        "D"
+      ],
+      "answer": "A",
+      "flags": []
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0007-q15",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 7,
+      "number": "第 15 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "C",
+      "flags": []
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0007-q16",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 7,
+      "number": "第 16 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "B",
+      "flags": []
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0008-q19",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 8,
+      "number": "第 19 题",
+      "category": "missing_3_options",
+      "categoryLabel": "仅识别 1 个选项",
+      "priority": "P3",
+      "action": "需要页面级重建或表格识别",
+      "optionCount": 1,
+      "optionKeys": [
+        "B"
+      ],
+      "answer": "A",
+      "flags": []
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0009-q22",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 9,
+      "number": "第 22 题",
+      "category": "missing_2_options",
+      "categoryLabel": "缺 2 个选项",
+      "priority": "P2",
+      "action": "结合页面图像重排选项",
+      "optionCount": 2,
+      "optionKeys": [
+        "B",
+        "D"
+      ],
+      "answer": "C",
+      "flags": []
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0009-q23",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 9,
+      "number": "第 23 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "B",
+      "flags": []
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0010-q26",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 10,
+      "number": "第 26 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "A",
+      "flags": []
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0010-q27",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 10,
+      "number": "第 27 题",
+      "category": "missing_1_option",
+      "categoryLabel": "缺 1 个选项",
+      "priority": "P1",
+      "action": "对照同页版面补齐一个选项",
+      "optionCount": 3,
+      "optionKeys": [
+        "A",
+        "B",
+        "D"
+      ],
+      "answer": "D",
+      "flags": []
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0011-q29",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 11,
+      "number": "第 29 题",
+      "category": "missing_2_options",
+      "categoryLabel": "缺 2 个选项",
+      "priority": "P2",
+      "action": "结合页面图像重排选项",
+      "optionCount": 2,
+      "optionKeys": [
+        "A",
+        "C"
+      ],
+      "answer": "C",
+      "flags": []
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0011-q31",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 11,
+      "number": "第 31 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "B",
+      "flags": []
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0012-q33",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 12,
+      "number": "第 33 题",
+      "category": "missing_1_option",
+      "categoryLabel": "缺 1 个选项",
+      "priority": "P1",
+      "action": "对照同页版面补齐一个选项",
+      "optionCount": 3,
+      "optionKeys": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": "B",
+      "flags": []
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0012-q34",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 12,
+      "number": "第 34 题",
+      "category": "missing_2_options",
+      "categoryLabel": "缺 2 个选项",
+      "priority": "P2",
+      "action": "结合页面图像重排选项",
+      "optionCount": 2,
+      "optionKeys": [
+        "A",
+        "D"
+      ],
+      "answer": "B",
+      "flags": []
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0013-q36",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 13,
+      "number": "第 36 题",
+      "category": "missing_1_option",
+      "categoryLabel": "缺 1 个选项",
+      "priority": "P1",
+      "action": "对照同页版面补齐一个选项",
+      "optionCount": 3,
+      "optionKeys": [
+        "A",
+        "C",
+        "D"
+      ],
+      "answer": "A",
+      "flags": []
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0014-q38",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 14,
+      "number": "第 38 题",
+      "category": "missing_2_options",
+      "categoryLabel": "缺 2 个选项",
+      "priority": "P2",
+      "action": "结合页面图像重排选项",
+      "optionCount": 2,
+      "optionKeys": [
+        "B",
+        "D"
+      ],
+      "answer": "C",
+      "flags": []
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0015-q41",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 15,
+      "number": "第 41 题",
+      "category": "missing_3_options",
+      "categoryLabel": "仅识别 1 个选项",
+      "priority": "P3",
+      "action": "需要页面级重建或表格识别",
+      "optionCount": 1,
+      "optionKeys": [
+        "D"
+      ],
+      "answer": "D",
+      "flags": []
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0015-q43",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 15,
+      "number": "第 43 题",
+      "category": "missing_1_option",
+      "categoryLabel": "缺 1 个选项",
+      "priority": "P1",
+      "action": "对照同页版面补齐一个选项",
+      "optionCount": 3,
+      "optionKeys": [
+        "A",
+        "B",
+        "D"
+      ],
+      "answer": "A",
+      "flags": []
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0015-q45",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 15,
+      "number": "第 45 题",
+      "category": "missing_2_options",
+      "categoryLabel": "缺 2 个选项",
+      "priority": "P2",
+      "action": "结合页面图像重排选项",
+      "optionCount": 2,
+      "optionKeys": [
+        "A",
+        "B"
+      ],
+      "answer": "C",
+      "flags": []
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0016-q47",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 16,
+      "number": "第 47 题",
+      "category": "missing_1_option",
+      "categoryLabel": "缺 1 个选项",
+      "priority": "P1",
+      "action": "对照同页版面补齐一个选项",
+      "optionCount": 3,
+      "optionKeys": [
+        "A",
+        "C",
+        "D"
+      ],
+      "answer": "D",
+      "flags": []
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0016-q48",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 16,
+      "number": "第 48 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "A",
+      "flags": []
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0017-q51",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 17,
+      "number": "第 51 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "A",
+      "flags": []
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0017-q52",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 17,
+      "number": "第 52 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "B",
+      "flags": [
+        "题干过短"
+      ]
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0018-q55",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 18,
+      "number": "第 55 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "A",
+      "flags": []
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0020-q59",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 20,
+      "number": "第 59 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "A",
+      "flags": []
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0020-q61",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 20,
+      "number": "第 61 题",
+      "category": "missing_1_option",
+      "categoryLabel": "缺 1 个选项",
+      "priority": "P1",
+      "action": "对照同页版面补齐一个选项",
+      "optionCount": 3,
+      "optionKeys": [
+        "A",
+        "C",
+        "D"
+      ],
+      "answer": "D",
+      "flags": []
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0021-q63",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 21,
+      "number": "第 63 题",
+      "category": "missing_3_options",
+      "categoryLabel": "仅识别 1 个选项",
+      "priority": "P3",
+      "action": "需要页面级重建或表格识别",
+      "optionCount": 1,
+      "optionKeys": [
+        "A"
+      ],
+      "answer": "B",
+      "flags": []
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0021-q64",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 21,
+      "number": "第 64 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "A",
+      "flags": []
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0022-q67",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 22,
+      "number": "第 67 题",
+      "category": "missing_1_option",
+      "categoryLabel": "缺 1 个选项",
+      "priority": "P1",
+      "action": "对照同页版面补齐一个选项",
+      "optionCount": 3,
+      "optionKeys": [
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "D",
+      "flags": []
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0022-q68",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 22,
+      "number": "第 68 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "A",
+      "flags": [
+        "题干过短"
+      ]
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0023-q70",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 23,
+      "number": "第 70 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "D",
+      "flags": []
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0023-q71",
+      "year": 2025,
+      "sourceId": "2025-下半年-综合资料-d02fb06aaa",
+      "sourcePage": 23,
+      "number": "第 71 题",
+      "category": "already_curated",
+      "categoryLabel": "已进入正式题库",
+      "priority": "DONE",
+      "action": "保留草稿用于来源追溯",
+      "optionCount": 4,
+      "optionKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": "B",
+      "flags": [
+        "题干过短"
+      ]
+    }
+  ]
+}

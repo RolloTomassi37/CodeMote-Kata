@@ -18,7 +18,8 @@ func TestQuestionFlow(t *testing.T) {
 	store := memory.New([]domain.Question{{
 		ID: "q1", Year: 2025, Season: "下半年", Subject: "综合知识", Topic: "软件架构",
 		Stem: "CBAM 关注什么？", Options: map[string]string{"A": "成本", "B": "投资回报"},
-		Answer: "B", Analysis: "CBAM 用于成本收益分析。", Source: "测试来源",
+		Answer: "B", Analysis: "CBAM 用于成本收益分析。", KnowledgeZh: "中文知识点",
+		KnowledgeEn: "English knowledge note.", Source: "测试来源",
 	}})
 	server := httptest.NewServer(httpapi.New(store, slog.New(slog.NewTextHandler(io.Discard, nil)), "http://localhost:5173"))
 	defer server.Close()
@@ -40,6 +41,9 @@ func TestQuestionFlow(t *testing.T) {
 	if _, exposed := list.Items[0]["answer"]; exposed {
 		t.Fatal("question list must not expose answer")
 	}
+	if _, exposed := list.Items[0]["knowledgeZh"]; exposed {
+		t.Fatal("question list must not expose knowledge notes")
+	}
 
 	response, err = http.Post(server.URL+"/api/v1/questions/q1/attempts", "application/json", strings.NewReader(`{"selected":"B","rating":"good"}`))
 	if err != nil {
@@ -52,6 +56,9 @@ func TestQuestionFlow(t *testing.T) {
 	}
 	if !attempt.Correct || attempt.Answer != "B" {
 		t.Fatalf("unexpected attempt result: %#v", attempt)
+	}
+	if attempt.KnowledgeZh != "中文知识点" || attempt.KnowledgeEn != "English knowledge note." {
+		t.Fatalf("attempt result is missing bilingual knowledge notes: %#v", attempt)
 	}
 	request, err := http.NewRequest(http.MethodPut, server.URL+"/api/v1/attempts/1/rating", strings.NewReader(`{"rating":"easy"}`))
 	if err != nil {

@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, Star } from "lucide-react";
+import { Bookmark, CheckCircle2, ChevronLeft, ChevronRight, XCircle } from "lucide-react";
 import type { AttemptResult, Question, Rating } from "../types";
 
 interface Props {
@@ -26,74 +26,77 @@ const ratings: Array<{ key: Rating; time: string; label: string }> = [
 export function QuestionCard(props: Props) {
   const { question, index, total, selected, result, loading, saving, onSelect, onSubmit, onRate, onMove, onToggleFavorite } = props;
   if (loading && !question) return <div className="question-card loading-state">正在载入题库…</div>;
-  if (!question) return <div className="question-card empty-state"><strong>没有匹配题目</strong><span>请调整年份、来源或搜索关键词</span></div>;
+  if (!question) return <div className="question-card empty-state"><strong>没有匹配题目</strong><span>请调整年份、科目或搜索关键词</span></div>;
 
-  const [topicTitle, topicDetail = "系统架构设计师"] = question.topic.split("/").map((part) => part.trim());
-  const progress = Math.round(((index + 1) / total) * 100);
   return (
-    <article className="question-card" aria-live="polite">
-      <header className="topic-banner">
-        <div>
-          <p className="eyebrow"><span />{question.year} {question.season} · {question.subject}</p>
-          <h1>{topicTitle}</h1>
-          <p>{topicDetail} · {question.isRecall ? "回忆真题" : "历年真题"}</p>
-        </div>
-        <div className="banner-count"><span>本组进度</span><strong>{index + 1} / {total}</strong></div>
-      </header>
-
-      <div className="question-meta">
-        <div className="badges">
-          <span className="badge">{question.year} {question.season}</span>
-          <span className="badge subject-badge">{question.subject}</span>
-          <span className={question.isRecall ? "badge memory" : "badge"}>{question.isRecall ? "回忆真题" : "历年真题"}</span>
-          <span className={question.verified ? "badge verified status-badge" : "badge status-badge"}>{question.verified ? "已校验" : question.status}</span>
-        </div>
-        <button className={question.favorite ? "icon-button active" : "icon-button"} type="button" onClick={onToggleFavorite} title="收藏本题" aria-label="收藏本题">
-          <Star size={19} fill={question.favorite ? "currentColor" : "none"} />
-        </button>
-      </div>
-
-      <section className="question-body">
-        <p className="section-label">QUESTION · SINGLE CHOICE</p>
-        <p className="question-number">{question.number} · {question.topic}</p>
-        <p className="question-stem">{question.stem}</p>
-      </section>
-
-      <div className="options">
-        {Object.entries(question.options).map(([key, value]) => {
-          const classes = ["option"];
-          if (selected === key) classes.push("selected");
-          if (result?.answer === key) classes.push("correct");
-          if (result && selected === key && key !== result.answer) classes.push("wrong");
-          return <button key={key} className={classes.join(" ")} type="button" disabled={Boolean(result)} onClick={() => onSelect(key)}><span className="option-key">{key}</span><span>{value}</span></button>;
-        })}
-      </div>
-
-      {question.isRecall && <aside className="memory-note">回忆真题按真实考试后的整理收录，题面措辞、选项顺序或题号可能与正式试卷存在差异。</aside>}
-
-      {result && (
-        <section className="answer-panel">
-          <p className="section-label">ANSWER · ANALYSIS</p>
-          <div className="answer-summary"><strong className={result.correct ? "correct-text" : "wrong-text"}>{result.correct ? `回答正确 · 答案 ${result.answer}` : `回答错误 · 你选择 ${result.selected}，正确答案 ${result.answer}`}</strong></div>
-          <h2>原题解析</h2>
-          <p>{result.analysis}</p>
-          <footer>来源：{result.source}</footer>
-        </section>
-      )}
-
-      <div className="card-progress">
-        <button className="nav-square" type="button" disabled={index === 0} onClick={() => onMove(index - 1)} title="上一题" aria-label="上一题"><ChevronLeft /></button>
-        <div><div className="progress-head"><strong>{topicTitle}</strong><span>{index + 1} / {total}</span></div><div className="progress-track"><div className="progress-fill" style={{ width: `${progress}%` }} /></div></div>
-        <button className="nav-square" type="button" disabled={index === total - 1} onClick={() => onMove(index + 1)} title="下一题" aria-label="下一题"><ChevronRight /></button>
-      </div>
-
-      <div className="question-actions">
-        {!result ? <button className="submit-button" type="button" disabled={!selected || saving} onClick={onSubmit}>{saving ? "正在提交" : "确认答案"}</button> : (
-          <div className="rating-actions" aria-label="复习难度">
-            {ratings.map((rating) => <button key={rating.key} className={`rating-button ${rating.key}`} type="button" disabled={saving} onClick={() => onRate(rating.key)}><span>{rating.time}</span>{rating.label}</button>)}
+    <>
+      <article className="question-card" aria-live="polite">
+        <div className="question-top">
+          <div className="chips">
+            <span className="chip accent">单项选择</span>
+            <span className="chip">{question.isRecall ? "回忆真题" : "历年真题"}</span>
+            {question.verified && <span className="chip success">已校验</span>}
           </div>
+          <button className={question.favorite ? "icon-btn is-favorite" : "icon-btn"} type="button" onClick={onToggleFavorite} title="收藏本题" aria-label="收藏本题">
+            <Bookmark size={18} fill={question.favorite ? "currentColor" : "none"} />
+          </button>
+        </div>
+
+        <p className="question-index">QUESTION {String(index + 1).padStart(2, "0")}</p>
+        <h2 className="question-title">{question.stem}</h2>
+        <p className="question-note">{question.number} · {question.topic} · {question.year} {question.season}</p>
+
+        <div className={result ? "options is-checked" : "options"} role="radiogroup" aria-label="答案选项">
+          {Object.entries(question.options).map(([key, value]) => {
+            const classes = ["option"];
+            if (selected === key) classes.push("selected");
+            if (result?.answer === key) classes.push("correct");
+            if (result && selected === key && key !== result.answer) classes.push("wrong");
+            return (
+              <button key={key} className={classes.join(" ")} type="button" role="radio" aria-checked={selected === key} disabled={Boolean(result)} onClick={() => onSelect(key)}>
+                <span className="option-letter">{key}</span>
+                <span className="option-text">{value}</span>
+                {result?.answer === key && <CheckCircle2 className="state-icon" />}
+                {result && selected === key && key !== result.answer && <XCircle className="state-icon" />}
+              </button>
+            );
+          })}
+        </div>
+
+        {question.isRecall && <aside className="memory-note">回忆真题按考后整理收录，题面措辞、选项顺序或题号可能与正式试卷存在差异。</aside>}
+
+        {result && (
+          <section className={result.correct ? "answer-panel correct-result" : "answer-panel wrong-result"}>
+            <div className="answer-heading">
+              {result.correct ? <CheckCircle2 /> : <XCircle />}
+              <strong>{result.correct ? `回答正确 · 答案 ${result.answer}` : `回答错误 · 正确答案 ${result.answer}`}</strong>
+            </div>
+            <div className="analysis-section"><h3>原题解析</h3><p>{result.analysis}</p></div>
+            <div className="analysis-section knowledge-zh"><h3>知识点补充 · 中文</h3><p>{result.knowledgeZh}</p></div>
+            <div className="analysis-section knowledge-en" lang="en"><h3>KNOWLEDGE NOTES · ENGLISH</h3><p>{result.knowledgeEn}</p></div>
+            <footer>来源：{result.source}</footer>
+            <div className="rating-section">
+              <span>复习难度</span>
+              <div className="rating-actions">
+                {ratings.map((rating) => <button key={rating.key} className={`rating-button ${rating.key}`} type="button" disabled={saving} onClick={() => onRate(rating.key)}><small>{rating.time}</small>{rating.label}</button>)}
+              </div>
+            </div>
+          </section>
         )}
-      </div>
-    </article>
+
+        <footer className="question-actions">
+          <div className="action-group">
+            <button className="btn ghost" type="button" disabled={index === 0} onClick={() => onMove(index - 1)}><ChevronLeft size={17} />上一题</button>
+            <button className={question.favorite ? "btn is-favorite" : "btn"} type="button" onClick={onToggleFavorite}><Bookmark size={17} fill={question.favorite ? "currentColor" : "none"} />{question.favorite ? "已收藏" : "收藏"}</button>
+          </div>
+          {!result ? (
+            <button className="btn primary submit-button" type="button" disabled={!selected || saving} onClick={onSubmit}>{saving ? "正在提交" : "提交答案"}<ChevronRight size={17} /></button>
+          ) : (
+            <button className="btn primary next-button" type="button" disabled={index >= total - 1} onClick={() => onMove(index + 1)}>{index >= total - 1 ? "本组完成" : "下一题"}<ChevronRight size={17} /></button>
+          )}
+        </footer>
+      </article>
+      <div className="keyboard-hint">快捷键：<kbd>A</kbd>—<kbd>D</kbd> 选择答案 · <kbd>Enter</kbd> 提交 · <kbd>→</kbd> 下一题</div>
+    </>
   );
 }

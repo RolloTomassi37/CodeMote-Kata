@@ -24,22 +24,53 @@ await desktop.goto("http://127.0.0.1:5173", { waitUntil: "networkidle" });
 assert.equal(await desktop.title(), "系统架构设计师题库");
 await desktop.locator(".option").first().waitFor();
 assert.equal(await desktop.locator(".option").count(), 4);
-assert.match(await desktop.locator(".banner-count strong").innerText(), /^1 \/ 39$/);
+assert.equal(await desktop.locator(".workspace-sidebar").count(), 1);
+assert.equal(await desktop.locator(".right-column").count(), 1);
+assert.match(await desktop.locator(".session-progress strong").innerText(), /^1 \/ 453$/);
 await desktop.screenshot({ path: path.join(outputDir, "fullstack-desktop.png"), fullPage: true });
 
+if (readOnly) {
+  await desktop.route("**/api/v1/questions/*/attempts", async (route) => {
+    const questionId = decodeURIComponent(route.request().url().split("/questions/")[1].split("/attempts")[0]);
+    await route.fulfill({
+      contentType: "application/json",
+      body: JSON.stringify({
+        id: 900001,
+        questionId,
+        selected: "A",
+        correct: false,
+        answer: "C",
+        analysis: "曼彻斯特编码在每个码元中间产生一次电平跳变，因此能够从数据信号中提取同步时钟。",
+        knowledgeZh: "曼彻斯特编码把时钟与数据合并在同一信号中，码元中点必然跳变，便于接收端同步，但占用带宽较高。",
+        knowledgeEn: "Manchester encoding combines clock and data in one signal. A mandatory mid-bit transition supports synchronization, at the cost of higher bandwidth.",
+        source: "UI verification fixture",
+        answeredAt: new Date().toISOString(),
+      }),
+    });
+  });
+}
+
+await desktop.locator(".option").first().click();
+await desktop.getByRole("button", { name: "提交答案" }).click();
+await desktop.locator(".answer-panel").waitFor();
+assert.equal(await desktop.locator(".analysis-section.knowledge-zh").count(), 1);
+assert.equal(await desktop.locator(".analysis-section.knowledge-en").count(), 1);
+assert.ok((await desktop.locator(".knowledge-zh p").innerText()).length > 20);
+assert.ok((await desktop.locator(".knowledge-en p").innerText()).length > 20);
+assert.equal(await desktop.locator(".knowledge-en").getAttribute("lang"), "en");
+await desktop.screenshot({ path: path.join(outputDir, "fullstack-bilingual-answer.png"), fullPage: true });
+assert.equal(await desktop.locator(".rating-button").count(), 4);
+
 if (!readOnly) {
-  await desktop.locator(".option").first().click();
-  await desktop.getByRole("button", { name: "确认答案" }).click();
-  await desktop.locator(".answer-panel").waitFor();
-  assert.equal(await desktop.locator(".rating-button").count(), 4);
   await desktop.getByRole("button", { name: /良好/ }).click();
-  await desktop.getByText("2 / 39", { exact: true }).first().waitFor();
+  await desktop.getByText("2 / 453", { exact: true }).first().waitFor();
   await desktop.getByRole("button", { name: "收藏本题" }).click();
 }
 await desktop.getByRole("button", { name: "版本记录" }).click();
 await desktop.getByRole("heading", { name: "版本记录" }).waitFor();
-assert.equal(await desktop.locator(".version-entry").count(), 3);
-assert.equal(await desktop.locator(".version-entry").first().getByText("v0.3.0").count(), 1);
+await desktop.locator(".version-entry").first().waitFor();
+assert.equal(await desktop.locator(".version-entry").count(), 9);
+assert.equal(await desktop.locator(".version-entry").first().getByText("v0.9.0").count(), 1);
 await desktop.screenshot({ path: path.join(outputDir, "fullstack-versions.png"), fullPage: true });
 
 const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
@@ -51,15 +82,26 @@ assert.equal(await mobile.locator(".option").count(), 4);
 const overflow = await mobile.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 assert.ok(overflow <= 1, `mobile horizontal overflow: ${overflow}px`);
 const actionBox = await mobile.locator(".question-actions").boundingBox();
-assert.ok(actionBox && actionBox.y >= 700 && actionBox.y + actionBox.height <= 845, "mobile action bar is not pinned to viewport bottom");
-await mobile.screenshot({ path: path.join(outputDir, "fullstack-mobile.png") });
+assert.ok(actionBox && actionBox.x >= 0 && actionBox.x + actionBox.width <= 390, "mobile action bar overflows the viewport");
+await mobile.screenshot({ path: path.join(outputDir, "fullstack-mobile.png"), fullPage: true });
+
+const dark = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+dark.on("pageerror", (error) => errors.push(error.message));
+dark.on("requestfailed", (request) => failedRequests.push(`${request.method()} ${request.url()}`));
+await dark.goto("http://127.0.0.1:5173", { waitUntil: "networkidle" });
+await dark.getByRole("button", { name: "切换明暗主题" }).click();
+assert.equal(await dark.locator("html").getAttribute("data-theme"), "dark");
+await dark.waitForTimeout(250);
+await dark.screenshot({ path: path.join(outputDir, "fullstack-dark.png"), fullPage: true });
 
 await browser.close();
 assert.deepEqual(errors, []);
 assert.deepEqual(failedRequests, []);
 console.log(JSON.stringify({
   desktop: path.join(outputDir, "fullstack-desktop.png"),
+  bilingualAnswer: path.join(outputDir, "fullstack-bilingual-answer.png"),
   mobile: path.join(outputDir, "fullstack-mobile.png"),
+  dark: path.join(outputDir, "fullstack-dark.png"),
   versions: path.join(outputDir, "fullstack-versions.png"),
   mobileHorizontalOverflow: overflow,
   pageErrors: errors,

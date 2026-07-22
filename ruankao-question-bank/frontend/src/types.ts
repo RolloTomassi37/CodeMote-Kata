@@ -23,6 +23,8 @@ export interface AttemptResult {
   correct: boolean;
   answer: string;
   analysis: string;
+  knowledgeZh: string;
+  knowledgeEn: string;
   source: string;
   rating?: Rating;
   answeredAt: string;

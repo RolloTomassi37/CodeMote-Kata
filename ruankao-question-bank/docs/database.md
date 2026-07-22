@@ -19,14 +19,14 @@ go run ./cmd/dbstatus
 
 | 表 | 用途 | 当前数据量 |
 | --- | --- | ---: |
-| `rq_sources` | PDF 来源、年份、科目、回忆版及规范来源标记 | 60 |
-| `rq_question_drafts` | OCR 自动切分后等待人工整理的题目 | 103 |
-| `rq_questions` | 可以进入刷题 API 的正式题目 | 39 |
-| `rq_question_options` | 正式题的选项 | 156 |
+| `rq_sources` | PDF/DOCX 来源、年份、科目、上游版本及规范来源标记 | 68 |
+| `rq_question_drafts` | OCR 草稿与 2009-2016 历史候选题 | 703 |
+| `rq_questions` | 可以进入刷题 API 的正式题目，含中英文知识点 | 69 |
+| `rq_question_options` | 正式题的选项 | 276 |
 | `rq_attempts` | 每次作答、正确性和复习难度 | 动态 |
 | `rq_favorites` | 收藏题目 | 动态 |
-| `rq_app_versions` | 前端版本记录页面的数据来源 | 3 |
-| `rq_schema_migrations` | 已执行的迁移文件 | 3 |
+| `rq_app_versions` | 前端版本记录页面的数据来源 | 7 |
+| `rq_schema_migrations` | 已执行的迁移文件 | 7 |
 
 草稿不会直接出现在刷题 API。人工校验后应将题目写入 `rq_questions` 与 `rq_question_options`，保留原草稿和来源记录以便追溯。
 
@@ -46,18 +46,30 @@ erDiagram
         varchar subject
         boolean canonical
         boolean is_recall
+        varchar source_revision
+        varchar source_license
     }
     rq_question_drafts {
         varchar id PK
         varchar source_id FK
         varchar status
+        varchar primary_category
+        json categories
+        varchar question_type
         json options
+        json question_media
+        json option_media
+        json analysis_media
+        varchar source_revision
+        json corrections
     }
     rq_questions {
         varchar id PK
         varchar source_id FK
         text stem
         varchar answer
+        longtext knowledge_zh
+        longtext knowledge_en
     }
     rq_question_options {
         varchar question_id PK,FK

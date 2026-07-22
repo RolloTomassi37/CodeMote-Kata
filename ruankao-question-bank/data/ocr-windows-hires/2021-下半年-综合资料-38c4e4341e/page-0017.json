@@ -1,0 +1,1401 @@
+{
+  "source_id": "2021-下半年-综合资料-38c4e4341e",
+  "page_number": 17,
+  "width": 1786,
+  "height": 2525,
+  "method": "windows_media_ocr",
+  "render_scale": 3.0,
+  "average_confidence": null,
+  "lines": [
+    {
+      "bbox": [
+        [
+          292.0,
+          11.0
+        ],
+        [
+          518.0,
+          11.0
+        ],
+        [
+          518.0,
+          59.0
+        ],
+        [
+          292.0,
+          59.0
+        ]
+      ],
+      "text": "軟考达人",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          292.0,
+          74.0
+        ],
+        [
+          525.0,
+          74.0
+        ],
+        [
+          525.0,
+          92.0
+        ],
+        [
+          292.0,
+          92.0
+        ]
+      ],
+      "text": "ruankaodaren.com",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          274.0,
+          138.0
+        ],
+        [
+          536.0,
+          138.0
+        ],
+        [
+          536.0,
+          189.0
+        ],
+        [
+          274.0,
+          189.0
+        ]
+      ],
+      "text": "作业A",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          274.0,
+          219.0
+        ],
+        [
+          424.0,
+          219.0
+        ],
+        [
+          424.0,
+          269.0
+        ],
+        [
+          274.0,
+          269.0
+        ]
+      ],
+      "text": "前作业",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          223.0,
+          297.0
+        ],
+        [
+          534.0,
+          297.0
+        ],
+        [
+          534.0,
+          347.0
+        ],
+        [
+          223.0,
+          347.0
+        ]
+      ],
+      "text": "所需天数5",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          637.0,
+          151.0
+        ],
+        [
+          661.0,
+          151.0
+        ],
+        [
+          661.0,
+          189.0
+        ],
+        [
+          637.0,
+          189.0
+        ]
+      ],
+      "text": "B",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          637.0,
+          309.0
+        ],
+        [
+          659.0,
+          309.0
+        ],
+        [
+          659.0,
+          344.0
+        ],
+        [
+          637.0,
+          344.0
+        ]
+      ],
+      "text": "7",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          762.0,
+          151.0
+        ],
+        [
+          786.0,
+          151.0
+        ],
+        [
+          786.0,
+          189.0
+        ],
+        [
+          762.0,
+          189.0
+        ]
+      ],
+      "text": "C",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          884.0,
+          151.0
+        ],
+        [
+          911.0,
+          151.0
+        ],
+        [
+          911.0,
+          189.0
+        ],
+        [
+          884.0,
+          189.0
+        ]
+      ],
+      "text": "0",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          885.0,
+          232.0
+        ],
+        [
+          908.0,
+          232.0
+        ],
+        [
+          908.0,
+          267.0
+        ],
+        [
+          885.0,
+          267.0
+        ]
+      ],
+      "text": "B",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          884.0,
+          309.0
+        ],
+        [
+          908.0,
+          309.0
+        ],
+        [
+          908.0,
+          344.0
+        ],
+        [
+          884.0,
+          344.0
+        ]
+      ],
+      "text": "8",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1012.0,
+          151.0
+        ],
+        [
+          1035.0,
+          151.0
+        ],
+        [
+          1035.0,
+          189.0
+        ],
+        [
+          1012.0,
+          189.0
+        ]
+      ],
+      "text": "E",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          987.0,
+          232.0
+        ],
+        [
+          1056.0,
+          232.0
+        ],
+        [
+          1056.0,
+          267.0
+        ],
+        [
+          987.0,
+          267.0
+        ]
+      ],
+      "text": "CD",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1009.0,
+          309.0
+        ],
+        [
+          1034.0,
+          309.0
+        ],
+        [
+          1034.0,
+          344.0
+        ],
+        [
+          1009.0,
+          344.0
+        ]
+      ],
+      "text": "3",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1137.0,
+          151.0
+        ],
+        [
+          1159.0,
+          151.0
+        ],
+        [
+          1159.0,
+          188.0
+        ],
+        [
+          1137.0,
+          188.0
+        ]
+      ],
+      "text": "F",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1217.0,
+          62.0
+        ],
+        [
+          1547.0,
+          62.0
+        ],
+        [
+          1547.0,
+          84.0
+        ],
+        [
+          1217.0,
+          84.0
+        ]
+      ],
+      "text": "軟考达人-高效提分的軟考题库",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1256.0,
+          151.0
+        ],
+        [
+          1287.0,
+          151.0
+        ],
+        [
+          1287.0,
+          189.0
+        ],
+        [
+          1256.0,
+          189.0
+        ]
+      ],
+      "text": "G",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1243.0,
+          232.0
+        ],
+        [
+          1305.0,
+          232.0
+        ],
+        [
+          1305.0,
+          267.0
+        ],
+        [
+          1243.0,
+          267.0
+        ]
+      ],
+      "text": "EF",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1121.0,
+          309.0
+        ],
+        [
+          1286.0,
+          309.0
+        ],
+        [
+          1286.0,
+          344.0
+        ],
+        [
+          1121.0,
+          344.0
+        ]
+      ],
+      "text": "204",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          182.0,
+          406.0
+        ],
+        [
+          1655.0,
+          406.0
+        ],
+        [
+          1655.0,
+          441.0
+        ],
+        [
+          182.0,
+          441.0
+        ]
+      ],
+      "text": "其中，作业c所需的时间，乐观估计为5天，最可能为14天，保守估计为17天。假设其他作",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          109.0,
+          477.0
+        ],
+        [
+          1302.0,
+          477.0
+        ],
+        [
+          1302.0,
+          511.0
+        ],
+        [
+          109.0,
+          511.0
+        ]
+      ],
+      "text": "业都按计划进度实施，为使该项目按进度计划如期全部完成。作业c（70）。",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          180.0,
+          547.0
+        ],
+        [
+          575.0,
+          547.0
+        ],
+        [
+          575.0,
+          581.0
+        ],
+        [
+          180.0,
+          581.0
+        ]
+      ],
+      "text": "A.必须在期望时间内完成",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          180.0,
+          617.0
+        ],
+        [
+          521.0,
+          617.0
+        ],
+        [
+          521.0,
+          651.0
+        ],
+        [
+          180.0,
+          651.0
+        ]
+      ],
+      "text": "B.必须在14天内完成",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          180.0,
+          687.0
+        ],
+        [
+          647.0,
+          687.0
+        ],
+        [
+          647.0,
+          721.0
+        ],
+        [
+          180.0,
+          721.0
+        ]
+      ],
+      "text": "c.比期望时间最多可拖延1天",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          180.0,
+          758.0
+        ],
+        [
+          647.0,
+          758.0
+        ],
+        [
+          647.0,
+          791.0
+        ],
+        [
+          180.0,
+          791.0
+        ]
+      ],
+      "text": "D.比期望时间最多可拖延2天",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          182.0,
+          828.0
+        ],
+        [
+          306.0,
+          828.0
+        ],
+        [
+          306.0,
+          861.0
+        ],
+        [
+          182.0,
+          861.0
+        ]
+      ],
+      "text": "答案：D",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          182.0,
+          894.0
+        ],
+        [
+          1611.0,
+          894.0
+        ],
+        [
+          1611.0,
+          933.0
+        ],
+        [
+          182.0,
+          933.0
+        ]
+      ],
+      "text": "解析：这里考到进度管理里的三点估算法，（最可能'鼾最乐观'最）/6：13天，山此可",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          112.0,
+          968.0
+        ],
+        [
+          518.0,
+          968.0
+        ],
+        [
+          518.0,
+          1002.0
+        ],
+        [
+          112.0,
+          1002.0
+        ]
+      ],
+      "text": "图，求出c有2天总时差。",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          181.0,
+          1112.0
+        ],
+        [
+          1675.0,
+          1112.0
+        ],
+        [
+          1675.0,
+          1144.0
+        ],
+        [
+          181.0,
+          1144.0
+        ]
+      ],
+      "text": "71一75、TheprevailingdistributedcomputingmoeL—Ofthecurenteraiscalledctiem",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          597.0,
+          1164.0
+        ],
+        [
+          1530.0,
+          1164.0
+        ],
+        [
+          1530.0,
+          1214.0
+        ],
+        [
+          597.0,
+          1214.0
+        ]
+      ],
+      "text": "isasolutionin1Ctßepresentation，presentation",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          110.0,
+          1181.0
+        ],
+        [
+          538.0,
+          1181.0
+        ],
+        [
+          538.0,
+          1214.0
+        ],
+        [
+          110.0,
+          1214.0
+        ]
+      ],
+      "text": "servarcomputing.A（71）",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          110.0,
+          1252.0
+        ],
+        [
+          1566.0,
+          1252.0
+        ],
+        [
+          1566.0,
+          1285.0
+        ],
+        [
+          110.0,
+          1285.0
+        ]
+      ],
+      "text": "logic.applicationlogic，datamanipulatidatalayersaredistributedbetween",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          109.0,
+          1323.0
+        ],
+        [
+          718.0,
+          1323.0
+        ],
+        [
+          718.0,
+          1351.0
+        ],
+        [
+          109.0,
+          1351.0
+        ]
+      ],
+      "text": "clientPCsandoneormoreservers",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          939.0,
+          1324.0
+        ],
+        [
+          1673.0,
+          1324.0
+        ],
+        [
+          1673.0,
+          1355.0
+        ],
+        [
+          939.0,
+          1355.0
+        ]
+      ],
+      "text": "isapersonalcomputerthatdoesnothave",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          110.0,
+          1393.0
+        ],
+        [
+          1673.0,
+          1393.0
+        ],
+        [
+          1673.0,
+          1425.0
+        ],
+        [
+          110.0,
+          1425.0
+        ]
+      ],
+      "text": "tObeverypowerfilintermsOfprocessorspeedandmemorybecauseitonlypresentsthe",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          111.0,
+          1462.0
+        ],
+        [
+          647.0,
+          1462.0
+        ],
+        [
+          647.0,
+          1491.0
+        ],
+        [
+          111.0,
+          1491.0
+        ]
+      ],
+      "text": "interfacetotheuser.A（7）",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          705.0,
+          1463.0
+        ],
+        [
+          1476.0,
+          1463.0
+        ],
+        [
+          1476.0,
+          1495.0
+        ],
+        [
+          705.0,
+          1495.0
+        ]
+      ],
+      "text": "iSapersonalcomputer，notebook.computer，or",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          107.0,
+          1534.0
+        ],
+        [
+          521.0,
+          1534.0
+        ],
+        [
+          521.0,
+          1566.0
+        ],
+        [
+          107.0,
+          1566.0
+        ]
+      ],
+      "text": "workstationthatistyp",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          739.0,
+          1534.0
+        ],
+        [
+          1584.0,
+          1534.0
+        ],
+        [
+          1584.0,
+          1566.0
+        ],
+        [
+          739.0,
+          1566.0
+        ]
+      ],
+      "text": "powerfi1intermsOfprocessorspeed，memory，and",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          110.0,
+          1588.0
+        ],
+        [
+          593.0,
+          1588.0
+        ],
+        [
+          593.0,
+          1643.0
+        ],
+        [
+          110.0,
+          1643.0
+        ]
+      ],
+      "text": "storagecapacity.A0〗一",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          631.0,
+          1603.0
+        ],
+        [
+          1600.0,
+          1603.0
+        ],
+        [
+          1600.0,
+          1631.0
+        ],
+        [
+          631.0,
+          1631.0
+        ]
+      ],
+      "text": "ostsoneormoreshamaddatabasebutalsoexecutesall",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          109.0,
+          1672.0
+        ],
+        [
+          1223.0,
+          1672.0
+        ],
+        [
+          1223.0,
+          1708.0
+        ],
+        [
+          109.0,
+          1708.0
+        ]
+      ],
+      "text": "databasecommandssan•ervicesforinformationsystems.A(n)",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1263.0,
+          1673.0
+        ],
+        [
+          1637.0,
+          1673.0
+        ],
+        [
+          1637.0,
+          1702.0
+        ],
+        [
+          1263.0,
+          1702.0
+        ]
+      ],
+      "text": "（75）hostslnternet",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          109.0,
+          1744.0
+        ],
+        [
+          1638.0,
+          1744.0
+        ],
+        [
+          1638.0,
+          1789.0
+        ],
+        [
+          109.0,
+          1789.0
+        ]
+      ],
+      "text": "orintranetWe．`、，》e，itcommunicateswithclientsbyreturningtOthemdocumentsand",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          109.0,
+          1814.0
+        ],
+        [
+          187.0,
+          1814.0
+        ],
+        [
+          187.0,
+          1840.0
+        ],
+        [
+          109.0,
+          1840.0
+        ]
+      ],
+      "text": "data.",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          180.0,
+          1883.0
+        ],
+        [
+          863.0,
+          1883.0
+        ],
+        [
+          863.0,
+          1916.0
+        ],
+        [
+          180.0,
+          1916.0
+        ]
+      ],
+      "text": "A.Client/ServersystemB.Client—side",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1009.0,
+          1885.0
+        ],
+        [
+          1260.0,
+          1885.0
+        ],
+        [
+          1260.0,
+          1912.0
+        ],
+        [
+          1009.0,
+          1912.0
+        ]
+      ],
+      "text": "C.Serve—sider",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1333.0,
+          1885.0
+        ],
+        [
+          1529.0,
+          1885.0
+        ],
+        [
+          1529.0,
+          1912.0
+        ],
+        [
+          1333.0,
+          1912.0
+        ]
+      ],
+      "text": "D.Database",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          180.0,
+          1954.0
+        ],
+        [
+          413.0,
+          1954.0
+        ],
+        [
+          413.0,
+          1981.0
+        ],
+        [
+          180.0,
+          1981.0
+        ]
+      ],
+      "text": "A.Serve—sider",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          486.0,
+          1955.0
+        ],
+        [
+          665.0,
+          1955.0
+        ],
+        [
+          665.0,
+          1982.0
+        ],
+        [
+          486.0,
+          1982.0
+        ]
+      ],
+      "text": "B.Browser",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          774.0,
+          1954.0
+        ],
+        [
+          1295.0,
+          1954.0
+        ],
+        [
+          1295.0,
+          1981.0
+        ],
+        [
+          774.0,
+          1981.0
+        ]
+      ],
+      "text": "C.FatclientD.Thinclient",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          180.0,
+          2025.0
+        ],
+        [
+          469.0,
+          2025.0
+        ],
+        [
+          469.0,
+          2057.0
+        ],
+        [
+          180.0,
+          2057.0
+        ]
+      ],
+      "text": "A.CIoudplatform",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          540.0,
+          2025.0
+        ],
+        [
+          847.0,
+          2025.0
+        ],
+        [
+          847.0,
+          2057.0
+        ],
+        [
+          540.0,
+          2057.0
+        ]
+      ],
+      "text": "B.Clustersystem",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          180.0,
+          2095.0
+        ],
+        [
+          935.0,
+          2095.0
+        ],
+        [
+          935.0,
+          2122.0
+        ],
+        [
+          180.0,
+          2122.0
+        ]
+      ],
+      "text": "A.TransactionserverB.l)atabaseserverer",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          180.0,
+          2166.0
+        ],
+        [
+          485.0,
+          2166.0
+        ],
+        [
+          485.0,
+          2193.0
+        ],
+        [
+          180.0,
+          2193.0
+        ]
+      ],
+      "text": "A.l)atabaseserver",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          558.0,
+          2166.0
+        ],
+        [
+          926.0,
+          2166.0
+        ],
+        [
+          926.0,
+          2198.0
+        ],
+        [
+          558.0,
+          2198.0
+        ]
+      ],
+      "text": "B.MessageserverC.",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          181.0,
+          2232.0
+        ],
+        [
+          567.0,
+          2232.0
+        ],
+        [
+          567.0,
+          2266.0
+        ],
+        [
+          181.0,
+          2266.0
+        ]
+      ],
+      "text": "答案：AI)CBC",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          955.0,
+          2025.0
+        ],
+        [
+          1186.0,
+          2025.0
+        ],
+        [
+          1186.0,
+          2052.0
+        ],
+        [
+          955.0,
+          2052.0
+        ]
+      ],
+      "text": "C.Fatclient",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          954.0,
+          2095.0
+        ],
+        [
+          1206.0,
+          2095.0
+        ],
+        [
+          1206.0,
+          2127.0
+        ],
+        [
+          954.0,
+          2127.0
+        ]
+      ],
+      "text": "匚Application",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          954.0,
+          2166.0
+        ],
+        [
+          1197.0,
+          2166.0
+        ],
+        [
+          1197.0,
+          2193.0
+        ],
+        [
+          954.0,
+          2193.0
+        ]
+      ],
+      "text": "WebserverD.",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1261.0,
+          2025.0
+        ],
+        [
+          1511.0,
+          2025.0
+        ],
+        [
+          1511.0,
+          2052.0
+        ],
+        [
+          1261.0,
+          2052.0
+        ]
+      ],
+      "text": "D.Thinclient",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1226.0,
+          2096.0
+        ],
+        [
+          1656.0,
+          2096.0
+        ],
+        [
+          1656.0,
+          2127.0
+        ],
+        [
+          1226.0,
+          2127.0
+        ]
+      ],
+      "text": "serverl).Messageserver",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1225.0,
+          2165.0
+        ],
+        [
+          1548.0,
+          2165.0
+        ],
+        [
+          1548.0,
+          2198.0
+        ],
+        [
+          1225.0,
+          2198.0
+        ]
+      ],
+      "text": "Applicationserver",
+      "confidence": null
+    }
+  ],
+  "plain_text": "軟考达人\nruankaodaren.com\n作业A\n前作业\n所需天数5\nB\n7\nC\n0\nB\n8\nE\nCD\n3\nF\n軟考达人-高效提分的軟考题库\nG\nEF\n204\n其中，作业c所需的时间，乐观估计为5天，最可能为14天，保守估计为17天。假设其他作\n业都按计划进度实施，为使该项目按进度计划如期全部完成。作业c（70）。\nA.必须在期望时间内完成\nB.必须在14天内完成\nc.比期望时间最多可拖延1天\nD.比期望时间最多可拖延2天\n答案：D\n解析：这里考到进度管理里的三点估算法，（最可能'鼾最乐观'最）/6：13天，山此可\n图，求出c有2天总时差。\n71一75、TheprevailingdistributedcomputingmoeL—Ofthecurenteraiscalledctiem\nisasolutionin1Ctßepresentation，presentation\nservarcomputing.A（71）\nlogic.applicationlogic，datamanipulatidatalayersaredistributedbetween\nclientPCsandoneormoreservers\nisapersonalcomputerthatdoesnothave\ntObeverypowerfilintermsOfprocessorspeedandmemorybecauseitonlypresentsthe\ninterfacetotheuser.A（7）\niSapersonalcomputer，notebook.computer，or\nworkstationthatistyp\npowerfi1intermsOfprocessorspeed，memory，and\nstoragecapacity.A0〗一\nostsoneormoreshamaddatabasebutalsoexecutesall\ndatabasecommandssan•ervicesforinformationsystems.A(n)\n（75）hostslnternet\norintranetWe．`、，》e，itcommunicateswithclientsbyreturningtOthemdocumentsand\ndata.\nA.Client/ServersystemB.Client—side\nC.Serve—sider\nD.Database\nA.Serve—sider\nB.Browser\nC.FatclientD.Thinclient\nA.CIoudplatform\nB.Clustersystem\nA.TransactionserverB.l)atabaseserverer\nA.l)atabaseserver\nB.MessageserverC.\n答案：AI)CBC\nC.Fatclient\n匚Application\nWebserverD.\nD.Thinclient\nserverl).Messageserver\nApplicationserver",
+  "engine_elapsed": [
+    1.484353
+  ]
+}

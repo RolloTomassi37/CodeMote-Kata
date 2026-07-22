@@ -1,0 +1,59 @@
+{
+  "source_id": "2025-上半年-综合资料-77ec12faaf",
+  "page_number": 23,
+  "width": 1786,
+  "height": 2526,
+  "method": "windows_media_ocr",
+  "render_scale": 3.0,
+  "average_confidence": null,
+  "lines": [
+    {
+      "bbox": [
+        [
+          750.0,
+          56.0
+        ],
+        [
+          1035.0,
+          56.0
+        ],
+        [
+          1035.0,
+          79.0
+        ],
+        [
+          750.0,
+          79.0
+        ]
+      ],
+      "text": "淘宝搜索：文老师软考教育",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          678.0,
+          85.0
+        ],
+        [
+          1109.0,
+          85.0
+        ],
+        [
+          1109.0,
+          107.0
+        ],
+        [
+          678.0,
+          107.0
+        ]
+      ],
+      "text": "浏览器输入网址：wenlaoshi.taobao.com",
+      "confidence": null
+    }
+  ],
+  "plain_text": "淘宝搜索：文老师软考教育\n浏览器输入网址：wenlaoshi.taobao.com",
+  "engine_elapsed": [
+    0.633927
+  ]
+}
