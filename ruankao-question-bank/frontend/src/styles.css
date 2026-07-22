@@ -125,6 +125,7 @@ button:active:not(:disabled) { transform: translateY(1px); }
 .chip { min-height: 27px; display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; background: var(--surface-soft); color: var(--muted); font-size: 11px; font-weight: 650; }
 .chip.accent { background: var(--accent-soft); color: var(--accent-ink); }
 .chip.success { background: var(--success-soft); color: var(--success); }
+.chip.warning { background: var(--warning-soft); color: var(--warning); }
 .question-index { margin: 24px 0 8px; color: var(--accent); font-size: 12px; font-weight: 770; }
 .question-title { margin: 0; overflow-wrap: anywhere; font-size: 20px; line-height: 1.72; font-weight: 680; white-space: pre-wrap; }
 .question-note { margin: 12px 0 21px; color: var(--muted); font-size: 12px; line-height: 1.65; }

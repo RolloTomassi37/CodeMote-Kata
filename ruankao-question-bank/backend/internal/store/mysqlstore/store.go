@@ -251,10 +251,37 @@ func (s *Store) ImportCorpus(ctx context.Context, sources []domain.Source, draft
 	if err := importDrafts(ctx, tx, drafts); err != nil {
 		return err
 	}
+	if err := removeRetractedQuestions(ctx, tx, drafts, questions); err != nil {
+		return err
+	}
 	if err := importQuestions(ctx, tx, questions); err != nil {
 		return err
 	}
 	return tx.Commit()
+}
+
+func retractedQuestionIDs(drafts, questions []domain.Question) []string {
+	readyIDs := make(map[string]struct{}, len(questions))
+	for _, question := range questions {
+		readyIDs[question.ID] = struct{}{}
+	}
+	ids := make([]string, 0)
+	for _, draft := range drafts {
+		if _, ready := readyIDs[draft.ID]; !ready {
+			ids = append(ids, draft.ID)
+		}
+	}
+	sort.Strings(ids)
+	return ids
+}
+
+func removeRetractedQuestions(ctx context.Context, tx *sql.Tx, drafts, questions []domain.Question) error {
+	for _, id := range retractedQuestionIDs(drafts, questions) {
+		if _, err := tx.ExecContext(ctx, "DELETE FROM rq_questions WHERE id=?", id); err != nil {
+			return fmt.Errorf("retract question %s: %w", id, err)
+		}
+	}
+	return nil
 }
 
 func importSources(ctx context.Context, tx *sql.Tx, sources []domain.Source) error {

@@ -1,0 +1,19 @@
+{
+  "readyBefore": 453,
+  "promoted": 550,
+  "readyAfter": 1003,
+  "perYear": {
+    "2009": 69,
+    "2010": 70,
+    "2011": 66,
+    "2012": 70,
+    "2013": 69,
+    "2014": 73,
+    "2015": 62,
+    "2016": 71
+  },
+  "excluded": {
+    "requires_media": 50
+  },
+  "policy": "Publish complete text questions; keep image-dependent questions in the draft layer."
+}

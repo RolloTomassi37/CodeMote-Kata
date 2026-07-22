@@ -10,7 +10,7 @@ const { chromium } = require(
 const fs = require("node:fs");
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outputDir = path.join(root, "output");
-const readOnly = process.env.READ_ONLY === "1";
+const readOnly = process.env.READ_ONLY !== "0";
 fs.mkdirSync(outputDir, { recursive: true });
 
 const browser = await chromium.launch({ headless: true, executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe" });
@@ -26,7 +26,18 @@ await desktop.locator(".option").first().waitFor();
 assert.equal(await desktop.locator(".option").count(), 4);
 assert.equal(await desktop.locator(".workspace-sidebar").count(), 1);
 assert.equal(await desktop.locator(".right-column").count(), 1);
-assert.match(await desktop.locator(".session-progress strong").innerText(), /^1 \/ 453$/);
+const yearOptions = desktop.locator(".compact-field select").first().locator("option");
+assert.ok((await yearOptions.allTextContents()).includes("2010"), "2010 should be available after publishing the history corpus");
+assert.ok((await yearOptions.allTextContents()).includes("2016"), "2016 should be available after publishing the history corpus");
+const pending2024 = yearOptions.filter({ hasText: "2024（资料待恢复）" });
+assert.equal(await pending2024.count(), 1);
+assert.equal(await pending2024.evaluate((option) => option.disabled), true);
+assert.match(await desktop.locator(".session-progress strong").innerText(), /^1 \/ 1003$/);
+await desktop.locator(".compact-field select").first().selectOption("2010");
+await desktop.getByText("1 / 70", { exact: true }).first().waitFor();
+assert.equal(await desktop.locator(".chip.warning").getByText("待校验").count(), 1);
+await desktop.locator(".compact-field select").first().selectOption("");
+await desktop.getByText("1 / 1003", { exact: true }).first().waitFor();
 await desktop.screenshot({ path: path.join(outputDir, "fullstack-desktop.png"), fullPage: true });
 
 if (readOnly) {
@@ -63,14 +74,14 @@ assert.equal(await desktop.locator(".rating-button").count(), 4);
 
 if (!readOnly) {
   await desktop.getByRole("button", { name: /良好/ }).click();
-  await desktop.getByText("2 / 453", { exact: true }).first().waitFor();
+  await desktop.getByText("2 / 1003", { exact: true }).first().waitFor();
   await desktop.getByRole("button", { name: "收藏本题" }).click();
 }
 await desktop.getByRole("button", { name: "版本记录" }).click();
 await desktop.getByRole("heading", { name: "版本记录" }).waitFor();
 await desktop.locator(".version-entry").first().waitFor();
-assert.equal(await desktop.locator(".version-entry").count(), 9);
-assert.equal(await desktop.locator(".version-entry").first().getByText("v0.9.0").count(), 1);
+assert.equal(await desktop.locator(".version-entry").count(), 10);
+assert.equal(await desktop.locator(".version-entry").first().getByText("v0.10.0").count(), 1);
 await desktop.screenshot({ path: path.join(outputDir, "fullstack-versions.png"), fullPage: true });
 
 const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });

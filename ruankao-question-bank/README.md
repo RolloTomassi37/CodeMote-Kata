@@ -13,7 +13,7 @@ backend/cmd/dbstatus/      MySQL 题库状态只读检查
 backend/internal/          领域模型、API、内存/MySQL 存储实现
 backend/migrations/        按版本排列的数据库迁移
 backend/schema/            新数据库完整建表快照
-backend/seed/              453 道已校订题目的标准 JSON 种子
+backend/seed/              1003 道可刷题目的标准 JSON 种子
 data/                      OCR、文本语料、待校验题目与人工校订清单
 scripts/                   PDF 提取、校订应用与 Anki 构建脚本
 web/                       旧版单文件 UI 原型，仅作设计对照
@@ -113,7 +113,7 @@ python scripts/audit_modern_history.py
 
 ## 2009-2016 DOCX 历史候选题
 
-`overtake/soft_examination` 的 2009-2016 年综合知识题以独立候选层导入，不会直接覆盖正式题库：
+`overtake/soft_examination` 的 2009-2016 年综合知识题先进入独立候选层；结构完整且不依赖图片的题目再通过发布脚本进入正式题库：
 
 ```powershell
 git clone https://gitee.com/overtake/soft_examination.git tmp/open-source-research/overtake
@@ -121,21 +121,24 @@ python -m pip install -r scripts/requirements-history.txt
 python scripts/import_overtake_history.py
 python scripts/validate_overtake_history.py
 python scripts/classify_overtake_history.py
+python scripts/promote_overtake_history.py
 python -m pip install -r scripts/requirements-anki.txt
 python scripts/build_overtake_anki.py
 python scripts/validate_overtake_anki.py
 ```
 
-导入结果为 `data/overtake-history-drafts.json`、`data/overtake-history-sources.json` 和配套媒体文件；分类后生成 19 个知识领域子牌组，题型以 Anki 标签保存。质量说明见 [历史题导入报告](docs/overtake-history-import.md)，卡组与预览页面输出至 `output/anki/overtake-classified/`。
+导入结果为 `data/overtake-history-drafts.json`、`data/overtake-history-sources.json` 和配套媒体文件；分类后生成 19 个知识领域子牌组。发布脚本将 `550` 道纯文本完整题合并到正式种子，并把 `50` 道依赖图片的题继续留在草稿层。质量说明见 [历史题导入报告](docs/overtake-history-import.md)，卡组与预览页面输出至 `output/anki/overtake-classified/`。
 
 校验通过后，将基础语料与历史候选题增量写入 MySQL：
 
 ```powershell
 cd backend
 go run ./cmd/migrate
-go run ./cmd/importer -extra-sources ../data/overtake-history-sources.json -extra-drafts ../data/overtake-history-classified.json
+go run ./cmd/importer
 go run ./cmd/dbstatus
 ```
+
+`cmd/importer` 默认同时读取基础题源和 2009-2016 历史题源；只有导入自定义文件时才需要覆盖 `-extra-sources` 与 `-extra-drafts`。
 
 脚本会检查题目 ID、A-D 选项、答案以及中英文知识点是否完整，再生成 `backend/seed/questions.json`。剩余草稿的分类报告写入 `docs/draft-recovery-plan.md`，Anki 构建结果写入 `output/anki/`。
 
@@ -146,3 +149,4 @@ go run ./cmd/dbstatus
 - API 列出题目时不返回答案；提交选项后才返回答案、解析与中英文知识点。
 - 原始 OCR 保留来源文件、页码与原文，便于后续校对。
 - 已整理题目进入 `rq_questions`，待校验草稿进入 `rq_question_drafts`，两者不会混入同一个刷题列表。
+- 2024 年目前只有回忆考点和原始 OCR 页，年份筛选会显示“资料待恢复”，不会用虚构题目填补断层。

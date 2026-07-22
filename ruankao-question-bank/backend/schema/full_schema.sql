@@ -161,7 +161,8 @@ INSERT INTO rq_app_versions (version, title, description, changes, released_at) 
 ('0.6.0', '2009-2016 历史题候选库', '导入开源 DOCX 历史题，并保留图片与逐段来源信息。', JSON_ARRAY('新增 600 道历史候选题', '保存题干、选项和解析图片', '记录上游仓库版本与 DOCX 段落范围', '人工修正内容保持独立审计记录'), '2026-07-21 18:00:00'),
 ('0.7.0', '历史题分类与 Anki', '按知识领域和题目形式整理 2009-2016 历史候选题。', JSON_ARRAY('分类表映射 600 道历史题', '补全卷尾专业英语分类', '新增知识领域与题目形式筛选字段', '生成按知识领域分层的 Anki 卡组'), '2026-07-21 20:00:00'),
 ('0.8.0', '2017-2022 真题恢复', '恢复现代年份选择题，并将不完整题继续隔离在草稿层。', JSON_ARRAY('恢复 2017-2022 年 409 道完整选择题候选', '修正重复选项、组合填空题干和 OCR 错字', '为恢复题补充中英文知识点', '保留 41 道图表或结构残缺题供后续复原'), '2026-07-21 22:00:00'),
-('0.9.0', '专注刷题工作台', '参考学习平台原型重构刷题界面，提升题目阅读、进度感知与移动端操作体验。', JSON_ARRAY('新增学习导航、顶部路径与专注模式状态', '重构题目卡、筛选工具栏和提交反馈流程', '新增计时器、分页答题卡与学习表现面板', '适配桌面、平板、手机及明暗主题'), '2026-07-21 23:00:00')
+('0.9.0', '专注刷题工作台', '参考学习平台原型重构刷题界面，提升题目阅读、进度感知与移动端操作体验。', JSON_ARRAY('新增学习导航、顶部路径与专注模式状态', '重构题目卡、筛选工具栏和提交反馈流程', '新增计时器、分页答题卡与学习表现面板', '适配桌面、平板、手机及明暗主题'), '2026-07-21 23:00:00'),
+('0.10.0', '历史真题连续年份发布', '将 2009-2016 年结构完整且不依赖图片的历史真题发布到可刷题库，并明确展示尚待恢复的年份。', JSON_ARRAY('发布 550 道 2009-2016 年纯文本历史真题', '保留 50 道图表或图片选项题在草稿层继续修复', '年份筛选连续展示 2009-2025 年覆盖状态', '将 2024 年标记为资料待恢复而非假装已有完整题目'), '2026-07-22 12:00:00')
 ON DUPLICATE KEY UPDATE title=VALUES(title), description=VALUES(description), changes=VALUES(changes);
 
 INSERT IGNORE INTO rq_schema_migrations (version) VALUES
@@ -173,4 +174,5 @@ INSERT IGNORE INTO rq_schema_migrations (version) VALUES
 ('006_overtake_history_drafts.sql'),
 ('007_history_question_classification.sql'),
 ('008_modern_history_recovery.sql'),
-('009_focused_practice_workspace.sql');
+('009_focused_practice_workspace.sql'),
+('010_publish_history_questions.sql');

@@ -35,7 +35,7 @@ export function QuestionCard(props: Props) {
           <div className="chips">
             <span className="chip accent">单项选择</span>
             <span className="chip">{question.isRecall ? "回忆真题" : "历年真题"}</span>
-            {question.verified && <span className="chip success">已校验</span>}
+            {question.verified ? <span className="chip success">已校验</span> : <span className="chip warning">待校验</span>}
           </div>
           <button className={question.favorite ? "icon-btn is-favorite" : "icon-btn"} type="button" onClick={onToggleFavorite} title="收藏本题" aria-label="收藏本题">
             <Bookmark size={18} fill={question.favorite ? "currentColor" : "none"} />
@@ -72,8 +72,8 @@ export function QuestionCard(props: Props) {
               <strong>{result.correct ? `回答正确 · 答案 ${result.answer}` : `回答错误 · 正确答案 ${result.answer}`}</strong>
             </div>
             <div className="analysis-section"><h3>原题解析</h3><p>{result.analysis}</p></div>
-            <div className="analysis-section knowledge-zh"><h3>知识点补充 · 中文</h3><p>{result.knowledgeZh}</p></div>
-            <div className="analysis-section knowledge-en" lang="en"><h3>KNOWLEDGE NOTES · ENGLISH</h3><p>{result.knowledgeEn}</p></div>
+            {result.knowledgeZh && <div className="analysis-section knowledge-zh"><h3>知识点补充 · 中文</h3><p>{result.knowledgeZh}</p></div>}
+            {result.knowledgeEn && <div className="analysis-section knowledge-en" lang="en"><h3>KNOWLEDGE NOTES · ENGLISH</h3><p>{result.knowledgeEn}</p></div>}
             <footer>来源：{result.source}</footer>
             <div className="rating-section">
               <span>复习难度</span>

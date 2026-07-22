@@ -8,6 +8,12 @@ interface Props {
 }
 
 export function FiltersPanel({ filters, meta, onChange }: Props) {
+  const availableYears = new Set(meta.years);
+  const latestYear = meta.years.length > 0 ? Math.max(...meta.years) : 0;
+  const earliestYear = meta.years.length > 0 ? Math.min(2009, ...meta.years) : 0;
+  const yearOptions = latestYear > 0
+    ? Array.from({ length: latestYear - earliestYear + 1 }, (_, index) => latestYear - index)
+    : [];
   const update = <K extends keyof Filters>(key: K, value: Filters[K]) => onChange({ ...filters, [key]: value });
   return (
     <section className="filter-toolbar" aria-label="题库筛选">
@@ -17,7 +23,11 @@ export function FiltersPanel({ filters, meta, onChange }: Props) {
           <span className="sr-only">考试年份</span>
           <select aria-label="考试年份" value={filters.year} onChange={(event) => update("year", event.target.value)}>
             <option value="">全部年份</option>
-            {meta.years.map((year) => <option key={year} value={year}>{year}</option>)}
+            {yearOptions.map((year) => (
+              <option key={year} value={year} disabled={!availableYears.has(year)}>
+                {availableYears.has(year) ? year : `${year}（资料待恢复）`}
+              </option>
+            ))}
           </select>
         </label>
         <label className="compact-field">

@@ -28,6 +28,7 @@ def main() -> None:
     sources = load_json(DATA_ROOT / "overtake-history-sources.json")
     summary = load_json(DATA_ROOT / "overtake-history-summary.json")
     ready = load_json(PROJECT_ROOT / "backend" / "seed" / "questions.json")
+    published = load_json(DATA_ROOT / "overtake-history-ready.json")
 
     errors: list[str] = []
     if len(candidates) != 600:
@@ -39,9 +40,14 @@ def main() -> None:
         errors.append("candidate IDs are not unique")
 
     ready_ids = {item["id"] for item in ready}
-    history_in_ready = sorted(item_id for item_id in ready_ids if item_id.startswith("overtake-"))
-    if history_in_ready:
-        errors.append(f"history candidates leaked into ready seed: {history_in_ready[:5]}")
+    history_in_ready = {item_id for item_id in ready_ids if item_id.startswith("overtake-")}
+    published_ids = {item["id"] for item in published}
+    unexpected_published = sorted(history_in_ready - published_ids)
+    missing_published = sorted(published_ids - history_in_ready)
+    if unexpected_published:
+        errors.append(f"unapproved history questions in ready seed: {unexpected_published[:5]}")
+    if missing_published:
+        errors.append(f"approved history questions missing from ready seed: {missing_published[:5]}")
 
     source_ids = {item["source_id"] for item in sources}
     revisions = {item["source_revision"] for item in sources}
@@ -97,7 +103,8 @@ def main() -> None:
         "sources": len(sources),
         "candidates": len(candidates),
         "perYear": per_year,
-        "readyQuestionsUnchanged": not history_in_ready,
+        "publishedHistoryQuestions": len(history_in_ready),
+        "publishedSetMatches": history_in_ready == published_ids,
         "sourceRevision": summary["sourceRevision"],
         "mediaFiles": len(actual_media),
         "referencedMediaFiles": len(referenced_media),

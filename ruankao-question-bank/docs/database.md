@@ -13,6 +13,8 @@ go run ./cmd/importer
 go run ./cmd/dbstatus
 ```
 
+默认导入命令包含基础题源、2009-2016 历史题源及其候选题，因此可直接初始化全新数据库；自定义历史题文件时应成对传入 `-extra-sources` 和 `-extra-drafts`。
+
 全新空库也可以直接执行 [full_schema.sql](../backend/schema/full_schema.sql)。快照会登记其已包含的迁移版本，后续可以继续运行 `cmd/migrate` 增量升级。不要修改已经执行过的迁移。
 
 ## 数据分层
@@ -20,15 +22,15 @@ go run ./cmd/dbstatus
 | 表 | 用途 | 当前数据量 |
 | --- | --- | ---: |
 | `rq_sources` | PDF/DOCX 来源、年份、科目、上游版本及规范来源标记 | 68 |
-| `rq_question_drafts` | OCR 草稿与 2009-2016 历史候选题 | 703 |
-| `rq_questions` | 可以进入刷题 API 的正式题目，含中英文知识点 | 69 |
-| `rq_question_options` | 正式题的选项 | 276 |
+| `rq_question_drafts` | OCR 草稿与仍依赖图片的历史候选题 | 147 |
+| `rq_questions` | 可以进入刷题 API 的正式题目 | 1003 |
+| `rq_question_options` | 正式题的选项 | 4012 |
 | `rq_attempts` | 每次作答、正确性和复习难度 | 动态 |
 | `rq_favorites` | 收藏题目 | 动态 |
-| `rq_app_versions` | 前端版本记录页面的数据来源 | 7 |
-| `rq_schema_migrations` | 已执行的迁移文件 | 7 |
+| `rq_app_versions` | 前端版本记录页面的数据来源 | 10 |
+| `rq_schema_migrations` | 已执行的迁移文件 | 10 |
 
-草稿不会直接出现在刷题 API。人工校验后应将题目写入 `rq_questions` 与 `rq_question_options`，保留原草稿和来源记录以便追溯。
+草稿不会直接出现在刷题 API。题干、A-D 文本选项、答案和解析完整且不依赖图片的历史题可以标记“待校验”后发布；图表题继续留在草稿层。发布时将题目写入 `rq_questions` 与 `rq_question_options`，来源记录继续保留以便追溯。
 
 ## 关系图
 
