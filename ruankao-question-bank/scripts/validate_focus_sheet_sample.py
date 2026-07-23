@@ -1,0 +1,102 @@
+"""Validate the standalone Focus Sheet APKG at the collection level."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sqlite3
+import tempfile
+import zipfile
+from pathlib import Path
+
+from build_focus_sheet_sample import DEFAULT_OUTPUT_DIR, MODEL_NAME
+from focus_sheet_template import FIELD_NAMES
+
+
+DEFAULT_APKG = DEFAULT_OUTPUT_DIR / "Codemote-Kata_系统架构设计师_Focus-Sheet_曼彻斯特样例.apkg"
+
+
+def sqlite_temp_dir() -> str | None:
+    """Use an ASCII temp path where the Windows SQLite build needs one."""
+    windows_temp = Path(os.environ.get("SystemDrive", "C:") + "/") / "Temp"
+    if os.name == "nt" and windows_temp.is_dir():
+        return str(windows_temp)
+    return None
+
+
+def validate_apkg(apkg: Path) -> dict[str, object]:
+    errors: list[str] = []
+    note_count = 0
+    card_count = 0
+    media_map: dict[str, str] = {}
+    fields: list[dict[str, object]] = []
+
+    try:
+        with zipfile.ZipFile(apkg) as archive:
+            names = set(archive.namelist())
+            collection_name = next(
+                (name for name in ("collection.anki2", "collection.anki21") if name in names),
+                None,
+            )
+            if collection_name is None:
+                raise ValueError("APKG does not contain an Anki collection")
+            if "media" not in names:
+                raise ValueError("APKG does not contain a media map")
+            media_map = json.loads(archive.read("media"))
+            with tempfile.TemporaryDirectory(dir=sqlite_temp_dir()) as temporary:
+                database = Path(temporary) / collection_name
+                database.write_bytes(archive.read(collection_name))
+                connection = sqlite3.connect(str(database))
+                try:
+                    note_count = connection.execute("SELECT COUNT(*) FROM notes").fetchone()[0]
+                    card_count = connection.execute("SELECT COUNT(*) FROM cards").fetchone()[0]
+                    models_json = connection.execute("SELECT models FROM col").fetchone()[0]
+                finally:
+                    connection.close()
+            models = json.loads(models_json)
+            model = next(
+                (value for value in models.values() if value.get("name") == MODEL_NAME),
+                None,
+            )
+            if model is None:
+                errors.append(f"model not found: {MODEL_NAME}")
+            else:
+                fields = model.get("flds", [])
+    except (OSError, ValueError, zipfile.BadZipFile, sqlite3.Error, json.JSONDecodeError) as error:
+        errors.append(str(error))
+
+    if note_count != 1:
+        errors.append(f"expected 1 note, found {note_count}")
+    if card_count != 1:
+        errors.append(f"expected 1 card, found {card_count}")
+    if "_codemote_manchester.svg" not in media_map.values():
+        errors.append("missing _codemote_manchester.svg in media map")
+    if len(fields) != len(FIELD_NAMES):
+        errors.append(f"expected {len(FIELD_NAMES)} fields, found {len(fields)}")
+    if "CodexAnalysisZh" not in {field.get("name") for field in fields}:
+        errors.append("missing CodexAnalysisZh field")
+
+    return {
+        "valid": not errors,
+        "notes": note_count,
+        "cards": card_count,
+        "media": len(media_map),
+        "fields": len(fields),
+        "apkg": str(apkg.resolve()),
+        "errors": errors,
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Validate the Focus Sheet sample APKG")
+    parser.add_argument("--apkg", type=Path, default=DEFAULT_APKG)
+    args = parser.parse_args()
+    result = validate_apkg(args.apkg)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    if not result["valid"]:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

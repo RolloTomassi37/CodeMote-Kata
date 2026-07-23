@@ -1,12 +1,15 @@
 from pathlib import Path
 import sys
+import json
+import tempfile
 import unittest
+import zipfile
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from build_focus_sheet_sample import load_sample
+from build_focus_sheet_sample import build_sample, load_sample
 from focus_sheet_template import (
     BACK_TEMPLATE,
     CARD_CSS,
@@ -21,6 +24,23 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class FocusSheetSampleTests(unittest.TestCase):
+    def test_build_sample_packages_one_note_and_diagram(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            manifest = build_sample(
+                ROOT / "backend" / "seed" / "questions.json",
+                ROOT / "data" / "anki" / "focus-sheet-manchester.json",
+                ROOT / "data" / "anki" / "media" / "_codemote_manchester.svg",
+                Path(temporary),
+            )
+            apkg = Path(manifest["apkg"])
+            preview = Path(manifest["preview"])
+            self.assertTrue(apkg.exists())
+            self.assertTrue(preview.exists())
+            self.assertEqual(manifest["noteCount"], 1)
+            with zipfile.ZipFile(apkg) as archive:
+                media = json.loads(archive.read("media"))
+                self.assertIn("_codemote_manchester.svg", media.values())
+
     def test_load_sample_merges_canonical_question_and_enrichment(self) -> None:
         sample = load_sample(
             ROOT / "backend" / "seed" / "questions.json",
