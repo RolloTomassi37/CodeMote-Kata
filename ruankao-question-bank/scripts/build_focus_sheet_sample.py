@@ -30,7 +30,7 @@ from focus_sheet_template import (  # noqa: E402
 MODEL_ID = 2307202601
 DECK_ID = 2307202602
 MODEL_NAME = "Codemote-Kata · Focus Sheet v1"
-DECK_NAME = "软考高级:系统架构设计师:Focus Sheet 样例"
+DECK_NAME = "软考高级::系统架构设计师::Focus Sheet 样例"
 APKG_NAME = "Codemote-Kata_系统架构设计师_Focus-Sheet_曼彻斯特样例.apkg"
 PREVIEW_NAME = "Focus-Sheet-曼彻斯特样例预览.html"
 DEFAULT_SEED = PROJECT_ROOT / "backend" / "seed" / "questions.json"

@@ -19,10 +19,13 @@ DEFAULT_APKG = DEFAULT_OUTPUT_DIR / "Codemote-Kata_系统架构设计师_Focus-S
 
 def sqlite_temp_dir() -> str | None:
     """Use an ASCII temp path where the Windows SQLite build needs one."""
+    if os.name != "nt":
+        return None
     windows_temp = Path(os.environ.get("SystemDrive", "C:") + "/") / "Temp"
-    if os.name == "nt" and windows_temp.is_dir():
-        return str(windows_temp)
-    return None
+    windows_temp.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryFile(dir=windows_temp):
+        pass
+    return str(windows_temp)
 
 
 def validate_apkg(apkg: Path) -> dict[str, object]:
