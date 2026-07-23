@@ -7,6 +7,14 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from build_focus_sheet_sample import load_sample
+from focus_sheet_template import (
+    BACK_TEMPLATE,
+    CARD_CSS,
+    FIELD_NAMES,
+    FRONT_TEMPLATE,
+    build_fields,
+    render_preview,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,6 +35,41 @@ class FocusSheetSampleTests(unittest.TestCase):
         )
         self.assertGreaterEqual(len(sample["technicalNotesEn"]), 3)
         self.assertGreaterEqual(len(sample["references"]), 3)
+
+    def test_focus_sheet_template_preserves_content_layers(self) -> None:
+        sample = load_sample(
+            ROOT / "backend" / "seed" / "questions.json",
+            ROOT / "data" / "anki" / "focus-sheet-manchester.json",
+        )
+        fields = build_fields(sample, "_codemote_manchester.svg")
+        front = render_preview(FRONT_TEMPLATE, fields)
+        back = render_preview(BACK_TEMPLATE, fields)
+        self.assertNotIn("曼彻斯特编码</b>", front)
+        self.assertIn("题库已有解析", back)
+        self.assertIn("Codex 中文深度解析", back)
+        self.assertIn("English Technical Notes", back)
+        self.assertIn(sample["knowledgeZh"], back)
+        self.assertIn(sample["knowledgeEn"], back)
+        self.assertIn("_codemote_manchester.svg", back)
+        self.assertIn(".nightMode", CARD_CSS)
+        self.assertNotIn("http://", CARD_CSS)
+        self.assertNotIn("https://", CARD_CSS)
+        self.assertIn("CodexAnalysisZh", FIELD_NAMES)
+
+    def test_focus_sheet_template_escapes_data_and_hides_empty_layers(self) -> None:
+        sample = load_sample(
+            ROOT / "backend" / "seed" / "questions.json",
+            ROOT / "data" / "anki" / "focus-sheet-manchester.json",
+        )
+        sample["stem"] = '<b onclick="unsafe()">Question</b>'
+        sample["qualityNote"] = ""
+        fields = build_fields(sample, "")
+        front = render_preview(FRONT_TEMPLATE, fields)
+        back = render_preview(BACK_TEMPLATE, fields)
+
+        self.assertIn("&lt;b onclick=&quot;unsafe()&quot;&gt;Question&lt;/b&gt;", front)
+        self.assertNotIn("fs-diagram", back)
+        self.assertNotIn("fs-quality-note", back)
 
 
 if __name__ == "__main__":
