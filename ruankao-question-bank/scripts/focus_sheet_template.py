@@ -166,6 +166,13 @@ CARD_CSS = r"""
 .fs-section ul { margin: 8px 0 0; padding-left: 20px; }
 .fs-section li + li { margin-top: 7px; }
 
+.fs-existing-analysis,
+.fs-codex-analysis,
+.fs-english-notes { padding-left: 12px; }
+.fs-existing-analysis { border-left: 3px solid var(--fs-muted); }
+.fs-codex-analysis { border-left: 3px solid var(--fs-accent); }
+.fs-english-notes { border-left: 3px solid var(--fs-answer); }
+
 .fs-answer-summary {
   border: 1px solid #e7c79e;
   border-radius: 6px;
@@ -232,11 +239,11 @@ BACK_TEMPLATE = r"""
     <section class="fs-body fs-content">
       {{#AnswerSummary}}<section class="fs-section fs-answer-summary"><h2>答案摘要</h2><p><b>{{Answer}}</b> {{AnswerSummary}}</p></section>{{/AnswerSummary}}
       {{#DiagramMedia}}<figure class="fs-section fs-diagram">{{DiagramMedia}}</figure>{{/DiagramMedia}}
-      {{#Analysis}}<section class="fs-section"><h2>题库已有解析</h2><p>{{Analysis}}</p></section>{{/Analysis}}
+      {{#Analysis}}<section class="fs-section fs-existing-analysis"><h2>题库已有解析</h2><p>{{Analysis}}</p></section>{{/Analysis}}
       {{#KnowledgeZh}}<section class="fs-section"><h2>题库中文知识点</h2><p>{{KnowledgeZh}}</p></section>{{/KnowledgeZh}}
       {{#KnowledgeEn}}<section class="fs-section" lang="en"><h2>Existing English Notes</h2><p>{{KnowledgeEn}}</p></section>{{/KnowledgeEn}}
-      {{#CodexAnalysisZh}}<section class="fs-section"><h2>Codex 中文深度解析</h2>{{CodexAnalysisZh}}</section>{{/CodexAnalysisZh}}
-      {{#TechnicalNotesEn}}<section class="fs-section" lang="en"><h2>English Technical Notes</h2>{{TechnicalNotesEn}}</section>{{/TechnicalNotesEn}}
+      {{#CodexAnalysisZh}}<section class="fs-section fs-codex-analysis"><h2>Codex 中文深度解析</h2>{{CodexAnalysisZh}}</section>{{/CodexAnalysisZh}}
+      {{#TechnicalNotesEn}}<section class="fs-section fs-english-notes" lang="en"><h2>English Technical Notes</h2>{{TechnicalNotesEn}}</section>{{/TechnicalNotesEn}}
       {{#EnglishTerms}}<section class="fs-section" lang="en"><h2>English Terms</h2>{{EnglishTerms}}</section>{{/EnglishTerms}}
       {{#ReferenceLinks}}<section class="fs-section fs-reference-links"><h2>References</h2>{{ReferenceLinks}}</section>{{/ReferenceLinks}}
       {{#QualityNote}}<section class="fs-section fs-quality-note"><h2>质量说明</h2><p>{{QualityNote}}</p></section>{{/QualityNote}}
