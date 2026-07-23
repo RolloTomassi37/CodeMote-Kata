@@ -34,6 +34,7 @@ def validate_apkg(apkg: Path) -> dict[str, object]:
     card_count = 0
     media_map: dict[str, str] = {}
     fields: list[dict[str, object]] = []
+    note_fields: list[str] = []
 
     try:
         with zipfile.ZipFile(apkg) as archive:
@@ -46,7 +47,18 @@ def validate_apkg(apkg: Path) -> dict[str, object]:
                 raise ValueError("APKG does not contain an Anki collection")
             if "media" not in names:
                 raise ValueError("APKG does not contain a media map")
-            media_map = json.loads(archive.read("media"))
+            parsed_media_map = json.loads(archive.read("media"))
+            if not isinstance(parsed_media_map, dict):
+                raise ValueError("APKG media map is not an object")
+            media_map = {
+                str(member): str(filename)
+                for member, filename in parsed_media_map.items()
+            }
+            for member in media_map:
+                if member not in names:
+                    errors.append(
+                        f"media map key is missing archive payload: {member}"
+                    )
             with tempfile.TemporaryDirectory(dir=sqlite_temp_dir()) as temporary:
                 database = Path(temporary) / collection_name
                 database.write_bytes(archive.read(collection_name))
@@ -55,6 +67,9 @@ def validate_apkg(apkg: Path) -> dict[str, object]:
                     note_count = connection.execute("SELECT COUNT(*) FROM notes").fetchone()[0]
                     card_count = connection.execute("SELECT COUNT(*) FROM cards").fetchone()[0]
                     models_json = connection.execute("SELECT models FROM col").fetchone()[0]
+                    note_fields = [
+                        row[0] for row in connection.execute("SELECT flds FROM notes")
+                    ]
                 finally:
                     connection.close()
             models = json.loads(models_json)
@@ -82,6 +97,18 @@ def validate_apkg(apkg: Path) -> dict[str, object]:
         errors.append("model field order does not match FIELD_NAMES")
     if "CodexAnalysisZh" not in field_names:
         errors.append("missing CodexAnalysisZh field")
+    if "DiagramMedia" in field_names:
+        diagram_index = field_names.index("DiagramMedia")
+        for note_number, packed_fields in enumerate(note_fields, start=1):
+            values = packed_fields.split("\x1f")
+            if (
+                diagram_index >= len(values)
+                or "_codemote_manchester.svg" not in values[diagram_index]
+            ):
+                errors.append(
+                    "DiagramMedia field does not reference "
+                    f"_codemote_manchester.svg in note {note_number}"
+                )
 
     return {
         "valid": not errors,

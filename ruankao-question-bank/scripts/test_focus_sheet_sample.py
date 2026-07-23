@@ -39,7 +39,7 @@ class FocusSheetSampleTests(unittest.TestCase):
             self.assertTrue(apkg.exists())
             self.assertTrue(preview.exists())
             self.assertEqual(manifest["noteCount"], 1)
-            self.assertEqual(manifest["fieldCount"], 32)
+            self.assertEqual(manifest["fieldCount"], 34)
             self.assertEqual(
                 manifest["deckName"],
                 "软考高级::系统架构设计师::Focus Sheet 样例",
@@ -56,7 +56,7 @@ class FocusSheetSampleTests(unittest.TestCase):
             "Source", "Background", "BackgroundSource", "CardIndex", "CardTotal",
             "RecallCue", "AnswerSummary", "CodexAnalysisZh", "TechnicalNotesEn",
             "EnglishTerms", "ReferenceLinks", "DiagramMedia", "QualityNote",
-            "AnalysisMeta",
+            "AnalysisMeta", "DisplayTopic", "AnswerText",
         )
         sample = load_sample(
             ROOT / "backend" / "seed" / "questions.json",
@@ -73,6 +73,9 @@ class FocusSheetSampleTests(unittest.TestCase):
         self.assertEqual(fields["BackgroundSource"], "")
         self.assertNotIn("legacy-hero.jpg", "".join(fields.values()))
         self.assertNotIn("legacy-v4", "".join(fields.values()))
+        self.assertEqual(fields["Topic"], "计算机网络 / 曼彻斯特编码")
+        self.assertEqual(fields["DisplayTopic"], "计算机网络 / 线路编码与自同步")
+        self.assertEqual(fields["AnswerText"], "曼彻斯特编码")
 
     def test_sqlite_temp_dir_creates_missing_windows_temp_directory(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -106,6 +109,33 @@ class FocusSheetSampleTests(unittest.TestCase):
             self.assertFalse(result["valid"])
             self.assertIn("ASCII temp directory is not writable", result["errors"])
 
+    def test_validator_rejects_missing_mapped_media_payload(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            temporary_path = Path(temporary)
+            manifest = build_sample(
+                ROOT / "backend" / "seed" / "questions.json",
+                ROOT / "data" / "anki" / "focus-sheet-manchester.json",
+                ROOT / "data" / "anki" / "media" / "_codemote_manchester.svg",
+                temporary_path,
+            )
+            source_apkg = Path(manifest["apkg"])
+            broken_apkg = temporary_path / "missing-media-payload.apkg"
+            with zipfile.ZipFile(source_apkg) as source:
+                media = json.loads(source.read("media"))
+                missing_member = next(iter(media))
+                with zipfile.ZipFile(broken_apkg, "w") as destination:
+                    for member in source.infolist():
+                        if member.filename != missing_member:
+                            destination.writestr(member, source.read(member.filename))
+
+            result = validate_apkg(broken_apkg)
+
+            self.assertFalse(result["valid"])
+            self.assertIn(
+                f"media map key is missing archive payload: {missing_member}",
+                result["errors"],
+            )
+
     def test_load_sample_merges_canonical_question_and_enrichment(self) -> None:
         sample = load_sample(
             ROOT / "backend" / "seed" / "questions.json",
@@ -129,7 +159,20 @@ class FocusSheetSampleTests(unittest.TestCase):
         fields = build_fields(sample, "_codemote_manchester.svg")
         front = render_preview(FRONT_TEMPLATE, fields)
         back = render_preview(BACK_TEMPLATE, fields)
-        self.assertNotIn("曼彻斯特编码</b>", front)
+        metadata = front.split('<section class="fs-body">', 1)[0]
+        footer = front.split('<footer class="fs-footer">', 1)[1]
+        self.assertNotIn("曼彻斯特编码", metadata)
+        self.assertNotIn(fields["AnswerText"], footer)
+        self.assertNotIn(fields["Topic"], front)
+        self.assertEqual(front.count(fields["AnswerText"]), 1)
+        self.assertIn("计算机网络 / 线路编码与自同步", footer)
+        self.assertIn("CODEMOTE-KATA", front)
+        self.assertIn("SINGLE CHOICE · 单项选择", front)
+        self.assertEqual(front.count("已校验"), 1)
+        self.assertEqual(fields["Status"], "")
+        self.assertIn('<b class="fs-answer-letter">C</b>', back)
+        self.assertIn('<span class="fs-answer-text">曼彻斯特编码</span>', back)
+        self.assertIn('<p class="fs-answer-mnemonic">', back)
         self.assertIn("题库已有解析", back)
         self.assertIn("Codex 中文深度解析", back)
         self.assertIn("English Technical Notes", back)
@@ -137,9 +180,53 @@ class FocusSheetSampleTests(unittest.TestCase):
         self.assertIn(sample["knowledgeEn"], back)
         self.assertIn("_codemote_manchester.svg", back)
         self.assertIn(".nightMode", CARD_CSS)
+        self.assertIn("--fs-primary: #4338ca", CARD_CSS)
+        self.assertIn("--fs-teal: #0f766e", CARD_CSS)
+        self.assertIn("--fs-amber: #a84d08", CARD_CSS)
+        self.assertNotIn("gradient", CARD_CSS)
         self.assertNotIn("http://", CARD_CSS)
         self.assertNotIn("https://", CARD_CSS)
         self.assertIn("CodexAnalysisZh", FIELD_NAMES)
+        self.assertEqual(FIELD_NAMES[-2:], ("DisplayTopic", "AnswerText"))
+
+    def test_reference_links_omit_unsafe_schemes(self) -> None:
+        sample = load_sample(
+            ROOT / "backend" / "seed" / "questions.json",
+            ROOT / "data" / "anki" / "focus-sheet-manchester.json",
+        )
+        sample["references"] = [
+            *sample["references"],
+            {
+                "publisher": "Safe",
+                "title": "HTTP URL",
+                "url": "http://example.test/reference",
+            },
+            {
+                "publisher": "Unsafe",
+                "title": "Script URL",
+                "url": "javascript:alert(document.domain)",
+            },
+        ]
+
+        links = build_fields(sample, "")["ReferenceLinks"]
+
+        self.assertIn("https://www.microchip.com/", links)
+        self.assertIn("http://example.test/reference", links)
+        self.assertNotIn("javascript:", links)
+        self.assertNotIn("Script URL", links)
+
+    def test_verified_status_normalization_preserves_other_statuses(self) -> None:
+        sample = load_sample(
+            ROOT / "backend" / "seed" / "questions.json",
+            ROOT / "data" / "anki" / "focus-sheet-manchester.json",
+        )
+        for duplicate_status in ("已校验", "已完成"):
+            with self.subTest(status=duplicate_status):
+                sample["status"] = duplicate_status
+                self.assertEqual(build_fields(sample, "")["Status"], "")
+
+        sample["status"] = "待复核"
+        self.assertEqual(build_fields(sample, "")["Status"], "待复核")
 
     def test_focus_sheet_template_escapes_data_and_hides_empty_layers(self) -> None:
         sample = load_sample(

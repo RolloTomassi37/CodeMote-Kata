@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="520" height="176" viewBox="0 0 520 176" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="220" viewBox="0 0 520 220" role="img" aria-labelledby="title desc">
   <title id="title">NRZ 与曼彻斯特编码波形对比</title>
-  <desc id="desc">数据 1 0 1 1 的 NRZ 与曼彻斯特编码波形。虚线标出每个比特的固定中点跳变。</desc>
-  <rect width="520" height="176" fill="#f7fbfc"/>
+  <desc id="desc">数据 1 0 1 1 的 NRZ 与曼彻斯特编码波形。虚线标出每个比特的固定中点跳变。示例约定 1 为低到高，0 为高到低。</desc>
+  <rect width="520" height="220" fill="#f7fbfc"/>
   <g stroke="#d5e1e4" stroke-width="1">
     <path d="M128 52H496M128 112H496"/>
     <path d="M128 22V160M208 22V160M288 22V160M368 22V160M448 22V160"/>
@@ -22,7 +22,8 @@
   </g>
   <path d="M128 66H208V98H288V66H448" fill="none" stroke="#315d67" stroke-width="3" stroke-linejoin="round"/>
   <path d="M128 154H168V122H208V122H248V154H288V154H328V122H368V154H408V122H448" fill="none" stroke="#bd6b24" stroke-width="3" stroke-linejoin="round"/>
-  <g fill="#5b8b92" font-size="11" text-anchor="middle">
-    <text x="288" y="171">固定中点跳变</text>
+  <g fill="#24434a" text-anchor="middle">
+    <text x="288" y="188" font-size="15" font-weight="700">示例约定：1 = 低→高；0 = 高→低</text>
+    <text x="288" y="209" font-size="12">固定中点跳变</text>
   </g>
 </svg>

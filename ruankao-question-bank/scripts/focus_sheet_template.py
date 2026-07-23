@@ -6,6 +6,7 @@ import html
 import re
 from collections.abc import Mapping, Sequence
 from typing import Any
+from urllib.parse import urlparse
 
 
 FIELD_NAMES = (
@@ -15,22 +16,24 @@ FIELD_NAMES = (
     "Source", "Background", "BackgroundSource", "CardIndex", "CardTotal",
     "RecallCue", "AnswerSummary", "CodexAnalysisZh", "TechnicalNotesEn",
     "EnglishTerms", "ReferenceLinks", "DiagramMedia", "QualityNote",
-    "AnalysisMeta",
+    "AnalysisMeta", "DisplayTopic", "AnswerText",
 )
 
 
 CARD_CSS = r"""
 :root {
-  --fs-page: #edf3f5;
+  --fs-page: #eef1f4;
   --fs-surface: #ffffff;
   --fs-ink: #1d2a35;
   --fs-muted: #5d6b76;
-  --fs-line: #cbd8dd;
-  --fs-accent: #16707a;
-  --fs-accent-soft: #d9eceb;
-  --fs-answer: #8a4f16;
-  --fs-answer-soft: #fff0db;
-  --fs-note: #f8fbfc;
+  --fs-line: #ced6dd;
+  --fs-primary: #4338ca;
+  --fs-primary-soft: #eef2ff;
+  --fs-teal: #0f766e;
+  --fs-teal-soft: #e4f4f1;
+  --fs-amber: #a84d08;
+  --fs-amber-soft: #fff4d6;
+  --fs-note: #f7f9fa;
 }
 
 * { box-sizing: border-box; }
@@ -45,16 +48,18 @@ CARD_CSS = r"""
 }
 
 .nightMode {
-  --fs-page: #13212a;
-  --fs-surface: #1b2b35;
-  --fs-ink: #eff7f6;
-  --fs-muted: #b5c8c9;
-  --fs-line: #3c535c;
-  --fs-accent: #86d5cc;
-  --fs-accent-soft: #284a4d;
-  --fs-answer: #ffd092;
-  --fs-answer-soft: #4b3822;
-  --fs-note: #20333e;
+  --fs-page: #17191f;
+  --fs-surface: #22252d;
+  --fs-ink: #f3f4f6;
+  --fs-muted: #b8bec9;
+  --fs-line: #454b57;
+  --fs-primary: #a5b4fc;
+  --fs-primary-soft: #30334a;
+  --fs-teal: #6ee7d8;
+  --fs-teal-soft: #243f3d;
+  --fs-amber: #f6bd60;
+  --fs-amber-soft: #493721;
+  --fs-note: #292d36;
 }
 
 .fs-shell { width: 100%; max-width: 760px; margin: 0 auto; }
@@ -66,11 +71,54 @@ CARD_CSS = r"""
   overflow: hidden;
 }
 
-.fs-header,
 .fs-body,
 .fs-footer { padding: 20px 22px; }
 
-.fs-header { border-bottom: 1px solid var(--fs-line); }
+.fs-topbar {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--fs-line);
+  padding: 13px 22px;
+}
+
+.fs-brand {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--fs-primary);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.fs-brand-mark {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  color: var(--fs-surface);
+  background: var(--fs-primary);
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.fs-counter {
+  flex: 0 0 auto;
+  color: var(--fs-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fs-header {
+  border-bottom: 1px solid var(--fs-line);
+  padding: 14px 22px;
+}
+
 .fs-footer { border-top: 1px solid var(--fs-line); }
 
 .fs-meta {
@@ -88,11 +136,18 @@ CARD_CSS = r"""
   padding: 4px 7px;
 }
 
-.fs-meta .fs-recall { color: var(--fs-answer); border-color: var(--fs-answer); }
-.fs-meta .fs-verified { color: var(--fs-accent); border-color: var(--fs-accent); }
+.fs-meta .fs-recall { color: var(--fs-amber); border-color: var(--fs-amber); }
+.fs-meta .fs-verified { color: var(--fs-teal); border-color: var(--fs-teal); }
+
+.fs-question-type {
+  margin-bottom: 10px;
+  color: var(--fs-primary);
+  font-size: 12px;
+  font-weight: 800;
+}
 
 .fs-question {
-  margin: 16px 0 18px;
+  margin: 0 0 18px;
   color: var(--fs-ink);
   font-size: 21px;
   line-height: 1.55;
@@ -117,9 +172,9 @@ CARD_CSS = r"""
   flex: 0 0 26px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--fs-accent);
+  border: 1px solid var(--fs-primary);
   border-radius: 6px;
-  color: var(--fs-accent);
+  color: var(--fs-primary);
   font-size: 13px;
   font-weight: 700;
 }
@@ -134,10 +189,10 @@ CARD_CSS = r"""
 
 .fs-recall-cue {
   margin: 18px 0 0;
-  border-left: 3px solid var(--fs-accent);
+  border-left: 3px solid var(--fs-amber);
   padding: 9px 12px;
-  color: var(--fs-muted);
-  background: var(--fs-accent-soft);
+  color: var(--fs-ink);
+  background: var(--fs-amber-soft);
   line-height: 1.55;
 }
 
@@ -150,7 +205,8 @@ CARD_CSS = r"""
   font-size: 12px;
 }
 
-.fs-progress-row progress { width: min(180px, 45%); accent-color: var(--fs-accent); }
+.fs-footer-topic { min-width: 0; overflow-wrap: anywhere; }
+.fs-progress-row progress { width: min(180px, 45%); accent-color: var(--fs-primary); }
 
 .fs-section + .fs-section { margin-top: 22px; }
 
@@ -170,31 +226,49 @@ CARD_CSS = r"""
 .fs-codex-analysis,
 .fs-english-notes { padding-left: 12px; }
 .fs-existing-analysis { border-left: 3px solid var(--fs-muted); }
-.fs-codex-analysis { border-left: 3px solid var(--fs-accent); }
-.fs-english-notes { border-left: 3px solid var(--fs-answer); }
+.fs-codex-analysis { border-left: 3px solid var(--fs-primary); }
+.fs-codex-analysis h2,
+.fs-codex-analysis h3 { color: var(--fs-primary); }
+.fs-english-notes { border-left: 3px solid var(--fs-teal); }
+.fs-english-notes h2,
+.fs-english-notes h3 { color: var(--fs-teal); }
 
 .fs-answer-summary {
-  border: 1px solid #e7c79e;
+  border: 1px solid var(--fs-teal);
   border-radius: 6px;
   padding: 14px;
-  background: var(--fs-answer-soft);
+  background: var(--fs-teal-soft);
 }
 
-.fs-answer-summary b { color: var(--fs-answer); }
+.fs-answer-line { display: flex; align-items: baseline; gap: 10px; }
+.fs-answer-letter {
+  min-width: 28px;
+  color: var(--fs-teal);
+  font-size: 24px;
+  line-height: 1;
+}
+.fs-answer-text { color: var(--fs-ink); font-size: 17px; font-weight: 700; }
+.fs-answer-mnemonic { margin-top: 9px !important; color: var(--fs-muted); }
 .fs-diagram { margin: 0; border: 1px solid var(--fs-line); border-radius: 6px; padding: 10px; }
 .fs-wave-image { display: block; width: 100%; height: auto; }
 .fs-terms { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; }
-.fs-terms li { border: 1px solid var(--fs-line); border-radius: 6px; padding: 4px 7px; }
-.fs-reference-links a { color: var(--fs-accent); }
-.fs-quality-note { border-left: 3px solid var(--fs-answer); padding-left: 12px; }
+.fs-terms li { border: 1px solid var(--fs-teal); border-radius: 6px; padding: 4px 7px; }
+.fs-reference-links a { color: var(--fs-primary); }
+.fs-quality-note {
+  border-left: 3px solid var(--fs-amber);
+  padding: 10px 12px;
+  background: var(--fs-amber-soft);
+}
 .fs-source,
 .fs-analysis-meta { color: var(--fs-muted); font-size: 13px; line-height: 1.5; }
 
 @media (max-width: 560px) {
   .card { padding: 10px 6px 20px; }
+  .fs-topbar,
   .fs-header,
   .fs-body,
   .fs-footer { padding: 16px; }
+  .fs-topbar { min-height: 54px; }
   .fs-question { font-size: 19px; }
   .fs-progress-row { align-items: flex-start; flex-direction: column; }
   .fs-progress-row progress { width: 100%; }
@@ -205,19 +279,23 @@ CARD_CSS = r"""
 FRONT_TEMPLATE = r"""
 <main class="fs-shell">
   <article class="fs-card" data-note-id="{{UID}}">
-    <header class="fs-header">
+    <header class="fs-topbar">
+      <div class="fs-brand"><span class="fs-brand-mark" aria-hidden="true">C</span><span>CODEMOTE-KATA</span></div>
+      {{#CardTotal}}<div class="fs-counter" aria-label="Card progress">{{CardIndex}} / {{CardTotal}}</div>{{/CardTotal}}
+    </header>
+    <section class="fs-header">
       <div class="fs-meta">
         {{#Year}}<span>{{Year}}</span>{{/Year}}
         {{#Season}}<span>{{Season}}</span>{{/Season}}
         {{#Subject}}<span>{{Subject}}</span>{{/Subject}}
         {{#Number}}<span>{{Number}}</span>{{/Number}}
-        {{#Topic}}<span>{{Topic}}</span>{{/Topic}}
         {{#Recall}}<span class="fs-recall">{{Recall}}</span>{{/Recall}}
         {{#Verified}}<span class="fs-verified">{{Verified}}</span>{{/Verified}}
         {{#Status}}<span>{{Status}}</span>{{/Status}}
       </div>
-    </header>
+    </section>
     <section class="fs-body">
+      <div class="fs-question-type">SINGLE CHOICE · 单项选择</div>
       {{#Question}}<h1 class="fs-question">{{Question}}</h1>{{/Question}}
       <div class="fs-options">
         {{#OptionA}}<div class="fs-option"><span class="fs-option-key">A</span><span class="fs-option-text">{{OptionA}}</span></div>{{/OptionA}}
@@ -227,7 +305,7 @@ FRONT_TEMPLATE = r"""
       </div>
       {{#RecallCue}}<aside class="fs-recall-cue">{{RecallCue}}</aside>{{/RecallCue}}
     </section>
-    {{#CardTotal}}<footer class="fs-footer"><div class="fs-progress-row"><span>{{CardIndex}} / {{CardTotal}}</span><progress value="{{CardIndex}}" max="{{CardTotal}}"></progress></div></footer>{{/CardTotal}}
+    <footer class="fs-footer"><div class="fs-progress-row">{{#DisplayTopic}}<span class="fs-footer-topic">{{DisplayTopic}}</span>{{/DisplayTopic}}{{#CardTotal}}<progress value="{{CardIndex}}" max="{{CardTotal}}"></progress>{{/CardTotal}}</div></footer>
   </article>
 </main>
 """
@@ -236,8 +314,12 @@ FRONT_TEMPLATE = r"""
 BACK_TEMPLATE = r"""
 <main class="fs-shell">
   <article class="fs-card">
+    <header class="fs-topbar">
+      <div class="fs-brand"><span class="fs-brand-mark" aria-hidden="true">C</span><span>CODEMOTE-KATA</span></div>
+      {{#CardTotal}}<div class="fs-counter" aria-label="Card progress">{{CardIndex}} / {{CardTotal}}</div>{{/CardTotal}}
+    </header>
     <section class="fs-body fs-content">
-      {{#AnswerSummary}}<section class="fs-section fs-answer-summary"><h2>答案摘要</h2><p><b>{{Answer}}</b> {{AnswerSummary}}</p></section>{{/AnswerSummary}}
+      {{#Answer}}<section class="fs-section fs-answer-summary"><h2>答案摘要</h2><div class="fs-answer-line"><b class="fs-answer-letter">{{Answer}}</b>{{#AnswerText}}<span class="fs-answer-text">{{AnswerText}}</span>{{/AnswerText}}</div>{{#AnswerSummary}}<p class="fs-answer-mnemonic">{{AnswerSummary}}</p>{{/AnswerSummary}}</section>{{/Answer}}
       {{#DiagramMedia}}<figure class="fs-section fs-diagram">{{DiagramMedia}}</figure>{{/DiagramMedia}}
       {{#Analysis}}<section class="fs-section fs-existing-analysis"><h2>题库已有解析</h2><p>{{Analysis}}</p></section>{{/Analysis}}
       {{#KnowledgeZh}}<section class="fs-section"><h2>题库中文知识点</h2><p>{{KnowledgeZh}}</p></section>{{/KnowledgeZh}}
@@ -250,6 +332,7 @@ BACK_TEMPLATE = r"""
       {{#Source}}<section class="fs-section fs-source"><h2>来源</h2><p>{{Source}}</p></section>{{/Source}}
       {{#AnalysisMeta}}<footer class="fs-section fs-analysis-meta">{{AnalysisMeta}}</footer>{{/AnalysisMeta}}
     </section>
+    <footer class="fs-footer"><div class="fs-progress-row">{{#DisplayTopic}}<span class="fs-footer-topic">{{DisplayTopic}}</span>{{/DisplayTopic}}{{#CardTotal}}<progress value="{{CardIndex}}" max="{{CardTotal}}"></progress>{{/CardTotal}}</div></footer>
   </article>
 </main>
 """
@@ -319,11 +402,15 @@ def _format_references(references: Any) -> str:
     for reference in references:
         if not isinstance(reference, Mapping) or not reference.get("url"):
             continue
+        url = str(reference["url"]).strip()
+        parsed_url = urlparse(url)
+        if parsed_url.scheme.lower() not in {"https", "http"} or not parsed_url.netloc:
+            continue
         publisher = _escaped(reference.get("publisher"))
         title = _escaped(reference.get("title"))
         label = ": ".join(part for part in (publisher, title) if part)
         links.append(
-            f'<li><a href="{_escaped(reference["url"])}" rel="noopener noreferrer">'
+            f'<li><a href="{_escaped(url)}" rel="noopener noreferrer">'
             f"{label}</a></li>"
         )
     return "<ul>" + "".join(links) + "</ul>" if links else ""
@@ -332,6 +419,11 @@ def _format_references(references: Any) -> str:
 def build_fields(sample: Mapping[str, Any], diagram_name: str) -> dict[str, str]:
     """Convert Task 1's merged sample into the ordered Focus Sheet field map."""
     options = sample.get("options") or {}
+    answer = str(sample.get("answer") or "")
+    verified = bool(sample.get("verified"))
+    status = str(sample.get("status") or "").strip()
+    if verified and status in {"已校验", "已完成"}:
+        status = ""
     values = {
         "UID": _escaped(sample.get("id") or sample.get("uid")),
         "Year": _escaped(sample.get("year")),
@@ -340,8 +432,8 @@ def build_fields(sample: Mapping[str, Any], diagram_name: str) -> dict[str, str]
         "Number": _escaped(sample.get("number")),
         "Topic": _escaped(sample.get("topic")),
         "Recall": "回忆题" if sample.get("isRecall") else "",
-        "Verified": "已校验" if sample.get("verified") else "",
-        "Status": _escaped(sample.get("status")),
+        "Verified": "已校验" if verified else "",
+        "Status": _escaped(status),
         "Question": _escaped(sample.get("stem")),
         "OptionA": _escaped(options.get("A")),
         "OptionB": _escaped(options.get("B")),
@@ -370,6 +462,8 @@ def build_fields(sample: Mapping[str, Any], diagram_name: str) -> dict[str, str]
         ),
         "QualityNote": _escaped(sample.get("qualityNote")),
         "AnalysisMeta": _escaped(sample.get("analysisMeta")),
+        "DisplayTopic": _escaped(sample.get("displayTopic")),
+        "AnswerText": _escaped(options.get(answer)),
     }
     return {field: values[field] for field in FIELD_NAMES}
 
