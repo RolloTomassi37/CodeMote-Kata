@@ -39,13 +39,40 @@ class FocusSheetSampleTests(unittest.TestCase):
             self.assertTrue(apkg.exists())
             self.assertTrue(preview.exists())
             self.assertEqual(manifest["noteCount"], 1)
+            self.assertEqual(manifest["fieldCount"], 32)
             self.assertEqual(
                 manifest["deckName"],
                 "软考高级::系统架构设计师::Focus Sheet 样例",
             )
             with zipfile.ZipFile(apkg) as archive:
                 media = json.loads(archive.read("media"))
-                self.assertIn("_codemote_manchester.svg", media.values())
+                self.assertEqual(list(media.values()), ["_codemote_manchester.svg"])
+
+    def test_focus_sheet_model_preserves_empty_legacy_background_fields(self) -> None:
+        expected_fields = (
+            "UID", "Year", "Season", "Subject", "Number", "Topic", "Recall",
+            "Verified", "Status", "Question", "OptionA", "OptionB", "OptionC",
+            "OptionD", "Answer", "Analysis", "KnowledgeZh", "KnowledgeEn",
+            "Source", "Background", "BackgroundSource", "CardIndex", "CardTotal",
+            "RecallCue", "AnswerSummary", "CodexAnalysisZh", "TechnicalNotesEn",
+            "EnglishTerms", "ReferenceLinks", "DiagramMedia", "QualityNote",
+            "AnalysisMeta",
+        )
+        sample = load_sample(
+            ROOT / "backend" / "seed" / "questions.json",
+            ROOT / "data" / "anki" / "focus-sheet-manchester.json",
+        )
+        sample["Background"] = '<img src="legacy-hero.jpg">'
+        sample["BackgroundSource"] = "legacy-v4"
+
+        fields = build_fields(sample, "_codemote_manchester.svg")
+
+        self.assertEqual(FIELD_NAMES, expected_fields)
+        self.assertEqual(tuple(fields), expected_fields)
+        self.assertEqual(fields["Background"], "")
+        self.assertEqual(fields["BackgroundSource"], "")
+        self.assertNotIn("legacy-hero.jpg", "".join(fields.values()))
+        self.assertNotIn("legacy-v4", "".join(fields.values()))
 
     def test_sqlite_temp_dir_creates_missing_windows_temp_directory(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

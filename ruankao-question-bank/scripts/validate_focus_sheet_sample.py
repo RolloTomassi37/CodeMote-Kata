@@ -77,7 +77,10 @@ def validate_apkg(apkg: Path) -> dict[str, object]:
         errors.append("missing _codemote_manchester.svg in media map")
     if len(fields) != len(FIELD_NAMES):
         errors.append(f"expected {len(FIELD_NAMES)} fields, found {len(fields)}")
-    if "CodexAnalysisZh" not in {field.get("name") for field in fields}:
+    field_names = [field.get("name") for field in fields]
+    if field_names != list(FIELD_NAMES):
+        errors.append("model field order does not match FIELD_NAMES")
+    if "CodexAnalysisZh" not in field_names:
         errors.append("missing CodexAnalysisZh field")
 
     return {

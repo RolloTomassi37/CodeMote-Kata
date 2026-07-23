@@ -12,9 +12,10 @@ FIELD_NAMES = (
     "UID", "Year", "Season", "Subject", "Number", "Topic", "Recall",
     "Verified", "Status", "Question", "OptionA", "OptionB", "OptionC",
     "OptionD", "Answer", "Analysis", "KnowledgeZh", "KnowledgeEn",
-    "Source", "CardIndex", "CardTotal", "RecallCue", "AnswerSummary",
-    "CodexAnalysisZh", "TechnicalNotesEn", "EnglishTerms",
-    "ReferenceLinks", "DiagramMedia", "QualityNote", "AnalysisMeta",
+    "Source", "Background", "BackgroundSource", "CardIndex", "CardTotal",
+    "RecallCue", "AnswerSummary", "CodexAnalysisZh", "TechnicalNotesEn",
+    "EnglishTerms", "ReferenceLinks", "DiagramMedia", "QualityNote",
+    "AnalysisMeta",
 )
 
 
@@ -344,6 +345,8 @@ def build_fields(sample: Mapping[str, Any], diagram_name: str) -> dict[str, str]
         "KnowledgeZh": _escaped(sample.get("knowledgeZh")),
         "KnowledgeEn": _escaped(sample.get("knowledgeEn")),
         "Source": _escaped(sample.get("source")),
+        "Background": "",
+        "BackgroundSource": "",
         "CardIndex": _escaped(sample.get("cardIndex", 1)),
         "CardTotal": _escaped(sample.get("cardTotal", 1)),
         "RecallCue": _escaped(sample.get("recallCue")),
