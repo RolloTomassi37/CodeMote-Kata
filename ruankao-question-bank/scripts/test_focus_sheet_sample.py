@@ -1,6 +1,7 @@
 from pathlib import Path
 import sys
 import json
+import sqlite3
 import tempfile
 import unittest
 import zipfile
@@ -133,6 +134,60 @@ class FocusSheetSampleTests(unittest.TestCase):
             self.assertFalse(result["valid"])
             self.assertIn(
                 f"media map key is missing archive payload: {missing_member}",
+                result["errors"],
+            )
+
+    def test_validator_rejects_diagram_src_with_mapped_filename_as_prefix(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            temporary_path = Path(temporary)
+            manifest = build_sample(
+                ROOT / "backend" / "seed" / "questions.json",
+                ROOT / "data" / "anki" / "focus-sheet-manchester.json",
+                ROOT / "data" / "anki" / "media" / "_codemote_manchester.svg",
+                temporary_path,
+            )
+            source_apkg = Path(manifest["apkg"])
+            broken_apkg = temporary_path / "invalid-diagram-src.apkg"
+            with zipfile.ZipFile(source_apkg) as source:
+                collection_name = next(
+                    name
+                    for name in ("collection.anki2", "collection.anki21")
+                    if name in source.namelist()
+                )
+                database = temporary_path / collection_name
+                database.write_bytes(source.read(collection_name))
+                connection = sqlite3.connect(str(database))
+                try:
+                    note_id, packed_fields = connection.execute(
+                        "SELECT id, flds FROM notes"
+                    ).fetchone()
+                    values = packed_fields.split("\x1f")
+                    values[FIELD_NAMES.index("DiagramMedia")] = (
+                        '<img src="_codemote_manchester.svg.missing">'
+                    )
+                    connection.execute(
+                        "UPDATE notes SET flds = ? WHERE id = ?",
+                        ("\x1f".join(values), note_id),
+                    )
+                    connection.commit()
+                finally:
+                    connection.close()
+
+                with zipfile.ZipFile(broken_apkg, "w") as destination:
+                    for member in source.infolist():
+                        payload = (
+                            database.read_bytes()
+                            if member.filename == collection_name
+                            else source.read(member.filename)
+                        )
+                        destination.writestr(member, payload)
+
+            result = validate_apkg(broken_apkg)
+
+            self.assertFalse(result["valid"])
+            self.assertIn(
+                "DiagramMedia field in note 1 must contain an <img> whose src "
+                "exactly matches mapped media filename _codemote_manchester.svg",
                 result["errors"],
             )
 

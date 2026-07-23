@@ -16,7 +16,7 @@ const reportPath = path.join(outputDir, "visual-verification.json");
 const diagramPath = path.join(outputDir, "_codemote_manchester.svg");
 const expectedDisplayTopic = "计算机网络 / 线路编码与自同步";
 const answerText = "曼彻斯特编码";
-const conventionLabel = "示例约定：1 = 低→高；0 = 高→低";
+const expectedConventionText = "示例约定：1 = 低→高；0 = 高→低";
 
 const runtimeModules = path.join(
   os.homedir(), ".cache", "codex-runtimes", "codex-primary-runtime",
@@ -58,6 +58,94 @@ function readPreviewPath() {
   assert.equal(typeof manifest.preview, "string", "build manifest preview is missing");
   assert.ok(fs.existsSync(manifest.preview), `preview not found: ${manifest.preview}`);
   return path.resolve(manifest.preview);
+}
+
+async function inspectSemanticColors(page, mode) {
+  const colors = await page.evaluate(() => {
+    const style = selector => getComputedStyle(document.querySelector(selector));
+    return {
+      brand: style(".fs-brand").color,
+      codex: style(".fs-codex-analysis").borderLeftColor,
+      english: style(".fs-english-notes").borderLeftColor,
+      verified: style(".fs-verified").color,
+      recall: style(".fs-recall").color,
+      quality: style(".fs-quality-note").borderLeftColor,
+    };
+  });
+  assert.equal(colors.brand, colors.codex, `${mode}: brand and Codex colors differ`);
+  assert.equal(colors.english, colors.verified, `${mode}: English and verified colors differ`);
+  assert.equal(colors.recall, colors.quality, `${mode}: recall and quality colors differ`);
+  assert.notEqual(colors.brand, colors.english, `${mode}: indigo and teal roles are identical`);
+  assert.notEqual(colors.brand, colors.recall, `${mode}: indigo and amber roles are identical`);
+  assert.notEqual(colors.english, colors.recall, `${mode}: teal and amber roles are identical`);
+  return colors;
+}
+
+async function inspectOutputSvg(browser) {
+  const page = await browser.newPage();
+  try {
+    await page.goto(pathToFileURL(diagramPath).href, { waitUntil: "load" });
+    const inspection = await page.evaluate(expectedText => {
+      const svg = document.documentElement;
+      const viewBox = svg.viewBox.baseVal;
+      const textNodes = Array.from(svg.querySelectorAll("text")).map(element => {
+        const bounds = element.getBBox();
+        return {
+          text: (element.textContent || "").trim(),
+          bounds: {
+            x: bounds.x,
+            y: bounds.y,
+            width: bounds.width,
+            height: bounds.height,
+          },
+        };
+      });
+      const convention = textNodes.find(node => node.text === expectedText);
+      const insideViewBox = Boolean(convention)
+        && convention.bounds.x >= viewBox.x
+        && convention.bounds.y >= viewBox.y
+        && convention.bounds.x + convention.bounds.width <= viewBox.x + viewBox.width
+        && convention.bounds.y + convention.bounds.height <= viewBox.y + viewBox.height;
+      const remoteAssets = Array.from(svg.querySelectorAll("[href], [src]"))
+        .flatMap(element => ["href", "src"].map(name => element.getAttribute(name)))
+        .filter(value => value && /^https?:/i.test(value));
+      return {
+        viewBox: {
+          x: viewBox.x,
+          y: viewBox.y,
+          width: viewBox.width,
+          height: viewBox.height,
+        },
+        textNodes,
+        conventionText: convention?.text || null,
+        conventionBounds: convention?.bounds || null,
+        conventionInsideViewBox: insideViewBox,
+        midpointLabelPresent: textNodes.some(node => node.text === "固定中点跳变"),
+        scriptCount: svg.querySelectorAll("script").length,
+        remoteAssets,
+      };
+    }, expectedConventionText);
+    assert.equal(
+      inspection.conventionText,
+      expectedConventionText,
+      "parsed SVG text nodes are missing the convention label",
+    );
+    assert.equal(
+      inspection.conventionInsideViewBox,
+      true,
+      "SVG convention label is outside the viewBox",
+    );
+    assert.equal(
+      inspection.midpointLabelPresent,
+      true,
+      "parsed SVG text nodes are missing the midpoint label",
+    );
+    assert.equal(inspection.scriptCount, 0, "diagram must not contain scripts");
+    assert.deepEqual(inspection.remoteAssets, [], "diagram must not load remote assets");
+    return inspection;
+  } finally {
+    await page.close();
+  }
 }
 
 async function inspectPage(page, previewUrl, viewport) {
@@ -145,6 +233,7 @@ async function inspectPage(page, previewUrl, viewport) {
     () => document.documentElement.scrollWidth - window.innerWidth,
   );
   assert.ok(horizontalOverflow <= 1, `horizontal overflow is ${horizontalOverflow}px`);
+  const semanticColors = await inspectSemanticColors(page, "light");
 
   return {
     horizontalOverflow,
@@ -157,8 +246,8 @@ async function inspectPage(page, previewUrl, viewport) {
     answerLetter,
     answerText: renderedAnswerText,
     answerMnemonic,
-    conventionLabel,
     imageLoad,
+    semanticColors,
   };
 }
 
@@ -174,6 +263,7 @@ async function captureFace(browser, previewUrl, name, viewport, face, nightMode 
       element => getComputedStyle(element).backgroundColor,
     );
     let nightCardBackground = null;
+    let nightSemanticColors = null;
     if (nightMode) {
       await page.evaluate(() => document.body.classList.add("nightMode"));
       nightCardBackground = await frontCard.evaluate(
@@ -184,6 +274,7 @@ async function captureFace(browser, previewUrl, name, viewport, face, nightMode 
         lightCardBackground,
         "night-mode card background must differ from light mode",
       );
+      nightSemanticColors = await inspectSemanticColors(page, "night");
     }
 
     const screenshotPath = path.join(outputDir, `preview-${name}.png`);
@@ -206,8 +297,9 @@ async function captureFace(browser, previewUrl, name, viewport, face, nightMode 
       answerLetter: inspection.answerLetter,
       answerText: inspection.answerText,
       answerMnemonic: inspection.answerMnemonic,
-      conventionLabel: inspection.conventionLabel,
       imageLoad: inspection.imageLoad,
+      semanticColors: inspection.semanticColors,
+      nightSemanticColors,
       lightCardBackground,
       nightCardBackground,
       screenshot: screenshotPath,
@@ -220,11 +312,6 @@ async function captureFace(browser, previewUrl, name, viewport, face, nightMode 
 async function main() {
   const previewPath = readPreviewPath();
   assert.ok(fs.existsSync(diagramPath), `built diagram not found: ${diagramPath}`);
-  const diagram = fs.readFileSync(diagramPath, "utf8");
-  assert.ok(diagram.includes(conventionLabel), "diagram is missing the convention label");
-  assert.ok(diagram.includes("固定中点跳变"), "diagram is missing the midpoint label");
-  assert.ok(!/<script\b/i.test(diagram), "diagram must not contain scripts");
-  assert.ok(!/\b(?:href|src)\s*=\s*["']https?:/i.test(diagram), "diagram must not load remote assets");
   const previewUrl = pathToFileURL(previewPath).href;
   const browser = await chromium.launch({
     executablePath: chromePath,
@@ -233,6 +320,7 @@ async function main() {
   });
 
   try {
+    const svgInspection = await inspectOutputSvg(browser);
     const checks = {
       desktopFront: await captureFace(browser, previewUrl, "desktop-front", { width: 1280, height: 900 }, "front"),
       mobileFront: await captureFace(browser, previewUrl, "mobile-front", { width: 390, height: 844 }, "front"),
@@ -245,6 +333,7 @@ async function main() {
       preview: previewPath,
       chromeExecutable: chromePath,
       playwrightPath,
+      svgInspection,
       checks,
       pageErrors,
     };

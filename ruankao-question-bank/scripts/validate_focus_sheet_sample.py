@@ -8,6 +8,7 @@ import os
 import sqlite3
 import tempfile
 import zipfile
+from html.parser import HTMLParser
 from pathlib import Path
 
 from build_focus_sheet_sample import DEFAULT_OUTPUT_DIR, MODEL_NAME
@@ -15,6 +16,33 @@ from focus_sheet_template import FIELD_NAMES
 
 
 DEFAULT_APKG = DEFAULT_OUTPUT_DIR / "Codemote-Kata_系统架构设计师_Focus-Sheet_曼彻斯特样例.apkg"
+EXPECTED_DIAGRAM = "_codemote_manchester.svg"
+
+
+class ImageSourceParser(HTMLParser):
+    """Collect exact src attributes from img elements in a field fragment."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.sources: list[str] = []
+
+    def handle_starttag(
+        self,
+        tag: str,
+        attrs: list[tuple[str, str | None]],
+    ) -> None:
+        if tag != "img":
+            return
+        for name, value in attrs:
+            if name == "src" and value is not None:
+                self.sources.append(value)
+
+
+def image_sources(fragment: str) -> list[str]:
+    parser = ImageSourceParser()
+    parser.feed(fragment)
+    parser.close()
+    return parser.sources
 
 
 def sqlite_temp_dir() -> str | None:
@@ -88,8 +116,8 @@ def validate_apkg(apkg: Path) -> dict[str, object]:
         errors.append(f"expected 1 note, found {note_count}")
     if card_count != 1:
         errors.append(f"expected 1 card, found {card_count}")
-    if "_codemote_manchester.svg" not in media_map.values():
-        errors.append("missing _codemote_manchester.svg in media map")
+    if EXPECTED_DIAGRAM not in media_map.values():
+        errors.append(f"missing {EXPECTED_DIAGRAM} in media map")
     if len(fields) != len(FIELD_NAMES):
         errors.append(f"expected {len(FIELD_NAMES)} fields, found {len(fields)}")
     field_names = [field.get("name") for field in fields]
@@ -101,13 +129,17 @@ def validate_apkg(apkg: Path) -> dict[str, object]:
         diagram_index = field_names.index("DiagramMedia")
         for note_number, packed_fields in enumerate(note_fields, start=1):
             values = packed_fields.split("\x1f")
-            if (
-                diagram_index >= len(values)
-                or "_codemote_manchester.svg" not in values[diagram_index]
-            ):
+            sources = (
+                image_sources(values[diagram_index])
+                if diagram_index < len(values)
+                else []
+            )
+            exact_mapped_sources = set(sources).intersection(media_map.values())
+            if EXPECTED_DIAGRAM not in exact_mapped_sources:
                 errors.append(
-                    "DiagramMedia field does not reference "
-                    f"_codemote_manchester.svg in note {note_number}"
+                    f"DiagramMedia field in note {note_number} must contain an "
+                    "<img> whose src exactly matches mapped media filename "
+                    f"{EXPECTED_DIAGRAM}"
                 )
 
     return {
