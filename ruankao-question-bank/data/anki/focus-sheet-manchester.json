@@ -1,0 +1,30 @@
+{
+  "uid": "2025-下半年-综合资料-d02fb06aaa-p0003-q1",
+  "recallCue": "判断哪种编码在每一个码元内部都安排了可用于恢复时钟的固定跳变。",
+  "answerSummary": "码元中点必跳变，接收端可从数据波形中恢复时钟。",
+  "codexAnalysisZh": {
+    "考点定位": "本题考查数字基带传输中的线路编码，以及“自同步”与“时钟恢复”的关系。判断关键不是编码名字，而是波形是否能稳定提供码元边界信息。",
+    "逐项判断": [
+      {"key": "A", "text": "归零码会在码元内回到零电平，跳变较多，但并非教材中“把时钟嵌入每个码元”的典型答案。"},
+      {"key": "B", "text": "不归零码遇到连续相同比特时可能长时间不跳变，接收时钟容易漂移，不能稳定自同步。"},
+      {"key": "C", "text": "曼彻斯特编码把一个比特分成两个半比特，并强制在中点改变电平；该固定跳变可供接收端恢复时钟。"},
+      {"key": "D", "text": "定比码通过限制连续相同码元、改善跳变密度来辅助同步，但不等于每个原始比特内部都直接携带固定时钟跳变。"}
+    ],
+    "解题思路": "看到“自带同步时钟”时，先找“每个码元都有固定跳变”的编码。四个选项中，最典型的就是曼彻斯特编码。",
+    "易错点": "不要因为归零码“会归零”就认定它一定能稳定恢复时钟；也不要把“定比码改善跳变密度”与“每比特强制中点跳变”混为一谈。",
+    "延伸知识": "差分曼彻斯特编码同样在每个比特中点强制跳变，但数据值由比特边界处是否跳变表示。两种曼彻斯特约定可能交换 0/1 对应的跳变方向，真正稳定的判据是“中点必跳变”。"
+  },
+  "technicalNotesEn": [
+    {"heading": "Core mechanism", "body": "Manchester coding divides each bit cell into two equal half-bit intervals. The signal must change level at the center of the bit cell, so the receiver can derive timing information from the data waveform itself."},
+    {"heading": "Document-based insight", "body": "Microchip implementation notes treat the midpoint as a fixed timing event and recommend timer/counter-based generation at half-bit intervals. Clock-source accuracy therefore affects both data rate and waveform duty cycle."},
+    {"heading": "Engineering trade-off", "body": "Compared with NRZ, Manchester coding provides stronger timing recovery, but it uses two signal elements per data bit and consumes more signaling bandwidth."}
+  ],
+  "englishTerms": ["self-clocking", "clock recovery", "mid-bit transition", "bit cell", "half-bit interval"],
+  "references": [
+    {"publisher": "Microchip", "title": "AN9164: Manchester Coding Basics", "url": "https://www.microchip.com/en-us/application-notes/an9164"},
+    {"publisher": "Microchip", "title": "TB3218: Getting Started with CCL", "url": "https://ww1.microchip.com/downloads/en/AppNotes/TB3218-Getting-Started-with-CCL-90003218A.pdf"},
+    {"publisher": "Microchip", "title": "TB3200: DALI Bus Communication", "url": "https://onlinedocs.microchip.com/oxy/GUID-0CDBB4BA-5972-4F58-98B2-3F0408F3E10B-en-US-1/GUID-910C4B97-3A38-4F04-A78A-DF74EE1A3612.html"}
+  ],
+  "qualityNote": "本题 D 项为“定比码”。差分曼彻斯特不是本题选项，只作为相邻概念辨析。",
+  "analysisMeta": "Codex · Focus Sheet v1 · 2026-07-23"
+}
