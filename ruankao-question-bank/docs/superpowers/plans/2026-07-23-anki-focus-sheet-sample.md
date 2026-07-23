@@ -348,19 +348,33 @@ git commit -m "feat: build Focus Sheet sample deck"
 
 - [ ] **Step 1: Create the Playwright verifier**
 
-The script must resolve Playwright from:
+The script must resolve Playwright from the bundled runtime. Try the top-level
+package first, then the pnpm package path used by this Windows installation:
 
 ```javascript
-const playwrightPath = path.join(
-  os.homedir(),
-  ".cache",
-  "codex-runtimes",
-  "codex-primary-runtime",
-  "dependencies",
-  "node",
-  "node_modules",
-  "playwright",
+const runtimeModules = path.join(
+  os.homedir(), ".cache", "codex-runtimes", "codex-primary-runtime",
+  "dependencies", "node", "node_modules",
 );
+const playwrightCandidates = [
+  path.join(runtimeModules, "playwright"),
+  path.join(
+    runtimeModules, ".pnpm", "playwright@1.61.1",
+    "node_modules", "playwright",
+  ),
+];
+const playwrightPath = playwrightCandidates.find(candidate => {
+  try {
+    require.resolve(candidate);
+    require.resolve("playwright-core", {
+      paths: [path.join(candidate, "node_modules"), path.dirname(candidate)],
+    });
+    return true;
+  } catch {
+    return false;
+  }
+});
+assert.ok(playwrightPath, "bundled Playwright runtime not found");
 ```
 
 For each viewport, it must open the local preview with `pathToFileURL`, collect `pageerror` events, assert that `.fs-option` occurs four times on the front, assert that the back contains `.fs-existing-analysis`, `.fs-codex-analysis`, and `.fs-english-notes`, and calculate:
