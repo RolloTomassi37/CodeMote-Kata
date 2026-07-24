@@ -38,9 +38,12 @@ func (s *Store) Close() error { return s.db.Close() }
 func (s *Store) ListQuestions(ctx context.Context, filter domain.QuestionFilter) ([]domain.Question, error) {
 	query := `SELECT q.id, q.exam_year, q.season, q.subject, q.question_number, q.topic,
 q.is_recall, q.verified, q.status, q.stem, q.answer, q.analysis, q.knowledge_zh, q.knowledge_en, q.source,
-q.source_id, q.source_page, q.raw_block, EXISTS(SELECT 1 FROM rq_favorites f WHERE f.question_id=q.id)
+q.source_id, q.source_page, q.raw_block, EXISTS(
+    SELECT 1 FROM rq_favorites f WHERE f.user_id=? AND f.question_id=q.id
+)
 FROM rq_questions q WHERE 1=1`
-	args := make([]any, 0, 5)
+	args := make([]any, 0, 7)
+	args = append(args, filter.UserID)
 	if filter.Year > 0 {
 		query += " AND q.exam_year=?"
 		args = append(args, filter.Year)
@@ -53,7 +56,8 @@ FROM rq_questions q WHERE 1=1`
 		query += " AND q.is_recall=1"
 	}
 	if filter.FavoriteOnly {
-		query += " AND EXISTS(SELECT 1 FROM rq_favorites f WHERE f.question_id=q.id)"
+		query += " AND EXISTS(SELECT 1 FROM rq_favorites f WHERE f.user_id=? AND f.question_id=q.id)"
+		args = append(args, filter.UserID)
 	}
 	if filter.Search != "" {
 		like := "%" + filter.Search + "%"
@@ -87,7 +91,7 @@ FROM rq_questions q WHERE 1=1`
 func (s *Store) GetQuestion(ctx context.Context, id string) (domain.Question, error) {
 	row := s.db.QueryRowContext(ctx, `SELECT q.id, q.exam_year, q.season, q.subject, q.question_number, q.topic,
 q.is_recall, q.verified, q.status, q.stem, q.answer, q.analysis, q.knowledge_zh, q.knowledge_en, q.source,
-q.source_id, q.source_page, q.raw_block, EXISTS(SELECT 1 FROM rq_favorites f WHERE f.question_id=q.id)
+q.source_id, q.source_page, q.raw_block, FALSE
 FROM rq_questions q WHERE q.id=?`, id)
 	question, err := scanQuestion(row)
 	if errors.Is(err, sql.ErrNoRows) {
@@ -180,10 +184,10 @@ func (s *Store) UpdateAttemptRating(ctx context.Context, id int64, rating string
 	return nil
 }
 
-func (s *Store) SetFavorite(ctx context.Context, id string, favorite bool) error {
+func (s *Store) SetFavorite(ctx context.Context, userID int64, id string, favorite bool) error {
 	if favorite {
-		result, err := s.db.ExecContext(ctx, `INSERT INTO rq_favorites (question_id) VALUES (?)
-ON DUPLICATE KEY UPDATE created_at=created_at`, id)
+		result, err := s.db.ExecContext(ctx, `INSERT INTO rq_favorites (user_id, question_id) VALUES (?, ?)
+ON DUPLICATE KEY UPDATE created_at=created_at`, userID, id)
 		if err != nil {
 			return err
 		}
@@ -194,17 +198,17 @@ ON DUPLICATE KEY UPDATE created_at=created_at`, id)
 		}
 		return nil
 	}
-	_, err := s.db.ExecContext(ctx, "DELETE FROM rq_favorites WHERE question_id=?", id)
+	_, err := s.db.ExecContext(ctx, "DELETE FROM rq_favorites WHERE user_id=? AND question_id=?", userID, id)
 	return err
 }
 
-func (s *Store) GetStats(ctx context.Context) (domain.Stats, error) {
+func (s *Store) GetStats(ctx context.Context, userID int64) (domain.Stats, error) {
 	var stats domain.Stats
 	err := s.db.QueryRowContext(ctx, `SELECT COUNT(*), COALESCE(SUM(is_correct), 0) FROM rq_attempts`).Scan(&stats.Answered, &stats.Correct)
 	if err != nil {
 		return stats, err
 	}
-	if err := s.db.QueryRowContext(ctx, `SELECT COUNT(*) FROM rq_favorites`).Scan(&stats.Favorites); err != nil {
+	if err := s.db.QueryRowContext(ctx, `SELECT COUNT(*) FROM rq_favorites WHERE user_id=?`, userID).Scan(&stats.Favorites); err != nil {
 		return stats, err
 	}
 	if stats.Answered > 0 {

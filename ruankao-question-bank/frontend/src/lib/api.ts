@@ -1,21 +1,57 @@
 import type {
-  AppVersion, AttemptResult, ExamSubject, Filters, Meta, Question, Rating, Stats,
-  SubjectCatalogEntry, SubjectiveAnswer, SubjectiveAttempt, SubjectiveDraft, SubjectiveItem,
+  AIExplanation, AppVersion, AttemptResult, ExamSubject, Filters, Meta, Question, Rating, Stats,
+  SubjectCatalogEntry, SubjectiveAnswer, SubjectiveAttempt, SubjectiveDraft, SubjectiveItem, User,
 } from "../types";
 
 const API_BASE = import.meta.env.VITE_API_BASE ?? "/api/v1";
 
+export class APIError extends Error {
+  status: number;
+
+  constructor(message: string, status: number) {
+    super(message);
+    this.name = "APIError";
+    this.status = status;
+  }
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${API_BASE}${path}`, {
     ...init,
+    credentials: "include",
     headers: { "Content-Type": "application/json", ...init?.headers },
   });
   if (!response.ok) {
     const body = await response.json().catch(() => ({ error: "请求失败" }));
-    throw new Error(body.error ?? `请求失败 (${response.status})`);
+    throw new APIError(body.error ?? `请求失败 (${response.status})`, response.status);
   }
   return response.json() as Promise<T>;
 }
+
+export async function getCurrentUser() {
+  try {
+    const response = await request<{ user: User }>("/auth/me");
+    return response.user;
+  } catch (reason) {
+    if (reason instanceof APIError && reason.status === 401) return null;
+    throw reason;
+  }
+}
+
+export const register = (username: string, password: string) =>
+  request<{ user: User }>("/auth/register", {
+    method: "POST",
+    body: JSON.stringify({ username, password }),
+  });
+
+export const login = (username: string, password: string) =>
+  request<{ user: User }>("/auth/login", {
+    method: "POST",
+    body: JSON.stringify({ username, password }),
+  });
+
+export const logout = () =>
+  request<{ ok: boolean }>("/auth/logout", { method: "POST", body: "{}" });
 
 export async function getQuestions(filters: Filters, signal?: AbortSignal) {
   const params = new URLSearchParams();
@@ -35,6 +71,12 @@ export const submitAttempt = (questionId: string, selected: string) =>
   request<AttemptResult>(`/questions/${encodeURIComponent(questionId)}/attempts`, {
     method: "POST",
     body: JSON.stringify({ selected, rating: "" }),
+  });
+
+export const getAIExplanation = (questionId: string, refresh = false) =>
+  request<AIExplanation>(`/questions/${encodeURIComponent(questionId)}/ai-explanation`, {
+    method: "POST",
+    body: JSON.stringify({ refresh }),
   });
 
 export const rateAttempt = (attemptId: number, rating: Rating) =>

@@ -6,7 +6,7 @@ import { SessionPanel } from "../components/SessionPanel";
 import { SubjectivePractice } from "../components/SubjectivePractice";
 import { useQuestionBank } from "../hooks/useQuestionBank";
 import { getSubjectCatalog } from "../lib/api";
-import type { ExamSubject, Stats, SubjectCatalogEntry } from "../types";
+import type { ExamSubject, Stats, SubjectCatalogEntry, User } from "../types";
 
 const subjects: Array<{ value: ExamSubject; label: string; hint: string; icon: typeof BookOpenCheck }> = [
   { value: "综合知识", label: "综合知识", hint: "选择题", icon: BookOpenCheck },
@@ -14,8 +14,14 @@ const subjects: Array<{ value: ExamSubject; label: string; hint: string; icon: t
   { value: "论文", label: "论文", hint: "摘要与正文", icon: PenLine },
 ];
 
-export function PracticeView({ onStatsChange }: { onStatsChange: (stats: Stats) => void }) {
-  const bank = useQuestionBank();
+interface Props {
+  user: User | null;
+  onRequireAuth: () => void;
+  onStatsChange: (stats: Stats) => void;
+}
+
+export function PracticeView({ user, onRequireAuth, onStatsChange }: Props) {
+  const bank = useQuestionBank(user?.id ?? null, onRequireAuth);
   const [activeSubject, setActiveSubject] = useState<ExamSubject>("综合知识");
   const [catalog, setCatalog] = useState<SubjectCatalogEntry[]>([]);
   useEffect(() => onStatsChange(bank.stats), [bank.stats, onStatsChange]);
@@ -53,7 +59,13 @@ export function PracticeView({ onStatsChange }: { onStatsChange: (stats: Stats) 
 
       {activeSubject === "综合知识" ? (
         <>
-          <FiltersPanel filters={bank.filters} meta={bank.meta} onChange={bank.setFilters} />
+          <FiltersPanel
+            filters={bank.filters}
+            meta={bank.meta}
+            authenticated={Boolean(user)}
+            onRequireAuth={onRequireAuth}
+            onChange={bank.setFilters}
+          />
           <div className="practice-grid">
             <main className="main-column">
               <header className="session-head">

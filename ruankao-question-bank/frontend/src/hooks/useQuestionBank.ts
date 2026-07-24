@@ -5,7 +5,7 @@ import type { AttemptResult, Filters, Meta, Question, Rating, Stats } from "../t
 const initialFilters: Filters = { year: "", subject: "", recallOnly: false, favoriteOnly: false, search: "" };
 const emptyStats: Stats = { answered: 0, correct: 0, accuracy: 0, favorites: 0 };
 
-export function useQuestionBank() {
+export function useQuestionBank(userID: number | null, onRequireAuth: () => void) {
   const [questions, setQuestions] = useState<Question[]>([]);
   const [meta, setMeta] = useState<Meta>({ years: [], subjects: [] });
   const [stats, setStats] = useState<Stats>(emptyStats);
@@ -20,7 +20,12 @@ export function useQuestionBank() {
 
   const refreshStats = useCallback(async () => {
     setStats(await getStats());
-  }, []);
+  }, [userID]);
+
+  useEffect(() => {
+    if (userID !== null) return;
+    setFilters((current) => current.favoriteOnly ? { ...current, favoriteOnly: false } : current);
+  }, [userID]);
 
   useEffect(() => {
     Promise.all([getMeta(), refreshStats()]).then(([catalog]) => setMeta(catalog)).catch((reason: Error) => setError(reason.message));
@@ -47,7 +52,7 @@ export function useQuestionBank() {
       window.clearTimeout(timer);
       controller.abort();
     };
-  }, [filters]);
+  }, [filters, userID]);
 
   const current = questions[index] ?? null;
   const moveTo = useCallback((next: number) => {
@@ -88,6 +93,10 @@ export function useQuestionBank() {
 
   const toggleFavorite = useCallback(async () => {
     if (!current) return;
+    if (userID === null) {
+      onRequireAuth();
+      return;
+    }
     const favorite = !current.favorite;
     setQuestions((items) => items.map((item) => item.id === current.id ? { ...item, favorite } : item));
     try {
@@ -97,7 +106,7 @@ export function useQuestionBank() {
       setQuestions((items) => items.map((item) => item.id === current.id ? { ...item, favorite: !favorite } : item));
       setError((reason as Error).message);
     }
-  }, [current, refreshStats]);
+  }, [current, onRequireAuth, refreshStats, userID]);
 
   return {
     questions, current, meta, stats, filters, setFilters, index, selected, setSelected,

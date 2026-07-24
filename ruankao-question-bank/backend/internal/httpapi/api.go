@@ -9,6 +9,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"sync"
 
 	"ruankao-question-bank/backend/internal/domain"
 )
@@ -17,10 +18,31 @@ type API struct {
 	store          domain.Store
 	logger         *slog.Logger
 	allowedOrigins map[string]bool
+	explainer      domain.AIExplainer
+	aiMu           sync.Mutex
+	auth           AuthOptions
 }
 
 func New(store domain.Store, logger *slog.Logger, origins string) http.Handler {
-	api := &API{store: store, logger: logger, allowedOrigins: make(map[string]bool)}
+	return NewWithExplainer(store, nil, logger, origins)
+}
+
+func NewWithExplainer(store domain.Store, explainer domain.AIExplainer, logger *slog.Logger, origins string) http.Handler {
+	return NewWithOptions(store, explainer, logger, origins, AuthOptions{})
+}
+
+func NewWithOptions(
+	store domain.Store,
+	explainer domain.AIExplainer,
+	logger *slog.Logger,
+	origins string,
+	auth AuthOptions,
+) http.Handler {
+	api := &API{
+		store: store, explainer: explainer, logger: logger,
+		allowedOrigins: make(map[string]bool),
+		auth:           auth.withDefaults(),
+	}
 	for _, origin := range strings.Split(origins, ",") {
 		if value := strings.TrimSpace(origin); value != "" {
 			api.allowedOrigins[value] = true
@@ -28,9 +50,14 @@ func New(store domain.Store, logger *slog.Logger, origins string) http.Handler {
 	}
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/v1/health", api.health)
+	mux.HandleFunc("POST /api/v1/auth/register", api.register)
+	mux.HandleFunc("POST /api/v1/auth/login", api.login)
+	mux.HandleFunc("POST /api/v1/auth/logout", api.logout)
+	mux.HandleFunc("GET /api/v1/auth/me", api.me)
 	mux.HandleFunc("GET /api/v1/questions", api.listQuestions)
 	mux.HandleFunc("GET /api/v1/meta", api.meta)
 	mux.HandleFunc("POST /api/v1/questions/{id}/attempts", api.saveAttempt)
+	mux.HandleFunc("POST /api/v1/questions/{id}/ai-explanation", api.aiExplanation)
 	mux.HandleFunc("PUT /api/v1/attempts/{id}/rating", api.updateAttemptRating)
 	mux.HandleFunc("PUT /api/v1/questions/{id}/favorite", api.setFavorite)
 	mux.HandleFunc("GET /api/v1/stats", api.stats)
@@ -53,6 +80,12 @@ func (a *API) listQuestions(w http.ResponseWriter, r *http.Request) {
 	filter := domain.QuestionFilter{
 		Subject: r.URL.Query().Get("subject"), Search: r.URL.Query().Get("q"),
 		RecallOnly: parseBool(r.URL.Query().Get("recall")), FavoriteOnly: parseBool(r.URL.Query().Get("favorite")),
+	}
+	if user, ok := currentUser(r.Context()); ok {
+		filter.UserID = user.ID
+	} else if filter.FavoriteOnly {
+		writeError(w, http.StatusUnauthorized, "请先登录后查看收藏题")
+		return
 	}
 	if year := r.URL.Query().Get("year"); year != "" {
 		value, err := strconv.Atoi(year)
@@ -124,6 +157,11 @@ func (a *API) saveAttempt(w http.ResponseWriter, r *http.Request) {
 }
 
 func (a *API) setFavorite(w http.ResponseWriter, r *http.Request) {
+	user, ok := currentUser(r.Context())
+	if !ok {
+		writeError(w, http.StatusUnauthorized, "请先登录后收藏题目")
+		return
+	}
 	var input struct {
 		Favorite bool `json:"favorite"`
 	}
@@ -131,7 +169,7 @@ func (a *API) setFavorite(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "请求内容格式不正确")
 		return
 	}
-	if err := a.store.SetFavorite(r.Context(), r.PathValue("id"), input.Favorite); err != nil {
+	if err := a.store.SetFavorite(r.Context(), user.ID, r.PathValue("id"), input.Favorite); err != nil {
 		if errors.Is(err, domain.ErrNotFound) {
 			writeError(w, http.StatusNotFound, "题目不存在")
 			return
@@ -171,7 +209,11 @@ func (a *API) updateAttemptRating(w http.ResponseWriter, r *http.Request) {
 }
 
 func (a *API) stats(w http.ResponseWriter, r *http.Request) {
-	stats, err := a.store.GetStats(r.Context())
+	var userID int64
+	if user, ok := currentUser(r.Context()); ok {
+		userID = user.ID
+	}
+	stats, err := a.store.GetStats(r.Context(), userID)
 	if err != nil {
 		a.internalError(w, r, err)
 		return
@@ -191,18 +233,25 @@ func (a *API) versions(w http.ResponseWriter, r *http.Request) {
 func (a *API) middleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		origin := r.Header.Get("Origin")
+		if origin != "" && !a.allowedOrigins[origin] {
+			writeError(w, http.StatusForbidden, "请求来源不受信任")
+			return
+		}
 		if a.allowedOrigins[origin] {
 			w.Header().Set("Access-Control-Allow-Origin", origin)
 			w.Header().Set("Vary", "Origin")
 			w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
-			w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, OPTIONS")
+			w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
+			w.Header().Set("Access-Control-Allow-Credentials", "true")
 		}
 		if r.Method == http.MethodOptions {
 			w.WriteHeader(http.StatusNoContent)
 			return
 		}
 		w.Header().Set("X-Content-Type-Options", "nosniff")
-		next.ServeHTTP(w, r)
+		w.Header().Set("Referrer-Policy", "no-referrer")
+		w.Header().Set("X-Frame-Options", "DENY")
+		a.withAuthenticatedUser(next).ServeHTTP(w, r)
 	})
 }
 

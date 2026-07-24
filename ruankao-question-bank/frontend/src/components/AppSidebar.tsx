@@ -1,19 +1,20 @@
-import { BarChart3, BookOpen, CheckSquare, History, Star } from "lucide-react";
-import type { Stats, ViewName } from "../types";
+import { BarChart3, BookOpen, History, Star } from "lucide-react";
+import type { Stats, User, ViewName } from "../types";
 
 interface Props {
   view: ViewName;
   stats: Stats;
+  user: User | null;
   onNavigate: (view: ViewName) => void;
 }
 
-export function AppSidebar({ view, stats, onNavigate }: Props) {
+export function AppSidebar({ view, stats, user, onNavigate }: Props) {
   const accuracy = stats.answered ? `${Math.round(stats.accuracy * 100)}%` : "--";
   return (
     <aside className="workspace-sidebar" aria-label="主导航">
       <button className="sidebar-brand" type="button" onClick={() => onNavigate("practice")}>
-        <span className="brand-mark"><CheckSquare size={17} /></span>
-        <span className="brand-name">拾题</span>
+        <span className="brand-mark"><img src="/codemote-kata-logo.png" alt="" /></span>
+        <span className="brand-name">Codemote-kata</span>
       </button>
 
       <p className="sidebar-label">学习空间</p>
@@ -34,11 +35,11 @@ export function AppSidebar({ view, stats, onNavigate }: Props) {
 
       <div className="sidebar-spacer" />
       <section className="study-summary" aria-label="学习概况">
-        <div className="study-summary-title">本地学习记录</div>
-        <p>练习进度已同步保存到题库服务。</p>
+        <div className="study-summary-title">{user ? user.username : "尚未登录"}</div>
+        <p>{user ? "收藏已按当前账号独立保存。" : "登录后可保存并同步个人收藏。"}</p>
         <div className="study-summary-stats">
-          <span><strong>{stats.correct}</strong>答对</span>
-          <span><strong>{accuracy}</strong>正确率</span>
+          <span><strong>{stats.correct}</strong>全库答对</span>
+          <span><strong>{accuracy}</strong>全库正确率</span>
         </div>
       </section>
     </aside>

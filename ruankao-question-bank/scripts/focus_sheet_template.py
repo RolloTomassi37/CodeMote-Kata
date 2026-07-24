@@ -324,7 +324,7 @@ BACK_TEMPLATE = r"""
       {{#Analysis}}<section class="fs-section fs-existing-analysis"><h2>题库已有解析</h2><p>{{Analysis}}</p></section>{{/Analysis}}
       {{#KnowledgeZh}}<section class="fs-section"><h2>题库中文知识点</h2><p>{{KnowledgeZh}}</p></section>{{/KnowledgeZh}}
       {{#KnowledgeEn}}<section class="fs-section" lang="en"><h2>Existing English Notes</h2><p>{{KnowledgeEn}}</p></section>{{/KnowledgeEn}}
-      {{#CodexAnalysisZh}}<section class="fs-section fs-codex-analysis"><h2>Codex 中文深度解析</h2>{{CodexAnalysisZh}}</section>{{/CodexAnalysisZh}}
+      {{#CodexAnalysisZh}}<section class="fs-section fs-codex-analysis"><h2>AI 中文深度解析</h2>{{CodexAnalysisZh}}</section>{{/CodexAnalysisZh}}
       {{#TechnicalNotesEn}}<section class="fs-section fs-english-notes" lang="en"><h2>English Technical Notes</h2>{{TechnicalNotesEn}}</section>{{/TechnicalNotesEn}}
       {{#EnglishTerms}}<section class="fs-section" lang="en"><h2>English Terms</h2>{{EnglishTerms}}</section>{{/EnglishTerms}}
       {{#ReferenceLinks}}<section class="fs-section fs-reference-links"><h2>References</h2>{{ReferenceLinks}}</section>{{/ReferenceLinks}}

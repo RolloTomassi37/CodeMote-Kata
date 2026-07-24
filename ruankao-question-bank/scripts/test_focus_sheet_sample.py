@@ -39,6 +39,10 @@ class FocusSheetSampleTests(unittest.TestCase):
             preview = Path(manifest["preview"])
             self.assertTrue(apkg.exists())
             self.assertTrue(preview.exists())
+            self.assertIn(
+                "<title>Codemote-kata · Focus Sheet 预览</title>",
+                preview.read_text(encoding="utf-8"),
+            )
             self.assertEqual(manifest["noteCount"], 1)
             self.assertEqual(manifest["fieldCount"], 34)
             self.assertEqual(
@@ -229,7 +233,7 @@ class FocusSheetSampleTests(unittest.TestCase):
         self.assertIn('<span class="fs-answer-text">曼彻斯特编码</span>', back)
         self.assertIn('<p class="fs-answer-mnemonic">', back)
         self.assertIn("题库已有解析", back)
-        self.assertIn("Codex 中文深度解析", back)
+        self.assertIn("AI 中文深度解析", back)
         self.assertIn("English Technical Notes", back)
         self.assertIn(sample["knowledgeZh"], back)
         self.assertIn(sample["knowledgeEn"], back)

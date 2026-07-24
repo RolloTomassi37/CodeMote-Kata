@@ -10,6 +10,7 @@ backend/cmd/server/        Go API 服务
 backend/cmd/migrate/       MySQL 数据库迁移命令
 backend/cmd/importer/      标准 JSON 题库导入命令
 backend/cmd/dbstatus/      MySQL 题库状态只读检查
+backend/cmd/enrichments/   结构化题目解析的生成、状态与导出命令
 backend/internal/          领域模型、API、内存/MySQL 存储实现
 backend/migrations/        按版本排列的数据库迁移
 backend/schema/            新数据库完整建表快照
@@ -42,6 +43,47 @@ npm run dev
 ```
 
 浏览器访问 `http://127.0.0.1:5173`。Vite 会把 `/api` 转发到 `http://127.0.0.1:8080`。
+
+## 账号与收藏
+
+页面支持注册、登录和退出。注册成功后会自动登录；密码只以 bcrypt 哈希保存在 `rq_users`，浏览器会话使用 `HttpOnly` Cookie，数据库只保存令牌的 SHA-256 摘要。收藏以 `user_id + question_id` 为联合主键，不同账号互不影响。
+
+本地开发默认会话有效期为 30 天。生产环境使用 HTTPS 时应配置：
+
+```dotenv
+SESSION_TTL=720h
+SESSION_COOKIE_SECURE=true
+FRONTEND_ORIGIN=https://your-frontend.example
+```
+
+从旧版本升级时，无法判断归属账号的全局收藏会保留在 `rq_favorites_legacy`，不会自动分配给任一新账号。
+
+## DeepSeek AI 解析
+
+综合知识题提交答案后，可以按需调用 DeepSeek 生成“考点定位、逐项判断、解题思路、易错点、延伸知识”。API Key 只由 Go 后端读取，禁止写入 `VITE_*` 前端环境变量。
+
+在被 Git 忽略的 `backend/.env` 中配置：
+
+```dotenv
+DEEPSEEK_API_KEY=your_api_key
+DEEPSEEK_BASE_URL=https://api.deepseek.com
+DEEPSEEK_MODEL=deepseek-v4-flash
+DEEPSEEK_TIMEOUT=60s
+```
+
+执行 `go run ./cmd/migrate` 创建相关表。页面按需解析写入 `rq_ai_explanations`；用于长期学习和 Anki 的结构化双语解析写入 `rq_question_enrichments`。两者都按题目、模型和提示词版本缓存，API Key 不进入前端、导出 JSON 或卡组。
+
+全题富化采用 MySQL 优先流程：每道成功记录立即提交，失败可以定点重试；题干、选项、答案或已有解析变化后，来源哈希会使旧解析自动失效。
+
+```powershell
+python -m pip install -r scripts/requirements-enrichment.txt
+python scripts/batch_question_enrichments.py --mode status
+python scripts/batch_question_enrichments.py --mode generate --workers 6 --retries 4
+python scripts/batch_question_enrichments.py --mode export
+python scripts/audit_question_enrichments.py
+```
+
+当前正式选择题 `1003` 道均已写入结构化中文五段解析、A-D 逐项判断、三段独立英文技术说明和英文术语。生成内容仍属于学习辅助材料，原题答案与题库已有解析保持为判分依据。
 
 ## MySQL 初始化
 
@@ -120,6 +162,37 @@ python scripts/audit_source_coverage.py
 python -m pip install -r scripts/requirements-anki.txt
 python scripts/build_personal_anki.py
 ```
+
+### Focus Sheet Anki 全量选择题
+
+Focus Sheet 卡面正面只展示题目、选项和不泄题的回忆提示；背面展示答案、题库已有解析、AI 中文深度解析、独立英文技术说明、术语和质量备注。字段名 `CodexAnalysisZh` 为兼容已导入的样例模板而保留，可见标题统一为“AI 中文深度解析”。
+
+```powershell
+python scripts/batch_question_enrichments.py --mode export
+python scripts/audit_question_enrichments.py
+python scripts/build_focus_sheet_deck.py --enrichment-dir output/anki/focus-sheet-db
+python scripts/validate_focus_sheet_deck.py
+node scripts/verify_focus_sheet_preview.mjs output/anki/focus-sheet-all
+```
+
+全量构建会把 `backend/seed/questions.json` 中通过质量闸门的 `1003` 道综合知识选择题写入一个 APKG，并按年份建立 `16` 个子牌组。数据库导出的 `1003` 条解析全部进入卡组；模型 ID 与题目 GUID 保持稳定，先前导入的 Focus Sheet 样例不会变成重复笔记。
+
+构建产物写入 `output/anki/focus-sheet-all/`：
+
+- `Codemote-Kata_系统架构设计师_Focus-Sheet_全量选择题.apkg`
+- `Focus-Sheet-全量选择题预览.html`
+- `题库覆盖报告.md`
+- `build-manifest.json`
+
+曼彻斯特编码题继续作为人工校订的完整富化样例，包含中文深度解析、基于英文技术资料编写的 English Technical Notes 和本地波形图。其余 `1002` 道题使用数据库中的结构化 AI 解析。单卡回归测试仍可执行：
+
+```powershell
+python scripts/build_focus_sheet_sample.py
+python scripts/validate_focus_sheet_sample.py
+node scripts/verify_focus_sheet_preview.mjs
+```
+
+`output/` 为可重复生成目录，不提交到 Git；仓库内保留了可直接打开的 [Focus Sheet 全量页面预览](docs/anki-focus-sheet-preview/index.html)。
 
 2017-2022 年题目的自动恢复与人工校正规则集中在 `scripts/recover_modern_questions.py`。脚本默认只生成审计结果，确认后使用 `--apply` 合并到正式题库和草稿层：
 

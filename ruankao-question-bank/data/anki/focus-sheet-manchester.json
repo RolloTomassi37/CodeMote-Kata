@@ -1,5 +1,6 @@
 {
   "uid": "2025-下半年-综合资料-d02fb06aaa-p0003-q1",
+  "diagramPath": "media/_codemote_manchester.svg",
   "displayTopic": "计算机网络 / 线路编码与自同步",
   "recallCue": "判断哪种编码在每一个码元内部都安排了可用于恢复时钟的固定跳变。",
   "answerSummary": "码元中点必跳变，接收端可从数据波形中恢复时钟。",

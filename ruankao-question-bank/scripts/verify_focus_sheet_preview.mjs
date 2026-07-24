@@ -10,7 +10,10 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const require = createRequire(import.meta.url);
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(scriptDir, "..");
-const outputDir = path.join(projectRoot, "output", "anki", "focus-sheet-sample");
+const requestedOutputDir = process.argv[2];
+const outputDir = requestedOutputDir
+  ? path.resolve(process.cwd(), requestedOutputDir)
+  : path.join(projectRoot, "output", "anki", "focus-sheet-sample");
 const manifestPath = path.join(outputDir, "build-manifest.json");
 const reportPath = path.join(outputDir, "visual-verification.json");
 const diagramPath = path.join(outputDir, "_codemote_manchester.svg");
@@ -52,12 +55,22 @@ const chromeCandidates = [
 const chromePath = chromeCandidates.find(candidate => fs.existsSync(candidate));
 assert.ok(chromePath, "local Google Chrome executable not found");
 
-function readPreviewPath() {
+function readPreviewBuild() {
   assert.ok(fs.existsSync(manifestPath), `build manifest not found: ${manifestPath}`);
   const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
   assert.equal(typeof manifest.preview, "string", "build manifest preview is missing");
   assert.ok(fs.existsSync(manifest.preview), `preview not found: ${manifest.preview}`);
-  return path.resolve(manifest.preview);
+  const cardTotal = Number(
+    manifest.questionCount ?? manifest.noteCount ?? manifest.cardCount,
+  );
+  assert.ok(
+    Number.isInteger(cardTotal) && cardTotal > 0,
+    "build manifest card total is missing",
+  );
+  return {
+    previewPath: path.resolve(manifest.preview),
+    expectedCounter: `1 / ${cardTotal}`,
+  };
 }
 
 async function inspectSemanticColors(page, mode) {
@@ -148,7 +161,7 @@ async function inspectOutputSvg(browser) {
   }
 }
 
-async function inspectPage(page, previewUrl, viewport) {
+async function inspectPage(page, previewUrl, viewport, expectedCounter) {
   const pageErrors = [];
   page.on("pageerror", error => pageErrors.push(error.message));
   await page.setViewportSize(viewport);
@@ -186,7 +199,7 @@ async function inspectPage(page, previewUrl, viewport) {
     );
     assert.equal(
       (await topBar.locator(".fs-counter").innerText()).trim(),
-      "1 / 1",
+      expectedCounter,
       `top bar ${index + 1} is missing CardIndex / CardTotal`,
     );
   }
@@ -251,10 +264,23 @@ async function inspectPage(page, previewUrl, viewport) {
   };
 }
 
-async function captureFace(browser, previewUrl, name, viewport, face, nightMode = false) {
+async function captureFace(
+  browser,
+  previewUrl,
+  name,
+  viewport,
+  face,
+  expectedCounter,
+  nightMode = false,
+) {
   const page = await browser.newPage({ viewport });
   try {
-    const inspection = await inspectPage(page, previewUrl, viewport);
+    const inspection = await inspectPage(
+      page,
+      previewUrl,
+      viewport,
+      expectedCounter,
+    );
     const frontCard = page.locator(".fs-card").first();
     const backCard = page.locator(".fs-card").nth(1);
     const card = face === "front" ? frontCard : backCard;
@@ -310,7 +336,7 @@ async function captureFace(browser, previewUrl, name, viewport, face, nightMode 
 }
 
 async function main() {
-  const previewPath = readPreviewPath();
+  const { previewPath, expectedCounter } = readPreviewBuild();
   assert.ok(fs.existsSync(diagramPath), `built diagram not found: ${diagramPath}`);
   const previewUrl = pathToFileURL(previewPath).href;
   const browser = await chromium.launch({
@@ -322,10 +348,10 @@ async function main() {
   try {
     const svgInspection = await inspectOutputSvg(browser);
     const checks = {
-      desktopFront: await captureFace(browser, previewUrl, "desktop-front", { width: 1280, height: 900 }, "front"),
-      mobileFront: await captureFace(browser, previewUrl, "mobile-front", { width: 390, height: 844 }, "front"),
-      mobileBack: await captureFace(browser, previewUrl, "mobile-back", { width: 390, height: 844 }, "back"),
-      mobileNight: await captureFace(browser, previewUrl, "mobile-night", { width: 430, height: 932 }, "back", true),
+      desktopFront: await captureFace(browser, previewUrl, "desktop-front", { width: 1280, height: 900 }, "front", expectedCounter),
+      mobileFront: await captureFace(browser, previewUrl, "mobile-front", { width: 390, height: 844 }, "front", expectedCounter),
+      mobileBack: await captureFace(browser, previewUrl, "mobile-back", { width: 390, height: 844 }, "back", expectedCounter),
+      mobileNight: await captureFace(browser, previewUrl, "mobile-night", { width: 430, height: 932 }, "back", expectedCounter, true),
     };
     const pageErrors = Object.values(checks).flatMap(check => check.pageErrors);
     assert.equal(pageErrors.length, 0, `page errors: ${pageErrors.join("; ")}`);

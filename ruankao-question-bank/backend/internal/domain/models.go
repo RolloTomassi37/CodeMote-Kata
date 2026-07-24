@@ -83,6 +83,7 @@ type QuestionFilter struct {
 	RecallOnly   bool
 	FavoriteOnly bool
 	Search       string
+	UserID       int64
 }
 
 type AttemptInput struct {
@@ -125,8 +126,13 @@ type Store interface {
 	GetQuestion(context.Context, string) (Question, error)
 	SaveAttempt(context.Context, AttemptInput) (AttemptResult, error)
 	UpdateAttemptRating(context.Context, int64, string) error
-	SetFavorite(context.Context, string, bool) error
-	GetStats(context.Context) (Stats, error)
+	SetFavorite(context.Context, int64, string, bool) error
+	GetStats(context.Context, int64) (Stats, error)
+	CreateUser(context.Context, string, string) (User, error)
+	GetUserByUsername(context.Context, string) (UserCredential, error)
+	CreateSession(context.Context, Session) error
+	GetUserBySession(context.Context, string, time.Time) (User, error)
+	DeleteSession(context.Context, string) error
 	ListVersions(context.Context) ([]AppVersion, error)
 	ListSubjectCatalog(context.Context) ([]SubjectCatalogEntry, error)
 	ListSubjectiveItems(context.Context, SubjectiveFilter) ([]PublicSubjectiveItem, error)
@@ -136,5 +142,7 @@ type Store interface {
 	SubmitSubjectiveAttempt(context.Context, SubjectiveAttemptInput) (SubjectiveAttempt, error)
 	ListSubjectiveAttempts(context.Context, string) ([]SubjectiveAttempt, error)
 	UpdateSubjectiveAttemptRating(context.Context, int64, string) error
+	GetAIExplanation(context.Context, string, string, string, int) (AIExplanation, error)
+	SaveAIExplanation(context.Context, AIExplanation) error
 	Close() error
 }

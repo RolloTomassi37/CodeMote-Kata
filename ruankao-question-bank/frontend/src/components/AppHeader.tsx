@@ -1,14 +1,21 @@
-import { BookOpen, Focus, History, Menu, Moon, Sun } from "lucide-react";
-import type { ViewName } from "../types";
+import { BookOpen, Focus, History, LogIn, LogOut, Menu, Moon, Sun } from "lucide-react";
+import { useState } from "react";
+import type { User, ViewName } from "../types";
 
 interface Props {
   view: ViewName;
   theme: "dark" | "light";
+  user: User | null;
+  authLoading: boolean;
   onNavigate: (view: ViewName) => void;
   onToggleTheme: () => void;
+  onOpenAuth: () => void;
+  onLogout: () => Promise<void>;
 }
 
-export function AppHeader({ view, theme, onNavigate, onToggleTheme }: Props) {
+export function AppHeader({ view, theme, user, authLoading, onNavigate, onToggleTheme, onOpenAuth, onLogout }: Props) {
+  const [accountOpen, setAccountOpen] = useState(false);
+  const initials = user?.username.slice(0, 2).toUpperCase() ?? "";
   return (
     <header className="topbar">
       <div className="breadcrumb">
@@ -27,7 +34,30 @@ export function AppHeader({ view, theme, onNavigate, onToggleTheme }: Props) {
         <button className="icon-btn" type="button" onClick={onToggleTheme} title="切换明暗主题" aria-label="切换明暗主题">
           {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
         </button>
-        <span className="avatar" aria-label="个人题库">CAT</span>
+        <div className="account-area">
+          {user ? (
+            <>
+              <button className="avatar" type="button" onClick={() => setAccountOpen((value) => !value)} aria-label={`账号 ${user.username}`} aria-expanded={accountOpen}>
+                {initials}
+              </button>
+              {accountOpen && (
+                <div className="account-menu">
+                  <div><span>当前账号</span><strong>{user.username}</strong></div>
+                  <button type="button" onClick={() => {
+                    setAccountOpen(false);
+                    void onLogout();
+                  }}>
+                    <LogOut size={16} />退出登录
+                  </button>
+                </div>
+              )}
+            </>
+          ) : (
+            <button className="account-login" type="button" disabled={authLoading} onClick={onOpenAuth}>
+              <LogIn size={16} />登录
+            </button>
+          )}
+        </div>
       </div>
     </header>
   );

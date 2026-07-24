@@ -114,6 +114,27 @@ CREATE TABLE IF NOT EXISTS rq_question_drafts (
     CONSTRAINT fk_rq_drafts_source FOREIGN KEY (source_id) REFERENCES rq_sources(id) ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS rq_users (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    username VARCHAR(64) NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_rq_users_username (username)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS rq_sessions (
+    token_hash CHAR(64) NOT NULL,
+    user_id BIGINT UNSIGNED NOT NULL,
+    expires_at DATETIME NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (token_hash),
+    INDEX idx_rq_sessions_user (user_id),
+    INDEX idx_rq_sessions_expires (expires_at),
+    CONSTRAINT fk_rq_sessions_user FOREIGN KEY (user_id) REFERENCES rq_users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE IF NOT EXISTS rq_attempts (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     question_id VARCHAR(191) NOT NULL,
@@ -128,10 +149,49 @@ CREATE TABLE IF NOT EXISTS rq_attempts (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS rq_favorites (
+    user_id BIGINT UNSIGNED NOT NULL,
     question_id VARCHAR(191) NOT NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (question_id),
+    PRIMARY KEY (user_id, question_id),
+    INDEX idx_rq_favorites_question (question_id),
+    CONSTRAINT fk_rq_favorites_user FOREIGN KEY (user_id) REFERENCES rq_users(id) ON DELETE CASCADE,
     CONSTRAINT fk_rq_favorites_question FOREIGN KEY (question_id) REFERENCES rq_questions(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS rq_ai_explanations (
+    question_id VARCHAR(191) NOT NULL,
+    provider VARCHAR(32) NOT NULL,
+    model VARCHAR(64) NOT NULL,
+    prompt_version SMALLINT UNSIGNED NOT NULL,
+    content LONGTEXT NOT NULL,
+    generated_at DATETIME NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (question_id, provider, model, prompt_version),
+    INDEX idx_rq_ai_explanations_generated_at (generated_at),
+    CONSTRAINT fk_rq_ai_explanations_question
+        FOREIGN KEY (question_id) REFERENCES rq_questions(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS rq_question_enrichments (
+    question_id VARCHAR(191) NOT NULL,
+    provider VARCHAR(32) NOT NULL,
+    model VARCHAR(64) NOT NULL,
+    prompt_version SMALLINT UNSIGNED NOT NULL,
+    schema_version SMALLINT UNSIGNED NOT NULL,
+    source_hash CHAR(64) NOT NULL,
+    content JSON NULL,
+    status VARCHAR(16) NOT NULL,
+    error_message TEXT NULL,
+    attempt_count INT UNSIGNED NOT NULL DEFAULT 1,
+    generated_at DATETIME NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (question_id, provider, model, prompt_version),
+    INDEX idx_rq_question_enrichments_status (status, generated_at),
+    INDEX idx_rq_question_enrichments_question (question_id, source_hash, status),
+    CONSTRAINT fk_rq_question_enrichments_question
+        FOREIGN KEY (question_id) REFERENCES rq_questions(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS rq_papers (
@@ -231,7 +291,10 @@ INSERT INTO rq_app_versions (version, title, description, changes, released_at) 
 ('0.8.0', '2017-2022 真题恢复', '恢复现代年份选择题，并将不完整题继续隔离在草稿层。', JSON_ARRAY('恢复 2017-2022 年 409 道完整选择题候选', '修正重复选项、组合填空题干和 OCR 错字', '为恢复题补充中英文知识点', '保留 41 道图表或结构残缺题供后续复原'), '2026-07-21 22:00:00'),
 ('0.9.0', '专注刷题工作台', '参考学习平台原型重构刷题界面，提升题目阅读、进度感知与移动端操作体验。', JSON_ARRAY('新增学习导航、顶部路径与专注模式状态', '重构题目卡、筛选工具栏和提交反馈流程', '新增计时器、分页答题卡与学习表现面板', '适配桌面、平板、手机及明暗主题'), '2026-07-21 23:00:00'),
 ('0.10.0', '历史真题连续年份发布', '将 2009-2016 年结构完整且不依赖图片的历史真题发布到可刷题库，并明确展示尚待恢复的年份。', JSON_ARRAY('发布 550 道 2009-2016 年纯文本历史真题', '保留 50 道图表或图片选项题在草稿层继续修复', '年份筛选连续展示 2009-2025 年覆盖状态', '将 2024 年标记为资料待恢复而非假装已有完整题目'), '2026-07-22 12:00:00'),
-('0.11.0', '三科练习与主观题作答', '按综合知识、案例分析和论文组织题库，并保存主观题草稿与历次作答。', JSON_ARRAY('三科独立练习入口', '案例按小问作答', '论文结构化写作', '服务端草稿与历史记录'), '2026-07-22 18:00:00')
+('0.11.0', '三科练习与主观题作答', '按综合知识、案例分析和论文组织题库，并保存主观题草稿与历次作答。', JSON_ARRAY('三科独立练习入口', '案例按小问作答', '论文结构化写作', '服务端草稿与历史记录'), '2026-07-22 18:00:00'),
+('0.12.0', 'DeepSeek AI 题目解析', '答题后可按需生成结构化 AI 深度解析，并将结果缓存到 MySQL。', JSON_ARRAY('服务端安全调用 DeepSeek API', '按题目、模型和提示词版本缓存解析', '新增考点、选项判断、解题思路与易错点面板', '支持手动重新生成'), '2026-07-23 20:00:00'),
+('0.13.0', 'Focus Sheet 全题双语富化', '为正式选择题建立结构化中文深度解析与英文技术说明数据层。', JSON_ARRAY('新增题目富化版本表', '支持断点续跑与失败重试', '从 MySQL 导出 Focus Sheet 数据', '题目变化后自动识别过期解析'), '2026-07-23 21:00:00'),
+('0.14.0', '账号与收藏隔离', '新增注册、登录和服务端会话，收藏记录按账号独立保存。', JSON_ARRAY('新增账号注册、登录、退出和当前账号接口', '密码使用 bcrypt 哈希，会话仅保存令牌摘要', '收藏使用用户与题目的联合主键', '保留升级前的全局收藏为历史表'), '2026-07-24 21:00:00')
 ON DUPLICATE KEY UPDATE title=VALUES(title), description=VALUES(description), changes=VALUES(changes);
 
 INSERT IGNORE INTO rq_schema_migrations (version) VALUES
@@ -245,4 +308,7 @@ INSERT IGNORE INTO rq_schema_migrations (version) VALUES
 ('008_modern_history_recovery.sql'),
 ('009_focused_practice_workspace.sql'),
 ('010_publish_history_questions.sql'),
-('011_subjective_practice.sql');
+('011_subjective_practice.sql'),
+('012_deepseek_ai_explanations.sql'),
+('013_question_study_enrichments.sql'),
+('014_account_authentication.sql');

@@ -37,8 +37,10 @@ func main() {
 	result := map[string]any{"database": cfg.DBName, "tables": tables, "counts": map[string]int{}, "metrics": map[string]int{}}
 	counts := result["counts"].(map[string]int)
 	for _, table := range []string{
-		"rq_sources", "rq_question_drafts", "rq_questions", "rq_question_options", "rq_attempts", "rq_favorites",
+		"rq_sources", "rq_question_drafts", "rq_questions", "rq_question_options", "rq_users", "rq_sessions",
+		"rq_attempts", "rq_favorites", "rq_favorites_legacy",
 		"rq_papers", "rq_subjective_items", "rq_subjective_working_drafts", "rq_subjective_attempts", "rq_app_versions",
+		"rq_ai_explanations", "rq_question_enrichments",
 	} {
 		if !contains(tables, table) {
 			continue
@@ -66,6 +68,11 @@ func main() {
 		metricQueries["subjective_drafts"] = "SELECT COUNT(*) FROM rq_subjective_items WHERE status='草稿'"
 		metricQueries["case_published"] = "SELECT COUNT(*) FROM rq_subjective_items WHERE subject='案例分析' AND status='已发布'"
 		metricQueries["essay_published"] = "SELECT COUNT(*) FROM rq_subjective_items WHERE subject='论文' AND status='已发布'"
+	}
+	if contains(tables, "rq_question_enrichments") {
+		metricQueries["enrichments_ready"] = "SELECT COUNT(*) FROM rq_question_enrichments WHERE status='ready'"
+		metricQueries["enrichments_failed"] = "SELECT COUNT(*) FROM rq_question_enrichments WHERE status='failed'"
+		metricQueries["enrichments_current_questions"] = "SELECT COUNT(DISTINCT question_id) FROM rq_question_enrichments WHERE status='ready'"
 	}
 	if hasColumn(ctx, db, "rq_question_drafts", "question_media") && hasColumn(ctx, db, "rq_question_drafts", "corrections") {
 		metricQueries["history_with_media"] = "SELECT COUNT(*) FROM rq_question_drafts WHERE id LIKE 'overtake-%' AND (COALESCE(JSON_LENGTH(question_media), 0)>0 OR COALESCE(JSON_LENGTH(analysis_media), 0)>0)"

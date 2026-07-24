@@ -82,6 +82,7 @@ def write_preview(output_dir: Path, fields: dict[str, str]) -> Path:
     preview.write_text(
         "<!doctype html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\">"
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+        "<title>Codemote-kata · Focus Sheet 预览</title>"
         f"<style>{CARD_CSS}</style>"
         "<style>body{margin:0}.preview-label{max-width:760px;margin:18px auto 8px;"
         "padding:0 12px;font:700 13px sans-serif}</style>"

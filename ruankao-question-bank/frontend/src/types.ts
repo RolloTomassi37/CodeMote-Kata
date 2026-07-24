@@ -3,6 +3,12 @@ export type Rating = "again" | "hard" | "good" | "easy";
 export type ExamSubject = "综合知识" | "案例分析" | "论文";
 export type SubjectiveKind = "case" | "essay";
 
+export interface User {
+  id: number;
+  username: string;
+  createdAt: string;
+}
+
 export interface Question {
   id: string;
   year: number;
@@ -30,6 +36,16 @@ export interface AttemptResult {
   source: string;
   rating?: Rating;
   answeredAt: string;
+}
+
+export interface AIExplanation {
+  questionId: string;
+  provider: "deepseek";
+  model: string;
+  promptVersion: number;
+  content: string;
+  cached: boolean;
+  generatedAt: string;
 }
 
 export interface Stats {

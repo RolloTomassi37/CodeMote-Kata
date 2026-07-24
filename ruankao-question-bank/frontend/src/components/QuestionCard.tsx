@@ -1,5 +1,7 @@
-import { Bookmark, CheckCircle2, ChevronLeft, ChevronRight, XCircle } from "lucide-react";
-import type { AttemptResult, Question, Rating } from "../types";
+import { Bookmark, CheckCircle2, ChevronLeft, ChevronRight, LoaderCircle, RefreshCw, Sparkles, XCircle } from "lucide-react";
+import { useEffect, useState } from "react";
+import { getAIExplanation } from "../lib/api";
+import type { AIExplanation, AttemptResult, Question, Rating } from "../types";
 
 interface Props {
   question: Question | null;
@@ -25,6 +27,29 @@ const ratings: Array<{ key: Rating; time: string; label: string }> = [
 
 export function QuestionCard(props: Props) {
   const { question, index, total, selected, result, loading, saving, onSelect, onSubmit, onRate, onMove, onToggleFavorite } = props;
+  const [aiExplanation, setAIExplanation] = useState<AIExplanation | null>(null);
+  const [aiLoading, setAILoading] = useState(false);
+  const [aiError, setAIError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setAIExplanation(null);
+    setAILoading(false);
+    setAIError(null);
+  }, [question?.id, result?.id]);
+
+  const loadAIExplanation = async (refresh = false) => {
+    if (!question || !result || aiLoading) return;
+    setAILoading(true);
+    setAIError(null);
+    try {
+      setAIExplanation(await getAIExplanation(question.id, refresh));
+    } catch (reason) {
+      setAIError((reason as Error).message);
+    } finally {
+      setAILoading(false);
+    }
+  };
+
   if (loading && !question) return <div className="question-card loading-state">正在载入题库…</div>;
   if (!question) return <div className="question-card empty-state"><strong>没有匹配题目</strong><span>请调整年份、科目或搜索关键词</span></div>;
 
@@ -74,6 +99,52 @@ export function QuestionCard(props: Props) {
             <div className="analysis-section"><h3>原题解析</h3><p>{result.analysis}</p></div>
             {result.knowledgeZh && <div className="analysis-section knowledge-zh"><h3>知识点补充 · 中文</h3><p>{result.knowledgeZh}</p></div>}
             {result.knowledgeEn && <div className="analysis-section knowledge-en" lang="en"><h3>KNOWLEDGE NOTES · ENGLISH</h3><p>{result.knowledgeEn}</p></div>}
+            <div className="analysis-section ai-analysis-section">
+              <div className="ai-analysis-header">
+                <div>
+                  <span className="ai-kicker"><Sparkles size={15} />DEEPSEEK</span>
+                  <h3>AI 深度解析</h3>
+                </div>
+                {aiExplanation && (
+                  <button
+                    className="icon-btn ai-refresh"
+                    type="button"
+                    disabled={aiLoading}
+                    title="重新生成 AI 解析"
+                    aria-label="重新生成 AI 解析"
+                    onClick={() => void loadAIExplanation(true)}
+                  >
+                    <RefreshCw size={16} />
+                  </button>
+                )}
+              </div>
+              {!aiExplanation && !aiLoading && (
+                <button className="btn ai-generate-button" type="button" onClick={() => void loadAIExplanation(false)}>
+                  <Sparkles size={17} />AI 深度解析
+                </button>
+              )}
+              {aiLoading && (
+                <div className="ai-loading" role="status">
+                  <LoaderCircle size={17} />DeepSeek 正在结合题目与已有解析生成补充说明…
+                </div>
+              )}
+              {aiError && (
+                <div className="ai-error" role="alert">
+                  <span>{aiError}</span>
+                  <button type="button" onClick={() => void loadAIExplanation(Boolean(aiExplanation))}>重试</button>
+                </div>
+              )}
+              {aiExplanation && (
+                <div className="ai-explanation-panel" aria-live="polite">
+                  <p className="ai-explanation-content">{aiExplanation.content}</p>
+                  <div className="ai-explanation-meta">
+                    <span>{aiExplanation.model}</span>
+                    <span>{aiExplanation.cached ? "读取缓存" : "刚刚生成"}</span>
+                    <span>AI 内容仅作辅助，请以考试教材与标准答案为准</span>
+                  </div>
+                </div>
+              )}
+            </div>
             <footer>来源：{result.source}</footer>
             <div className="rating-section">
               <span>复习难度</span>

@@ -4,10 +4,12 @@ import type { Filters, Meta } from "../types";
 interface Props {
   filters: Filters;
   meta: Meta;
+  authenticated: boolean;
+  onRequireAuth: () => void;
   onChange: (filters: Filters) => void;
 }
 
-export function FiltersPanel({ filters, meta, onChange }: Props) {
+export function FiltersPanel({ filters, meta, authenticated, onRequireAuth, onChange }: Props) {
   const availableYears = new Set(meta.years);
   const latestYear = meta.years.length > 0 ? Math.max(...meta.years) : 0;
   const earliestYear = meta.years.length > 0 ? Math.min(2009, ...meta.years) : 0;
@@ -15,6 +17,13 @@ export function FiltersPanel({ filters, meta, onChange }: Props) {
     ? Array.from({ length: latestYear - earliestYear + 1 }, (_, index) => latestYear - index)
     : [];
   const update = <K extends keyof Filters>(key: K, value: Filters[K]) => onChange({ ...filters, [key]: value });
+  const updateFavoriteOnly = (checked: boolean) => {
+    if (checked && !authenticated) {
+      onRequireAuth();
+      return;
+    }
+    update("favoriteOnly", checked);
+  };
   return (
     <section className="filter-toolbar" aria-label="题库筛选">
       <div className="filter-fields">
@@ -49,7 +58,7 @@ export function FiltersPanel({ filters, meta, onChange }: Props) {
           回忆真题
         </label>
         <label className={filters.favoriteOnly ? "filter-toggle active" : "filter-toggle"}>
-          <input type="checkbox" checked={filters.favoriteOnly} onChange={(event) => update("favoriteOnly", event.target.checked)} />
+          <input type="checkbox" checked={filters.favoriteOnly} onChange={(event) => updateFavoriteOnly(event.target.checked)} />
           <Star size={14} />收藏题
         </label>
       </div>

@@ -17,12 +17,16 @@ type Store struct {
 	mu                 sync.RWMutex
 	questions          []domain.Question
 	attempts           []domain.AttemptResult
-	favorites          map[string]bool
+	favorites          map[int64]map[string]bool
+	users              map[string]domain.UserCredential
+	sessions           map[string]domain.Session
+	nextUserID         int64
 	versions           []domain.AppVersion
 	papers             []domain.Paper
 	subjectiveItems    []domain.SubjectiveItem
 	subjectiveDrafts   map[string]domain.SubjectiveDraft
 	subjectiveAttempts []domain.SubjectiveAttempt
+	aiExplanations     map[string]domain.AIExplanation
 }
 
 func Load(seedFile string) (*Store, error) {
@@ -70,9 +74,31 @@ func LoadCorpus(questionFile, paperFile, subjectiveFile string) (*Store, error) 
 func New(questions []domain.Question) *Store {
 	return &Store{
 		questions:        questions,
-		favorites:        make(map[string]bool),
+		favorites:        make(map[int64]map[string]bool),
+		users:            make(map[string]domain.UserCredential),
+		sessions:         make(map[string]domain.Session),
+		nextUserID:       1,
 		subjectiveDrafts: make(map[string]domain.SubjectiveDraft),
+		aiExplanations:   make(map[string]domain.AIExplanation),
 		versions: []domain.AppVersion{{
+			Version:     "0.14.0",
+			Title:       "账号与收藏隔离",
+			Description: "新增注册、登录和服务端会话，收藏记录按账号独立保存。",
+			Changes:     []string{"账号注册与登录", "bcrypt 密码哈希", "HttpOnly 会话 Cookie", "收藏按账号隔离"},
+			ReleasedAt:  time.Date(2026, 7, 24, 21, 0, 0, 0, time.FixedZone("Asia/Shanghai", 8*60*60)),
+		}, {
+			Version:     "0.13.0",
+			Title:       "Focus Sheet 全题双语富化",
+			Description: "为正式选择题建立结构化中文深度解析与英文技术说明数据层。",
+			Changes:     []string{"题目富化版本表", "断点续跑与失败重试", "MySQL 解析导出", "来源哈希失效检测"},
+			ReleasedAt:  time.Date(2026, 7, 23, 21, 0, 0, 0, time.FixedZone("Asia/Shanghai", 8*60*60)),
+		}, {
+			Version:     "0.12.0",
+			Title:       "DeepSeek AI 题目解析",
+			Description: "答题后可按需生成结构化 AI 深度解析，并缓存重复请求。",
+			Changes:     []string{"服务端安全调用 DeepSeek API", "题目解析缓存", "结构化 AI 解析面板", "支持手动重新生成"},
+			ReleasedAt:  time.Date(2026, 7, 23, 20, 0, 0, 0, time.FixedZone("Asia/Shanghai", 8*60*60)),
+		}, {
 			Version: "0.11.0", Title: "三科练习与主观题作答",
 			Description: "按综合知识、案例分析和论文组织题库，并保存主观题草稿与历次作答。",
 			Changes:     []string{"三科独立练习入口", "案例按小问作答", "论文结构化写作", "服务端草稿与历史记录"},
@@ -276,16 +302,49 @@ func (s *Store) ListQuestions(_ context.Context, filter domain.QuestionFilter) (
 		if filter.Year > 0 && question.Year != filter.Year || filter.Subject != "" && question.Subject != filter.Subject {
 			continue
 		}
-		if filter.RecallOnly && !question.IsRecall || filter.FavoriteOnly && !s.favorites[question.ID] {
+		favorites := s.favorites[filter.UserID]
+		if filter.RecallOnly && !question.IsRecall || filter.FavoriteOnly && !favorites[question.ID] {
 			continue
 		}
 		if search != "" && !matches(question, search) {
 			continue
 		}
-		question.Favorite = s.favorites[question.ID]
+		question.Favorite = favorites[question.ID]
 		result = append(result, question)
 	}
 	return result, nil
+}
+
+func (s *Store) GetAIExplanation(
+	_ context.Context,
+	questionID, provider, model string,
+	promptVersion int,
+) (domain.AIExplanation, error) {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	explanation, ok := s.aiExplanations[aiExplanationKey(questionID, provider, model, promptVersion)]
+	if !ok {
+		return domain.AIExplanation{}, domain.ErrNotFound
+	}
+	explanation.Cached = true
+	return explanation, nil
+}
+
+func (s *Store) SaveAIExplanation(_ context.Context, explanation domain.AIExplanation) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	explanation.Cached = false
+	s.aiExplanations[aiExplanationKey(
+		explanation.QuestionID,
+		explanation.Provider,
+		explanation.Model,
+		explanation.PromptVersion,
+	)] = explanation
+	return nil
+}
+
+func aiExplanationKey(questionID, provider, model string, promptVersion int) string {
+	return fmt.Sprintf("%s\x00%s\x00%s\x00%d", questionID, provider, model, promptVersion)
 }
 
 func (s *Store) GetQuestion(_ context.Context, id string) (domain.Question, error) {
@@ -293,7 +352,7 @@ func (s *Store) GetQuestion(_ context.Context, id string) (domain.Question, erro
 	defer s.mu.RUnlock()
 	for _, question := range s.questions {
 		if question.ID == id {
-			question.Favorite = s.favorites[id]
+			question.Favorite = false
 			return question, nil
 		}
 	}
@@ -339,9 +398,12 @@ func (s *Store) UpdateAttemptRating(_ context.Context, id int64, rating string) 
 	return domain.ErrNotFound
 }
 
-func (s *Store) SetFavorite(_ context.Context, id string, favorite bool) error {
+func (s *Store) SetFavorite(_ context.Context, userID int64, id string, favorite bool) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	if userID < 1 {
+		return domain.ErrUnauthorized
+	}
 	found := false
 	for _, question := range s.questions {
 		if question.ID == id {
@@ -352,18 +414,23 @@ func (s *Store) SetFavorite(_ context.Context, id string, favorite bool) error {
 	if !found {
 		return domain.ErrNotFound
 	}
+	favorites := s.favorites[userID]
+	if favorites == nil {
+		favorites = make(map[string]bool)
+		s.favorites[userID] = favorites
+	}
 	if favorite {
-		s.favorites[id] = true
+		favorites[id] = true
 	} else {
-		delete(s.favorites, id)
+		delete(favorites, id)
 	}
 	return nil
 }
 
-func (s *Store) GetStats(_ context.Context) (domain.Stats, error) {
+func (s *Store) GetStats(_ context.Context, userID int64) (domain.Stats, error) {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
-	stats := domain.Stats{Answered: len(s.attempts), Favorites: len(s.favorites)}
+	stats := domain.Stats{Answered: len(s.attempts), Favorites: len(s.favorites[userID])}
 	for _, attempt := range s.attempts {
 		if attempt.Correct {
 			stats.Correct++
