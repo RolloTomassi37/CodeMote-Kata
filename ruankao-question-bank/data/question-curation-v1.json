@@ -1,0 +1,414 @@
+{
+  "version": "1.0.0",
+  "reviewedAt": "2026-07-20",
+  "scope": "Review and correction of the first ready-question set against the rendered source PDF pages.",
+  "removeIds": [
+    "2021-下半年-综合资料-38c4e4341e-p0006-q16&17"
+  ],
+  "questions": [
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0007-q15",
+      "topic": "软件架构 / CBAM",
+      "stem": "成本效益分析方法 CBAM 对架构设计决策的成本和收益进行建模，是优化此类决策的一种手段。CBAM 协助项目干系人根据其（）选择架构策略。",
+      "options": {"A": "质量属性", "B": "场景", "C": "投资回报", "D": "成本"},
+      "answer": "C",
+      "analysis": "CBAM 同时考虑架构策略对质量属性场景的效用收益及实施成本，并通过投资回报（ROI）帮助干系人排序和选择架构策略，因此选 C。",
+      "knowledgeZh": "CBAM（Cost Benefit Analysis Method）常在 ATAM 识别出的质量属性场景和候选架构策略基础上，估算策略的效用收益、成本与风险。核心是用经济视角回答“哪项架构投资更值得”。",
+      "knowledgeEn": "CBAM (Cost Benefit Analysis Method) estimates the utility benefit, cost, and risk of architectural strategies, often using quality-attribute scenarios identified by ATAM. Its purpose is to prioritize architecture investments by expected return on investment."
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0007-q16",
+      "topic": "软件架构 / DSSA",
+      "stem": "DSSA 是专用于一类特定任务（领域）的、在整个领域中能有效使用的、为成功构造应用系统限定了标准组合结构的软件构件集合。DSSA 包括三个基本活动，其中领域分析活动的主要目的是获得（）。",
+      "options": {"A": "特定领域软件架构", "B": "领域模型", "C": "领域架构", "D": "应用软件"},
+      "answer": "B",
+      "analysis": "DSSA 的领域分析用于识别领域中的共性、可变性和需求，其直接产物是领域模型。特定领域软件架构是领域设计阶段的主要产物，因此选 B。",
+      "knowledgeZh": "DSSA 的基本活动通常包括领域分析、领域设计和领域实现。领域分析产生领域模型，领域设计产生领域特定软件架构，领域实现则开发可复用构件。",
+      "knowledgeEn": "The core DSSA activities are domain analysis, domain design, and domain implementation. Domain analysis produces a domain model, domain design produces the domain-specific software architecture, and domain implementation develops reusable assets and components."
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0009-q23",
+      "topic": "信息安全 / 抗抵赖",
+      "stem": "（）服务包括证据的生成、验证和记录，以及在解决纠纷时随即进行的证据恢复和再次验证。",
+      "options": {"A": "鉴权", "B": "抗抵赖", "C": "机密性", "D": "完整性"},
+      "answer": "B",
+      "analysis": "题干强调在纠纷发生时能够恢复并验证证据，用于证明某个主体曾经执行过某项操作，防止其事后否认，对应抗抵赖服务。",
+      "knowledgeZh": "抗抵赖（non-repudiation）关注可验证证据，使发送方难以否认已发送消息，接收方也难以否认已接收消息。数字签名、可信时间戳和安全审计日志都可用于形成证据链。",
+      "knowledgeEn": "Non-repudiation provides verifiable evidence so that a party cannot credibly deny an action such as sending or receiving a message. Digital signatures, trusted timestamps, and protected audit logs are common supporting mechanisms."
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0010-q26",
+      "topic": "信息安全 / 电子签名",
+      "stem": "下列关于电子签名的说法中，错误的是（）。",
+      "options": {"A": "电子签名是指手写签名的扫描图像", "B": "电子签名是一种电子印章", "C": "电子签名是一种电子代码", "D": "电子签名是一种泛认证方式的统称"},
+      "answer": "A",
+      "analysis": "《中华人民共和国电子签名法》将电子签名定义为数据电文中以电子形式所含、所附，用于识别签名人身份并表明签名人认可其中内容的数据。手写签名的扫描图像仅是图像副本，不必然具备身份鉴别和内容防篡改能力，因此 A 错误。",
+      "knowledgeZh": "判断电子签名时不能只看外观，应关注它能否识别签名人、表明其对内容的认可，以及能否发现签名和数据电文的后续改动。",
+      "knowledgeEn": "An electronic signature is electronic data attached to or logically associated with a data message to identify the signer and indicate approval of the content. A scanned handwritten signature is merely an image unless additional controls provide identity assurance and tamper evidence."
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0011-q31",
+      "topic": "数学与运筹 / 集合计数",
+      "stem": "共有 75 个小朋友去游乐场，其中有 20 人玩过三个项目，55 人至少玩过两个项目。每个项目每人收费 5 元，总共消费 700 元。问至少有（）个小朋友没有玩过项目。",
+      "options": {"A": "5", "B": "10", "C": "15", "D": "20"},
+      "answer": "B",
+      "analysis": "总游玩人次为 700÷5=140。玩三个项目的有 20 人；至少玩两个项目的有 55 人，因此只玩两个项目的有 35 人。设只玩一个项目的有 x 人，则 x+35×2+20×3=140，得 x=10。至少玩过一个项目的有 10+35+20=65 人，所以没玩过的有 75-65=10 人。",
+      "knowledgeZh": "这类题可先用总费用换算“总人次”，再按参与 1、2、3 个项目的人数分组建立方程。要区分“人数”和“人次”。",
+      "knowledgeEn": "Convert the total fee into total participations first, then group children by whether they joined one, two, or three activities. The key is to distinguish the number of people from the number of person-activity participations."
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0016-q48",
+      "topic": "软件工程 / 结构化设计",
+      "stem": "在结构化开发中，某模块直接调用的下属模块的数量，称为（）。",
+      "options": {"A": "扇出数", "B": "扇入数", "C": "模块宽度", "D": "模块大小"},
+      "answer": "A",
+      "analysis": "扇出数表示一个模块直接调用的下属模块数量；扇入数表示直接调用该模块的上级模块数量。题干描述的是扇出数。",
+      "knowledgeZh": "扇出过大往往意味着模块需要协调较多下属模块，可能增加控制复杂度；扇入较高则常表示模块复用程度较高。两者都要结合内聚和耦合综合判断。",
+      "knowledgeEn": "Fan-out is the number of subordinate modules directly called by a module, while fan-in is the number of modules that directly call it. High fan-out may increase control complexity; high fan-in often indicates reuse."
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0017-q51",
+      "topic": "软件架构 / ABSD",
+      "stem": "ABSD 方法的三个基础不包括（）。",
+      "options": {"A": "项目管理", "B": "功能分解", "C": "选择架构风格实现质量和业务需求", "D": "软件模板的使用"},
+      "answer": "A",
+      "analysis": "ABSD 的三个基础是功能分解、通过选择架构风格来实现质量和业务需求，以及软件模板的使用。项目管理不属于这三个基础，因此选 A。",
+      "knowledgeZh": "ABSD（Attribute-Based Software Design）以质量属性驱动架构设计。它将功能需求与质量属性场景结合，通过架构风格、模式和设计策略逐步分解系统。",
+      "knowledgeEn": "ABSD (Attribute-Based Software Design) is driven by quality attributes. It combines functional decomposition with quality-attribute scenarios and selects architectural styles, patterns, and tactics to shape the architecture."
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0017-q52",
+      "topic": "软件测试 / 测试级别",
+      "stem": "软件测试的一般顺序是（）。",
+      "options": {"A": "组装测试、单元测试、有效性测试", "B": "单元测试、组装测试、有效性测试", "C": "有效性测试、单元测试、组装测试", "D": "单元测试、有效性测试、组装测试"},
+      "answer": "B",
+      "analysis": "测试通常先验证最小可测试单元，再将已通过单元测试的模块组装起来进行集成测试，最后从用户和需求角度进行有效性测试，因此顺序为 B。",
+      "knowledgeZh": "典型测试层次为单元测试、集成测试、系统测试和验收测试。题目中的“组装测试”对应集成测试，“有效性测试”侧重验证系统是否满足需求。",
+      "knowledgeEn": "A common testing progression is unit testing, integration testing, system testing, and acceptance testing. Assembly testing corresponds to integration testing, while validation testing checks whether the completed system satisfies its requirements."
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0018-q55",
+      "topic": "系统性能 / 性能设计",
+      "stem": "在系统设计阶段，进行性能设计时，通常需要考虑（）。",
+      "options": {"A": "性能指标、性能计算、性能评估、性能优化", "B": "性能需求、性能预测、性能测试、性能调优", "C": "功能指标、非功能指标、性能指标、性能评估", "D": "功能需求、非功能需求、性能计算、性能评估"},
+      "answer": "A",
+      "analysis": "性能设计需要先定义可衡量的性能指标，再通过建模、估算或模拟进行性能计算，对设计结果进行性能评估，并根据评估结果实施性能优化，因此选 A。",
+      "knowledgeZh": "性能指标常包括响应时间、吞吐量、并发用户数和资源利用率。设计阶段的关键是把模糊目标转换为可测量阈值，然后通过容量估算、原型或压力测试闭环验证。",
+      "knowledgeEn": "Performance design defines measurable targets such as latency, throughput, concurrency, and resource utilization. The design is then estimated, evaluated, and optimized through models, prototypes, capacity calculations, and tests."
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0020-q59",
+      "topic": "软件架构 / MVP",
+      "stem": "关于 MVP（Model-View-Presenter）模式，下列说法错误的是（）。",
+      "options": {"A": "View 可以直接调用 Model 中的数据", "B": "Presenter 负责逻辑处理，View 显示视图，Model 负责数据", "C": "View 和 Model 之间通过 Presenter 进行通信，彼此隔离", "D": "一个 Presenter 可以供多个 View 使用"},
+      "answer": "A",
+      "analysis": "MVP 中的 View 主要负责界面展示和转发用户操作，Presenter 负责表示逻辑并协调 View 与 Model。View 若直接访问 Model，会破坏两者的隔离，因此 A 错误。",
+      "knowledgeZh": "MVP 将界面状态与业务数据隔离：Model 管理数据和业务规则，View 实现展示，Presenter 通过 View 接口驱动界面。被动 View 是考试中常见的 MVP 特征。",
+      "knowledgeEn": "MVP separates presentation from domain data. The Model owns data and business rules, the View renders the UI, and the Presenter coordinates them through a View interface. In the passive-view variant, the View does not access the Model directly."
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0021-q64",
+      "topic": "软件架构 / 微服务",
+      "stem": "关于微服务的描述，错误的是（）。",
+      "options": {"A": "所有服务要统一环境和配置", "B": "每个服务应独立部署和扩展", "C": "服务之间通过轻量级通信机制进行交互", "D": "每个服务应拥有自己的数据存储"},
+      "answer": "A",
+      "analysis": "微服务强调服务独立部署、独立扩展、轻量级通信和数据自治。它不要求所有服务使用统一环境或配置，因此 A 错误。",
+      "knowledgeZh": "微服务的边界应围绕业务能力划分。独立部署与数据自治可降低服务间耦合，但也会引入分布式事务、观测性、网络失败和运维复杂度。",
+      "knowledgeEn": "Microservices are organized around business capabilities and are independently deployable. Service-owned data and lightweight communication reduce coupling, but they introduce distributed consistency, observability, network-failure, and operational challenges."
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0022-q68",
+      "topic": "云原生 / 不可变基础设施",
+      "stem": "云原生不可变基础设施指的是（）。",
+      "options": {"A": "容器一旦被创建和部署，只能通过替换的方式更新", "B": "被水淹或发生火灾也不会损毁的硬件设备", "C": "物理上锁的服务器，保证任何人不能接触", "D": "运维人员每天登录并对机器打补丁，同时维护运行中的项目代码"},
+      "answer": "A",
+      "analysis": "不可变基础设施指基础设施实例一旦部署就不在原地修改。需要更新时，应从新版本镜像创建新实例并替换旧实例，因此选 A。",
+      "knowledgeZh": "不可变基础设施常与基础设施即代码、镜像版本化和自动化部署配合。它能减少配置漂移，使变更可追溯，并简化回滚。",
+      "knowledgeEn": "Immutable infrastructure is not modified in place after deployment. A change produces a new version or image, and existing instances are replaced. This reduces configuration drift and works well with infrastructure as code and automated rollouts."
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0023-q70",
+      "topic": "操作系统 / 存储管理",
+      "stem": "某磁盘共有 10 个柱体，每个柱体有 10 个磁道，每个磁道有 16 个扇区。若采用位示图管理磁盘空间，且一个字长占 16 个二进制位，则位示图占用的存储空间大小为（）。",
+      "options": {"A": "256 字节", "B": "128 字节", "C": "100 字节", "D": "200 字节"},
+      "answer": "D",
+      "analysis": "磁盘总块数为 10×10×16=1600。位示图用 1 个二进制位表示 1 个块的状态，因此需要 1600 位，折合 1600÷8=200 字节，选 D。",
+      "knowledgeZh": "位示图空间的基本公式是“可管理块数÷8”字节，若题目要求按机器字对齐，再向上取整到字长边界。本题 1600 位恰好等于 100 个 16 位字。",
+      "knowledgeEn": "A bitmap normally uses one bit per managed block, so its size is block_count / 8 bytes, rounded up when necessary. Here, 1,600 blocks require 1,600 bits, or 200 bytes, exactly 100 sixteen-bit words."
+    },
+    {
+      "id": "2025-下半年-综合资料-d02fb06aaa-p0023-q71",
+      "topic": "软件测试 / 测试目标",
+      "stem": "软件测试的主要目的是（）。",
+      "options": {"A": "调试代码", "B": "找出系统的缺陷，将系统受影响的程度降到最低", "C": "证明软件没有错误", "D": "确保软件完全正确"},
+      "answer": "B",
+      "analysis": "测试通过执行和评估软件来发现缺陷、评估质量与风险。测试可以提高对软件的信心，但不能穷尽所有输入和状态，因此不能证明软件绝对无错。",
+      "knowledgeZh": "软件测试与调试不同：测试用于发现失效并暴露缺陷，调试用于定位缺陷原因并修复。“测试只能证明缺陷存在，不能证明缺陷不存在”是常考原则。",
+      "knowledgeEn": "Testing seeks failures, defects, and quality risks; debugging locates and fixes their causes. Testing can increase confidence but cannot prove that a non-trivial program is completely defect-free."
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0002-q7",
+      "topic": "软件测试 / 灰盒测试",
+      "stem": "在软件程序运行时进行测试，（）不仅关注软件的输入输出，也关注程序内部逻辑结构。",
+      "options": {"A": "黑盒测试", "B": "白盒测试", "C": "代码走查", "D": "灰盒测试"},
+      "answer": "D",
+      "analysis": "黑盒测试主要从外部功能和输入输出验证系统，白盒测试主要基于内部结构和代码逻辑设计用例。灰盒测试结合两者视角，因此选 D。",
+      "knowledgeZh": "灰盒测试者掌握部分内部设计或数据结构信息，但仍以外部接口进行测试。常用于 API、数据库交互、权限边界和分层系统的测试。",
+      "knowledgeEn": "Gray-box testing uses partial knowledge of internal design or data structures while exercising the system through external interfaces. It is useful for APIs, database interactions, authorization boundaries, and layered systems."
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0004-q14",
+      "topic": "软件测试 / W 模型",
+      "stem": "（）增加了软件各开发阶段中应同步进行的验证和确认活动，强调测试与开发是并行关系，测试伴随整个软件开发周期，且测试对象不仅是程序，还包括需求和设计等工作产物。",
+      "options": {"A": "V 模型", "B": "W 模型", "C": "H 模型", "D": "敏捷测试模型"},
+      "answer": "B",
+      "analysis": "W 模型可视为开发 V 与测试 V 的对应，强调从需求阶段就开始测试活动，并对需求、设计、代码等各类开发产物进行验证和确认，因此选 B。",
+      "knowledgeZh": "W 模型的重点是测试左移：需求可评审，架构和详细设计可验证，测试计划和用例不必等到编码完成后才开始。",
+      "knowledgeEn": "The W-model shifts testing left by pairing development activities with verification and validation activities. Requirements and design artifacts are tested early, while test planning and design proceed in parallel with development."
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0005-q19",
+      "topic": "操作系统 / 并发与并行",
+      "stem": "单 CPU 计算机在运行时，多任务之间的实际运行方式是（）。",
+      "options": {"A": "交替运行", "B": "并行运行", "C": "分布式运行", "D": "批量运行"},
+      "answer": "A",
+      "analysis": "单 CPU 在任一时刻只能执行一个任务的指令。操作系统通过时间片和上下文切换让多个任务交替执行，对用户呈现出并发效果，但不是同一时刻的物理并行。",
+      "knowledgeZh": "并发表示多个任务在一段时间内都在推进，并行表示多个任务在同一时刻同时执行。单核 CPU 可以并发，但通常不能真正并行执行多个 CPU 指令流。",
+      "knowledgeEn": "Concurrency means multiple tasks make progress during an overlapping time period; parallelism means tasks execute at the same instant. A single CPU can provide concurrency through context switching but normally cannot execute multiple instruction streams in parallel."
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0005-q20",
+      "topic": "操作系统 / I/O 管理",
+      "stem": "CPU 与外设之间的数据交互有多种方式，其中，（）可以实现对外设的统一管理和外设与内存之间的数据传送，大大提高 CPU 的工作效率。",
+      "options": {"A": "程序查询", "B": "中断", "C": "DMA", "D": "通道"},
+      "answer": "D",
+      "analysis": "I/O 通道是专门负责输入输出操作的处理机，可执行通道程序，对外设进行统一管理，并组织外设与主存之间的数据传送，从而进一步减轻 CPU 的 I/O 负担。",
+      "knowledgeZh": "DMA 的核心是让数据在外设与内存之间成块传送，而通道还具有更强的 I/O 控制和外设管理能力。考题出现“统一管理外设”时通常指向通道。",
+      "knowledgeEn": "DMA transfers blocks directly between a device and memory with little CPU intervention. An I/O channel goes further by executing I/O programs and coordinating multiple devices, providing centralized device management and data transfer control."
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0006-q22",
+      "topic": "数据库 / 三级模式",
+      "stem": "采用三级模式结构的数据库系统中，展现给用户的是（）。",
+      "options": {"A": "外模式", "B": "模式", "C": "内模式", "D": "用户模式"},
+      "answer": "A",
+      "analysis": "外模式也称用户模式或子模式，用于描述特定用户或应用所看到的局部数据视图。模式描述全局逻辑结构，内模式描述物理存储结构，因此选 A。",
+      "knowledgeZh": "三级模式为外模式、模式和内模式。外模式/模式映像支持逻辑数据独立性，模式/内模式映像支持物理数据独立性。",
+      "knowledgeEn": "The three-schema architecture contains external, conceptual, and internal schemas. External schemas present user-specific views; the conceptual schema defines the global logical structure; the internal schema describes physical storage."
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0008-q33",
+      "topic": "操作系统 / 进程与线程",
+      "stem": "（）是操作系统分配资源的最小单位。",
+      "options": {"A": "线程", "B": "进程", "C": "作业", "D": "事务"},
+      "answer": "B",
+      "analysis": "在传统操作系统模型中，进程拥有独立地址空间及其他系统资源，是资源分配的基本单位；线程共享所属进程的资源，是 CPU 调度和执行的基本单位。",
+      "knowledgeZh": "常考对比是：进程是资源分配的基本单位，线程是处理机调度的基本单位。同一进程内的线程通常共享代码、数据和打开文件等资源。",
+      "knowledgeEn": "A process is the basic unit of resource ownership and allocation, whereas a thread is the basic unit of CPU scheduling and execution. Threads in the same process share the process address space and many operating-system resources."
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0008-q34",
+      "topic": "软件架构 / ATAM",
+      "stem": "效用树是采用架构权衡分析方法（Architecture Tradeoff Analysis Method，ATAM）进行架构评估的工具之一，其树形结构从根部到叶子节点依次为（）。",
+      "options": {"A": "树根、属性分类、优先级、质量属性场景", "B": "树根、质量属性、属性分类、质量属性场景", "C": "树根、优先级、质量属性、质量属性场景", "D": "树根、质量属性、属性分类、优先级"},
+      "answer": "B",
+      "analysis": "ATAM 效用树的根节点表示系统总体效用，向下依次展开为质量属性、属性分类（或细化）和具体的质量属性场景。优先级是对叶子场景的标注，不是代替场景的一层节点。",
+      "knowledgeZh": "ATAM 通过效用树把抽象质量目标细化为可分析场景，并按业务重要性和技术风险排序。高优先级场景用于识别风险点、敏感点和权衡点。",
+      "knowledgeEn": "An ATAM utility tree refines overall utility into quality attributes, attribute refinements, and concrete quality-attribute scenarios. Leaf scenarios are prioritized by business importance and technical risk to guide architectural analysis."
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0009-q37",
+      "topic": "软件架构 / DSSA",
+      "stem": "以下关于 DSSA 的说法正确的是（）。",
+      "options": {"A": "DSSA 的基本活动包括领域分析、领域设计、领域实现和领域维护", "B": "领域实现阶段的主要目的是获得特定领域的软件架构", "C": "由于 DSSA 面向的领域不同，所以其使用会有所差异", "D": "参与 DSSA 活动的角色有领域分析师、领域设计师和领域实现人员"},
+      "answer": "C",
+      "analysis": "DSSA 的基本活动是领域分析、领域设计和领域实现，不包括额外的“领域维护”基本活动；特定领域架构由领域设计阶段产生；活动参与者还包括领域专家。不同领域的知识、约束和可变性不同，因此 C 正确。",
+      "knowledgeZh": "DSSA 不是一个通用业务架构模板，而是针对特定领域的共性、可变性、约束和可复用资产建立的架构。领域变化时，DSSA 的内容与应用方式也会变化。",
+      "knowledgeEn": "A DSSA captures commonality, variability, constraints, and reusable assets for one particular domain. It is not a universal architecture template, so its structure and use vary across domains."
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0011-q41",
+      "topic": "计算机网络 / 局域网",
+      "stem": "以下关于局域网的说法中，错误的是（）。",
+      "options": {"A": "局域网是一种通信子网", "B": "局域网是非封闭性的网络", "C": "局域网覆盖有限的地理范围", "D": "局域网具有高速数据传输率"},
+      "answer": "B",
+      "analysis": "局域网通常由一个组织在有限地理范围内建设和管理，是相对封闭的通信网络，并具有较高的数据传输速率。因此“非封闭性”的说法错误。",
+      "knowledgeZh": "LAN 的典型特征是覆盖范围有限、延迟低、带宽高，并通常由单一组织管理。以太网和 Wi-Fi 都可用于构建局域网。",
+      "knowledgeEn": "A LAN covers a limited geographic area, typically offers high bandwidth and low latency, and is usually administered by one organization. Ethernet and Wi-Fi are common LAN technologies."
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0014-q51",
+      "topic": "软件架构 / SAAM",
+      "stem": "SAAM 是一种针对非功能质量属性的架构分析方法，是最早形成文档并得到广泛应用的软件架构分析方法。SAAM 的主要输入是问题描述、（）和架构描述。",
+      "options": {"A": "需求说明", "B": "质量属性", "C": "质量场景", "D": "架构模型"},
+      "answer": "A",
+      "analysis": "SAAM 分析需要理解要解决的问题、系统需求以及候选架构的结构与行为。因此其主要输入是问题描述、需求说明和架构描述，选 A。",
+      "knowledgeZh": "SAAM（Software Architecture Analysis Method）是基于场景的架构评估方法，早期主要用于分析可修改性。它将具体变更场景映射到架构上，分析哪些构件和连接件会受到影响。",
+      "knowledgeEn": "SAAM (Software Architecture Analysis Method) is a scenario-based evaluation method originally focused on modifiability. Concrete change scenarios are mapped onto the architecture to identify affected components, connectors, and architectural responsibilities."
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0017-q61",
+      "topic": "软件架构 / 构件",
+      "stem": "以下有关构件特性的描述中，说法不正确的是（）。",
+      "options": {"A": "构件是独立部署单元", "B": "构件可作为第三方的组装单元", "C": "构件没有外部的可见状态", "D": "构件作为部署单元，是可拆分的"},
+      "answer": "D",
+      "analysis": "构件是独立的部署单元和第三方组装单元，其内部实现通过明确接口封装，不对外暴露可见状态。既然是独立部署单元，就不应在部署时再被任意拆分，因此 D 错误。",
+      "knowledgeZh": "构件通过提供接口和需求接口与其他构件装配。封装、可替换、独立部署和明确契约是构件化设计的重要特征。",
+      "knowledgeEn": "A software component is an independently deployable and composable unit with explicit provided and required interfaces. Encapsulation, substitutability, independent deployment, and clear contracts are central component properties."
+    },
+    {
+      "id": "2023-下半年-待分类-5692c38412-p0019-q66",
+      "topic": "知识产权 / 专利",
+      "stem": "关于专利的描述，错误的是（）。",
+      "options": {"A": "专利一定是属于发明人的", "B": "一个国家授予的专利权，只在授予国的法律有效管辖范围内有效，对其他国家没有法律约束力", "C": "专利权只在法定期限内有效，期限届满后专利权就不再存在", "D": "专利在国际上通常指发明专利"},
+      "answer": "A",
+      "analysis": "发明人是对发明创造的实质性特点作出创造性贡献的人，但专利申请权和专利权可因职务发明、合同约定或转让而属于单位或其他权利人，因此专利不一定属于发明人，A 错误。",
+      "knowledgeZh": "要区分发明人、申请人和专利权人。职务发明的申请专利权利通常属于单位；专利申请权和专利权也可依法转让。专利权还具有地域性和期限性。",
+      "knowledgeEn": "Distinguish the inventor, applicant, and patent owner. Rights to an employee invention may belong to the employer, and patent application rights or granted patents may be assigned. Patent protection is territorial and time-limited."
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0002-q3",
+      "topic": "操作系统 / 文件索引",
+      "stem": "某文件系统采用文件索引节点法存储文件。假设索引节点中有 8 个地址项 iaddr[0]～iaddr[7]，每个地址项大小为 4 字节；iaddr[0]～iaddr[4] 为直接地址索引，iaddr[5]、iaddr[6] 为一级间接地址索引，iaddr[7] 为二级间接地址索引。磁盘索引块和数据块大小均为 1KB。若要访问 iclsClient.dll 文件的逻辑块号 1 和 518，则系统应分别采用（）。",
+      "options": {"A": "直接地址索引、直接地址索引", "B": "直接地址索引、一级间接地址索引", "C": "直接地址索引、二级间接地址索引", "D": "一级间接地址索引、二级间接地址索引"},
+      "answer": "C",
+      "analysis": "逻辑块从 0 开始编号，5 个直接地址项覆盖逻辑块 0～4，因此逻辑块 1 使用直接索引。每个一级间接索引块可容纳 1KB÷4B=256 个地址，两个一级间接项覆盖逻辑块 5～516，逻辑块 518 属于二级间接索引范围，因此选 C。",
+      "knowledgeZh": "索引节点题的关键是先算每个索引块可存放的地址数：索引块大小÷地址项大小。一级间接可定位 n 个数据块，二级间接理论上可定位 n² 个数据块。",
+      "knowledgeEn": "For indexed allocation, first compute addresses_per_index_block = index_block_size / address_size. A single indirect pointer reaches n data blocks, while a double indirect pointer can reach up to n squared data blocks."
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0003-q4",
+      "topic": "操作系统 / 银行家算法",
+      "stem": "假设系统中互斥资源 R 的总数为 25。T0 时刻进程 P1、P2、P3、P4 对资源 R 的最大需求数、已分配资源数和尚需资源数分别为：P1(10,6,4)、P2(11,4,7)、P3(9,7,2)、P4(12,6,6)。若 P1 和 P3 分别申请 1 个和 2 个资源 R，则系统（）。",
+      "options": {"A": "只能先给 P1 进行分配，因为分配后系统状态是安全的", "B": "只能先给 P3 进行分配，因为分配后系统状态是安全的", "C": "可以同时给 P1、P3 进行分配，因为分配后系统状态是安全的", "D": "不能给 P3 进行分配，因为分配后系统状态是不安全的"},
+      "answer": "B",
+      "analysis": "T0 时刻已分配资源数为 6+4+7+6=23，可用资源为 25-23=2。若先给 P1 分配 1 个，剩余可用量为 1，无任一进程能满足剩余需求并完成，状态不安全。若先给 P3 分配 2 个，P3 可完成并释放其占用的 9 个资源，之后可找到安全序列，因此选 B。",
+      "knowledgeZh": "银行家算法在批准申请前先做试分配，再执行安全性检查。“当前有资源可分配”不等于“分配后状态安全”，必须证明存在一个使所有进程最终完成的安全序列。",
+      "knowledgeEn": "The Banker's algorithm tentatively grants a request and then checks whether a safe sequence still exists. Having enough resources for the immediate request is not sufficient; all processes must still be able to complete in some order."
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0005-q11",
+      "topic": "数据库 / 嵌入式 NDB",
+      "stem": "基于网络的数据库系统（Network Database System，NDB）建立在 4G/5G 移动通信之上，在逻辑上可以把嵌入式设备看作远程服务器的一个客户端。以下有关 NDB 的叙述中，不正确的是（）。",
+      "options": {"A": "NDB 主要由客户端、通信协议和远程服务器三部分组成", "B": "NDB 的客户端主要负责为嵌入式程序提供接口，通信协议负责客户端与远程服务器之间的通信，远程服务器负责维护数据库数据", "C": "NDB 具有客户端小、无需支持可剪裁性、代码可重用等特点", "D": "NDB 以文件方式存储数据库数据，使用时由应用程序通过相应驱动程序，甚至直接对数据文件进行读写"},
+      "answer": "C",
+      "analysis": "NDB 的客户端运行在资源受限的嵌入式设备上，除了体积小和代码可复用外，还应根据设备资源和功能需求支持剪裁。因此“无需支持可剪裁性”错误，选 C。",
+      "knowledgeZh": "嵌入式客户端设计常关注体积、内存、功耗、可剪裁性和断网恢复。把数据管理集中到远程服务器可降低终端负担，但会增加网络依赖。",
+      "knowledgeEn": "Embedded clients are constrained by memory, storage, power, and connectivity, so small size and configurability are important. Moving database management to a remote server reduces device load but introduces network dependency and recovery concerns."
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0006-q14",
+      "topic": "计算机网络 / 分组交换",
+      "stem": "Internet 网络核心采取的交换方式为（）。",
+      "options": {"A": "分组交换", "B": "电路交换", "C": "虚电路交换", "D": "消息交换"},
+      "answer": "A",
+      "analysis": "Internet 使用 IP 分组在路由器之间进行存储转发，网络通常不为每次通信预先建立一条端到端专用物理电路，因此属于分组交换。",
+      "knowledgeZh": "分组交换将数据拆分为分组，各分组可共享链路并独立转发，适合突发性数据业务。优点是链路利用率高，代价是排队延迟、抖动和可能丢包。",
+      "knowledgeEn": "Packet switching divides data into packets that share links and are forwarded independently. It uses capacity efficiently for bursty traffic, but queueing introduces variable delay, jitter, and possible packet loss."
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0006-q15",
+      "topic": "计算机网络 / SDN",
+      "stem": "SDN（Software-Defined Networking）的网络架构中不包含（）。",
+      "options": {"A": "逻辑层", "B": "控制层", "C": "转发层", "D": "应用层"},
+      "answer": "A",
+      "analysis": "SDN 经典三层架构包括应用层、控制层和转发层（基础设施层/数据平面），并不将“逻辑层”列为独立层次，因此选 A。",
+      "knowledgeZh": "SDN 将控制平面与数据转发平面解耦。应用通过北向接口向控制器表达网络需求，控制器通过南向接口管理转发设备。",
+      "knowledgeEn": "SDN separates the control plane from the forwarding or data plane. Applications express policy through northbound interfaces, and the controller programs network devices through southbound interfaces."
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0006-q16",
+      "cloneFrom": "2021-下半年-综合资料-38c4e4341e-p0006-q16&17",
+      "number": "第 16 题",
+      "topic": "Web 测试 / 性能指标",
+      "stem": "在 Web 服务器的测试中，反映其性能的指标不包括（）。",
+      "options": {"A": "链接正确跳转", "B": "最大并发连接数", "C": "响应延迟", "D": "吞吐量"},
+      "answer": "A",
+      "analysis": "最大并发连接数、响应延迟和吞吐量都是 Web 服务器的典型性能指标。链接是否正确跳转属于功能正确性检查，不是性能指标，因此选 A。",
+      "knowledgeZh": "Web 性能测试要同时观察负载、延迟、吞吐量、错误率和服务器资源利用率。只看平均响应时间容易掩盖尾延迟，实践中常关注 P95/P99。",
+      "knowledgeEn": "Web performance testing correlates load with latency, throughput, error rate, and server resource utilization. Percentile latency such as P95 or P99 is often more informative than an average because it exposes slow-tail behavior."
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0006-q17",
+      "cloneFrom": "2021-下半年-综合资料-38c4e4341e-p0006-q16&17",
+      "number": "第 17 题",
+      "topic": "Web 测试 / 可靠性",
+      "stem": "常见的 Web 服务器性能评测方法有基准性能测试、压力测试和（）。",
+      "options": {"A": "功能测试", "B": "黑盒测试", "C": "白盒测试", "D": "可靠性测试"},
+      "answer": "D",
+      "analysis": "基准性能测试用于建立可比较的性能基线，压力测试用于观察超过正常负载时的行为，可靠性测试用于验证系统长时间运行和故障条件下的稳定性，因此选 D。",
+      "knowledgeZh": "可靠性测试不只是短时高压，还包括长时间稳定性、故障注入、自动恢复和资源泄漏观察。压力测试侧重极限，可靠性测试侧重持续正确服务。",
+      "knowledgeEn": "Reliability testing examines sustained correct service over time, including endurance, fault injection, recovery, and resource leaks. Stress testing focuses on behavior near or beyond capacity, while reliability testing focuses on continued dependable operation."
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0007-q19",
+      "topic": "信息化 / 信息化建设",
+      "stem": "从信息化建设的角度出发，以下说法错误的是（）。",
+      "options": {"A": "有效开发利用信息资源", "B": "大力发展信息产业", "C": "充分建设信息化政策法规和标准规范", "D": "信息化的主体是程序员和项目经理"},
+      "answer": "D",
+      "analysis": "信息化是社会、经济和组织的系统性转型，主体是全体社会成员和各类组织，而不只是技术开发人员。因此 D 错误。",
+      "knowledgeZh": "信息化建设通常包括信息资源开发利用、信息网络建设、信息技术应用、信息产业发展、人才队伍和政策标准保障。业务与社会参与是核心，技术是支撑手段。",
+      "knowledgeEn": "Information development combines information resources, networks, technology adoption, industry, people, policy, and standards. It is a socio-technical transformation involving organizations and society, not merely an IT project owned by programmers."
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0009-q28",
+      "topic": "软件工程 / RUP",
+      "stem": "RUP（Rational Unified Process）软件开发生命周期是一个二维的软件开发模型。RUP 的 9 个核心工作流中不包括（）。",
+      "options": {"A": "业务建模", "B": "配置与变更管理", "C": "成本", "D": "环境"},
+      "answer": "C",
+      "analysis": "RUP 的 9 个核心工作流为业务建模、需求、分析与设计、实现、测试、部署、配置与变更管理、项目管理和环境。成本不是独立的核心工作流，因此选 C。",
+      "knowledgeZh": "RUP 的另一维是时间阶段：初始、精化、构建和交付。它强调用例驱动、以架构为中心、迭代和增量式开发。",
+      "knowledgeEn": "RUP combines nine disciplines with four lifecycle phases: inception, elaboration, construction, and transition. It is use-case driven, architecture-centric, iterative, and incremental."
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0014-q55",
+      "topic": "软件架构 / 可用性",
+      "stem": "在一个分布式软件系统中，一个构件失去了与另一个远程构件的连接。在系统修复后，连接于 30 秒之内可以重新正常工作。这一描述体现了软件系统的（）。",
+      "options": {"A": "安全性", "B": "可用性", "C": "兼容性", "D": "可移植性"},
+      "answer": "B",
+      "analysis": "题干关注的是故障发生后系统能否在给定时间内恢复服务。这属于可用性中的恢复性和恢复时间要求，因此选 B。",
+      "knowledgeZh": "可用性常与平均无故障时间（MTTF/MTBF）和平均修复时间（MTTR）有关。缩短故障检测、切换和恢复时间，通常能提高可用性。",
+      "knowledgeEn": "Availability concerns whether a service is operational when needed. It is influenced by failure frequency and recovery time; reducing detection, failover, and repair time generally improves availability."
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0015-q64",
+      "topic": "知识产权 / 软件著作权",
+      "stem": "赵某购买了一款有注册商标的应用 App，擅自复制成光盘出售，其行为是侵犯（）的行为。",
+      "options": {"A": "注册商标专用权", "B": "软件著作权", "C": "光盘所有权", "D": "软件专利权"},
+      "answer": "B",
+      "analysis": "购买软件通常只获得在许可范围内使用该软件的权利，不因此取得复制和发行软件的权利。擅自复制并制成光盘销售，侵犯的是软件著作权，选 B。",
+      "knowledgeZh": "软件著作权保护计算机程序及有关文档。购买软件载体或使用许可，不等于取得著作权；复制、发行和传播应遵守许可范围。",
+      "knowledgeEn": "Software copyright protects computer programs and related documentation. Buying a copy or a license does not transfer copyright ownership, and reproduction or distribution must remain within the granted license."
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0016-q65",
+      "topic": "知识产权 / 著作权归属",
+      "stem": "下列关于著作权归属的表述中，正确的是（）。",
+      "options": {"A": "改编作品的著作权归属于改编人", "B": "职务作品的著作权都归属于企业法人", "C": "委托作品的著作权都归属于委托人", "D": "合作作品的著作权归属于所有参与和组织创作的人"},
+      "answer": "A",
+      "analysis": "改编作品在具有独创性时，其著作权由改编人享有，但行使该权利时不得侵犯原作品的著作权。职务作品和委托作品的归属需根据法律情形及合同判断；未实际参与创作的组织者不当然成为合作作者。",
+      "knowledgeZh": "著作权归属题应先识别作品类型，再看是否存在职务关系、委托合同或合作创作。“都归某方”这类绝对表述通常需要特别警惕。",
+      "knowledgeEn": "Copyright ownership depends on the work type, employment relationship, commissioning agreement, and actual creative contribution. Absolute statements such as 'always belongs to the employer or commissioner' are usually unsafe without checking statutory exceptions and contracts."
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0016-q66",
+      "topic": "知识产权 / 委托软件",
+      "stem": "X 公司接受 Y 公司的委托开发了一款应用软件，双方没有订立任何书面合同。在此情形下，（）享有该软件的著作权。",
+      "options": {"A": "X、Y 公司共同", "B": "X 公司", "C": "Y 公司", "D": "X、Y 公司均不享有"},
+      "answer": "B",
+      "analysis": "根据《计算机软件保护条例》，接受他人委托开发的软件，著作权归属由委托人与受托人签订书面合同约定；无书面合同或合同未明确约定的，著作权由受托人享有。X 公司是受托开发方，因此选 B。",
+      "knowledgeZh": "委托软件开发应在书面合同中明确源代码交付、著作权归属、使用范围、第三方组件、成果转让和权利瑕疵担保，否则容易在验收和商业化阶段产生争议。",
+      "knowledgeEn": "A commissioned software contract should explicitly cover source-code delivery, copyright ownership, permitted use, third-party components, assignment, and warranty of title. Without a written ownership clause, Chinese software regulations assign copyright to the commissioned developer."
+    },
+    {
+      "id": "2021-下半年-综合资料-38c4e4341e-p0016-q69",
+      "topic": "数学与运筹 / 线性规划",
+      "stem": "在非负变量 x、y 满足 x≤4、y≤3 和 x+2y≤8 的约束条件下，目标函数 2x+3y 的最大值为（）。",
+      "options": {"A": "13", "B": "14", "C": "15", "D": "16"},
+      "answer": "B",
+      "analysis": "线性目标函数的最优值可在可行域顶点中比较。本题可行域的顶点包括 (0,0)、(4,0)、(4,2)、(2,3)、(0,3)，目标函数值分别为 0、8、14、13、9。最大值为 14，在 (4,2) 取得，因此选 B。",
+      "knowledgeZh": "二变量线性规划可画出约束直线和可行域。当目标函数和约束都是线性时，若存在有限最优解，至少有一个最优解位于可行域顶点。",
+      "knowledgeEn": "For a two-variable linear program, draw the feasible region and evaluate the objective at its vertices. If a finite optimum exists for a linear objective over a polygonal feasible region, at least one optimum occurs at a vertex."
+    }
+  ]
+}

@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"ruankao-question-bank/backend/internal/config"
+	"ruankao-question-bank/backend/internal/deepseek"
 	"ruankao-question-bank/backend/internal/domain"
 	"ruankao-question-bank/backend/internal/httpapi"
 	"ruankao-question-bank/backend/internal/store/memory"
@@ -28,7 +29,7 @@ func main() {
 	if cfg.StoreDriver == "mysql" {
 		store, err = mysqlstore.Open(cfg.MySQLDSN(false))
 	} else {
-		store, err = memory.Load(cfg.SeedFile)
+		store, err = memory.LoadCorpus(cfg.SeedFile, cfg.PapersSeedFile, cfg.SubjectiveSeedFile)
 	}
 	if err != nil {
 		logger.Error("open store", "driver", cfg.StoreDriver, "error", err)
@@ -36,10 +37,22 @@ func main() {
 	}
 	defer store.Close()
 
+	var explainer domain.AIExplainer
+	if cfg.DeepSeekAPIKey != "" {
+		explainer = deepseek.New(cfg.DeepSeekBaseURL, cfg.DeepSeekAPIKey, cfg.DeepSeekModel, cfg.DeepSeekTimeout)
+		logger.Info("AI explanation enabled", "provider", domain.AIProviderDeepSeek, "model", cfg.DeepSeekModel)
+	} else {
+		logger.Info("AI explanation disabled", "reason", "DEEPSEEK_API_KEY is not configured")
+	}
+
 	server := &http.Server{
-		Addr: cfg.HTTPAddr, Handler: httpapi.New(store, logger, cfg.FrontendOrigin),
+		Addr: cfg.HTTPAddr,
+		Handler: httpapi.NewWithOptions(store, explainer, logger, cfg.FrontendOrigin, httpapi.AuthOptions{
+			SessionTTL:   cfg.SessionTTL,
+			CookieSecure: cfg.SessionCookieSecure,
+		}),
 		ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 10 * time.Second,
-		WriteTimeout: 15 * time.Second, IdleTimeout: 60 * time.Second,
+		WriteTimeout: 75 * time.Second, IdleTimeout: 60 * time.Second,
 	}
 	go func() {
 		logger.Info("API listening", "address", cfg.HTTPAddr, "store", cfg.StoreDriver)

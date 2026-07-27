@@ -15,6 +15,10 @@ type Source struct {
 	FileName         string `json:"file_name"`
 	PageCount        int    `json:"page_count"`
 	SizeBytes        int64  `json:"size_bytes"`
+	ParagraphCount   int    `json:"paragraph_count,omitempty"`
+	Repository       string `json:"source_repository,omitempty"`
+	Revision         string `json:"source_revision,omitempty"`
+	License          string `json:"license,omitempty"`
 }
 
 type DataStatus struct {

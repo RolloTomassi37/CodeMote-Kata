@@ -1,0 +1,1401 @@
+{
+  "source_id": "2018-下半年-综合资料-252426fe3c",
+  "page_number": 13,
+  "width": 1786,
+  "height": 2526,
+  "method": "windows_media_ocr",
+  "render_scale": 3.0,
+  "average_confidence": null,
+  "lines": [
+    {
+      "bbox": [
+        [
+          248.0,
+          87.0
+        ],
+        [
+          518.0,
+          87.0
+        ],
+        [
+          518.0,
+          135.0
+        ],
+        [
+          248.0,
+          135.0
+        ]
+      ],
+      "text": "／軟考达人",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          292.0,
+          150.0
+        ],
+        [
+          525.0,
+          150.0
+        ],
+        [
+          525.0,
+          169.0
+        ],
+        [
+          292.0,
+          169.0
+        ]
+      ],
+      "text": "ruankaodaren.com",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          636.0,
+          306.0
+        ],
+        [
+          659.0,
+          306.0
+        ],
+        [
+          659.0,
+          330.0
+        ],
+        [
+          636.0,
+          330.0
+        ]
+      ],
+      "text": "里",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          635.0,
+          354.0
+        ],
+        [
+          659.0,
+          354.0
+        ],
+        [
+          659.0,
+          375.0
+        ],
+        [
+          635.0,
+          375.0
+        ]
+      ],
+      "text": "乙",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          634.0,
+          400.0
+        ],
+        [
+          658.0,
+          400.0
+        ],
+        [
+          658.0,
+          425.0
+        ],
+        [
+          634.0,
+          425.0
+        ]
+      ],
+      "text": "丙",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          633.0,
+          449.0
+        ],
+        [
+          657.0,
+          449.0
+        ],
+        [
+          657.0,
+          474.0
+        ],
+        [
+          633.0,
+          474.0
+        ]
+      ],
+      "text": "丁",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          777.0,
+          310.0
+        ],
+        [
+          792.0,
+          310.0
+        ],
+        [
+          792.0,
+          331.0
+        ],
+        [
+          777.0,
+          331.0
+        ]
+      ],
+      "text": "7",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          777.0,
+          358.0
+        ],
+        [
+          792.0,
+          358.0
+        ],
+        [
+          792.0,
+          380.0
+        ],
+        [
+          777.0,
+          380.0
+        ]
+      ],
+      "text": "9",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          777.0,
+          407.0
+        ],
+        [
+          790.0,
+          407.0
+        ],
+        [
+          790.0,
+          427.0
+        ],
+        [
+          777.0,
+          427.0
+        ]
+      ],
+      "text": "5",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          774.0,
+          453.0
+        ],
+        [
+          790.0,
+          453.0
+        ],
+        [
+          790.0,
+          474.0
+        ],
+        [
+          774.0,
+          474.0
+        ]
+      ],
+      "text": "4",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          777.0,
+          570.0
+        ],
+        [
+          831.0,
+          570.0
+        ],
+        [
+          831.0,
+          591.0
+        ],
+        [
+          777.0,
+          591.0
+        ]
+      ],
+      "text": "B．14",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          914.0,
+          361.0
+        ],
+        [
+          929.0,
+          361.0
+        ],
+        [
+          929.0,
+          382.0
+        ],
+        [
+          914.0,
+          382.0
+        ]
+      ],
+      "text": "4",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          913.0,
+          410.0
+        ],
+        [
+          929.0,
+          410.0
+        ],
+        [
+          929.0,
+          429.0
+        ],
+        [
+          913.0,
+          429.0
+        ]
+      ],
+      "text": "4",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          913.0,
+          456.0
+        ],
+        [
+          928.0,
+          456.0
+        ],
+        [
+          928.0,
+          478.0
+        ],
+        [
+          913.0,
+          478.0
+        ]
+      ],
+      "text": "6",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1054.0,
+          315.0
+        ],
+        [
+          1067.0,
+          315.0
+        ],
+        [
+          1067.0,
+          337.0
+        ],
+        [
+          1054.0,
+          337.0
+        ]
+      ],
+      "text": "2",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1052.0,
+          412.0
+        ],
+        [
+          1067.0,
+          412.0
+        ],
+        [
+          1067.0,
+          432.0
+        ],
+        [
+          1052.0,
+          432.0
+        ]
+      ],
+      "text": "7",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1052.0,
+          461.0
+        ],
+        [
+          1063.0,
+          461.0
+        ],
+        [
+          1063.0,
+          481.0
+        ],
+        [
+          1052.0,
+          481.0
+        ]
+      ],
+      "text": "5",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          351.0,
+          566.0
+        ],
+        [
+          456.0,
+          566.0
+        ],
+        [
+          456.0,
+          591.0
+        ],
+        [
+          351.0,
+          591.0
+        ]
+      ],
+      "text": "（69）A.",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          285.0,
+          634.0
+        ],
+        [
+          414.0,
+          634.0
+        ],
+        [
+          414.0,
+          664.0
+        ],
+        [
+          285.0,
+          664.0
+        ]
+      ],
+      "text": "〖答案〗B",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          285.0,
+          704.0
+        ],
+        [
+          383.0,
+          704.0
+        ],
+        [
+          383.0,
+          734.0
+        ],
+        [
+          285.0,
+          734.0
+        ]
+      ],
+      "text": "〖解析〗",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          481.0,
+          570.0
+        ],
+        [
+          509.0,
+          570.0
+        ],
+        [
+          509.0,
+          591.0
+        ],
+        [
+          481.0,
+          591.0
+        ]
+      ],
+      "text": "13",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          335.0,
+          845.0
+        ],
+        [
+          668.0,
+          845.0
+        ],
+        [
+          668.0,
+          874.0
+        ],
+        [
+          335.0,
+          874.0
+        ]
+      ],
+      "text": "在如下线性约束条件下：",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          274.0,
+          915.0
+        ],
+        [
+          503.0,
+          915.0
+        ],
+        [
+          503.0,
+          945.0
+        ],
+        [
+          274.0,
+          945.0
+        ]
+      ],
+      "text": "的极小值为（）。",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          351.0,
+          987.0
+        ],
+        [
+          533.0,
+          987.0
+        ],
+        [
+          533.0,
+          1013.0
+        ],
+        [
+          351.0,
+          1013.0
+        ]
+      ],
+      "text": "（70）A.16，5",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          285.0,
+          1055.0
+        ],
+        [
+          414.0,
+          1055.0
+        ],
+        [
+          414.0,
+          1086.0
+        ],
+        [
+          285.0,
+          1086.0
+        ]
+      ],
+      "text": "〖答案〗B",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          285.0,
+          1126.0
+        ],
+        [
+          383.0,
+          1126.0
+        ],
+        [
+          383.0,
+          1156.0
+        ],
+        [
+          285.0,
+          1156.0
+        ]
+      ],
+      "text": "〖解析〗",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          693.0,
+          851.0
+        ],
+        [
+          997.0,
+          851.0
+        ],
+        [
+          997.0,
+          878.0
+        ],
+        [
+          693.0,
+          878.0
+        ]
+      ],
+      "text": "2×+3y<=30；×+2y>=10；",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          777.0,
+          991.0
+        ],
+        [
+          854.0,
+          991.0
+        ],
+        [
+          854.0,
+          1013.0
+        ],
+        [
+          777.0,
+          1013.0
+        ]
+      ],
+      "text": "B，17，5",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1192.0,
+          318.0
+        ],
+        [
+          1202.0,
+          318.0
+        ],
+        [
+          1202.0,
+          340.0
+        ],
+        [
+          1192.0,
+          340.0
+        ]
+      ],
+      "text": "3",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1190.0,
+          367.0
+        ],
+        [
+          1202.0,
+          367.0
+        ],
+        [
+          1202.0,
+          388.0
+        ],
+        [
+          1190.0,
+          388.0
+        ]
+      ],
+      "text": "7",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1190.0,
+          416.0
+        ],
+        [
+          1202.0,
+          416.0
+        ],
+        [
+          1202.0,
+          438.0
+        ],
+        [
+          1190.0,
+          438.0
+        ]
+      ],
+      "text": "5",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1188.0,
+          464.0
+        ],
+        [
+          1202.0,
+          464.0
+        ],
+        [
+          1202.0,
+          483.0
+        ],
+        [
+          1188.0,
+          483.0
+        ]
+      ],
+      "text": "6",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1091.0,
+          570.0
+        ],
+        [
+          1146.0,
+          570.0
+        ],
+        [
+          1146.0,
+          591.0
+        ],
+        [
+          1091.0,
+          591.0
+        ]
+      ],
+      "text": "C、15",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1091.0,
+          1097.0
+        ],
+        [
+          1105.0,
+          1097.0
+        ],
+        [
+          1105.0,
+          1111.0
+        ],
+        [
+          1091.0,
+          1111.0
+        ]
+      ],
+      "text": "0",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1217.0,
+          155.0
+        ],
+        [
+          1547.0,
+          155.0
+        ],
+        [
+          1547.0,
+          177.0
+        ],
+        [
+          1217.0,
+          177.0
+        ]
+      ],
+      "text": "軟考达人一高效提分的軟考题库",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1408.0,
+          570.0
+        ],
+        [
+          1463.0,
+          570.0
+        ],
+        [
+          1463.0,
+          591.0
+        ],
+        [
+          1408.0,
+          591.0
+        ]
+      ],
+      "text": "D．16",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1372.0,
+          845.0
+        ],
+        [
+          1517.0,
+          845.0
+        ],
+        [
+          1517.0,
+          878.0
+        ],
+        [
+          1372.0,
+          878.0
+        ]
+      ],
+      "text": "函数2×+3y",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1344.0,
+          991.0
+        ],
+        [
+          1400.0,
+          991.0
+        ],
+        [
+          1400.0,
+          1013.0
+        ],
+        [
+          1344.0,
+          1013.0
+        ]
+      ],
+      "text": "D，25",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          336.0,
+          1270.0
+        ],
+        [
+          877.0,
+          1270.0
+        ],
+        [
+          877.0,
+          1298.0
+        ],
+        [
+          336.0,
+          1298.0
+        ]
+      ],
+      "text": "DesigningthedatastOragearchitecturS",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          931.0,
+          1270.0
+        ],
+        [
+          1516.0,
+          1270.0
+        ],
+        [
+          1516.0,
+          1298.0
+        ],
+        [
+          931.0,
+          1298.0
+        ]
+      ],
+      "text": "importantactivityinsystemdesign.Thereare",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          833.0,
+          1277.0
+        ],
+        [
+          885.0,
+          1277.0
+        ],
+        [
+          885.0,
+          1320.0
+        ],
+        [
+          833.0,
+          1320.0
+        ]
+      ],
+      "text": "0",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          271.0,
+          1340.0
+        ],
+        [
+          1516.0,
+          1340.0
+        ],
+        [
+          1516.0,
+          1368.0
+        ],
+        [
+          271.0,
+          1368.0
+        ]
+      ],
+      "text": "tWOmaintypesOfdataStOrageformats:fi|esanddatabases.FilesareelectronicOfdatathathave",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          1411.0
+        ],
+        [
+          1515.0,
+          1411.0
+        ],
+        [
+          1515.0,
+          1438.0
+        ],
+        [
+          272.0,
+          1438.0
+        ]
+      ],
+      "text": "beenoptimizedtOperformaparticulartransaction.Therearesevera|typesOffilesthatdifferin",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          271.0,
+          1479.0
+        ],
+        [
+          1516.0,
+          1479.0
+        ],
+        [
+          1516.0,
+          1510.0
+        ],
+        [
+          271.0,
+          1510.0
+        ]
+      ],
+      "text": "thewaytheyareusedtOsuportanapplication.（71）StOreCOreinformationthatisimportanttO",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          271.0,
+          1551.0
+        ],
+        [
+          490.0,
+          1551.0
+        ],
+        [
+          490.0,
+          1574.0
+        ],
+        [
+          271.0,
+          1574.0
+        ]
+      ],
+      "text": "thebusinessand",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          545.0,
+          1551.0
+        ],
+        [
+          1517.0,
+          1551.0
+        ],
+        [
+          1517.0,
+          1579.0
+        ],
+        [
+          545.0,
+          1579.0
+        ]
+      ],
+      "text": "orespecifically，tOtheapplicationsuchasorderinformationorcustomer",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          585.0,
+          1609.0
+        ],
+        [
+          1516.0,
+          1609.0
+        ],
+        [
+          1516.0,
+          1649.0
+        ],
+        [
+          585.0,
+          1649.0
+        ]
+      ],
+      "text": "》2）containstaticvalues，suchasalistOfvalidcodesorthenames",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          1622.0
+        ],
+        [
+          498.0,
+          1622.0
+        ],
+        [
+          498.0,
+          1650.0
+        ],
+        [
+          272.0,
+          1650.0
+        ]
+      ],
+      "text": "mailinginformatio",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          1692.0
+        ],
+        [
+          1518.0,
+          1692.0
+        ],
+        [
+          1518.0,
+          1719.0
+        ],
+        [
+          272.0,
+          1719.0
+        ]
+      ],
+      "text": "ofcities·TypicaIIy•thelistisusedforvalidation.AdatabaseisacollectionOfgroupingsof",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          1748.0
+        ],
+        [
+          1518.0,
+          1748.0
+        ],
+        [
+          1518.0,
+          1790.0
+        ],
+        [
+          272.0,
+          1790.0
+        ]
+      ],
+      "text": "informatlom\"atarerelatedtOeachotherinsomeway.TherearemanydifferenttypesOf",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          1830.0
+        ],
+        [
+          1515.0,
+          1830.0
+        ],
+        [
+          1515.0,
+          1861.0
+        ],
+        [
+          272.0,
+          1861.0
+        ]
+      ],
+      "text": "databasesthatexistonthemarkettOday.（73）isgiventOthosedatabaseswhicharebasedon",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          1903.0
+        ],
+        [
+          1404.0,
+          1903.0
+        ],
+        [
+          1404.0,
+          1931.0
+        ],
+        [
+          272.0,
+          1931.0
+        ]
+      ],
+      "text": "Older，sometimesoutdatedtechnologythatisseldomusedtOdevelopnewapplications·",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          1973.0
+        ],
+        [
+          1499.0,
+          1973.0
+        ],
+        [
+          1499.0,
+          2000.0
+        ],
+        [
+          272.0,
+          2000.0
+        ]
+      ],
+      "text": "arecollectionsofrecordsthatarerelatedtOeachotherthroughpointerslnrelationaldatabase",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          288.0,
+          2041.0
+        ],
+        [
+          1515.0,
+          2041.0
+        ],
+        [
+          1515.0,
+          2072.0
+        ],
+        [
+          288.0,
+          2072.0
+        ]
+      ],
+      "text": "（75）canbeusedinensuringthatvalueslinkingthetablestogetherthroughtheprimaryand",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          271.0,
+          2113.0
+        ],
+        [
+          894.0,
+          2113.0
+        ],
+        [
+          894.0,
+          2141.0
+        ],
+        [
+          271.0,
+          2141.0
+        ]
+      ],
+      "text": "foreignkeysarevalidandcorrectlysynchronized.",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          351.0,
+          2181.0
+        ],
+        [
+          843.0,
+          2181.0
+        ],
+        [
+          843.0,
+          2212.0
+        ],
+        [
+          351.0,
+          2212.0
+        ]
+      ],
+      "text": "（71）A.MasterfilesB.L00k-upfi|es",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          965.0,
+          2184.0
+        ],
+        [
+          1202.0,
+          2184.0
+        ],
+        [
+          1202.0,
+          2207.0
+        ],
+        [
+          965.0,
+          2207.0
+        ]
+      ],
+      "text": "C.Transactionfiles",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          351.0,
+          2251.0
+        ],
+        [
+          843.0,
+          2251.0
+        ],
+        [
+          843.0,
+          2282.0
+        ],
+        [
+          351.0,
+          2282.0
+        ]
+      ],
+      "text": "（72）A.MasterfilesB.Look-upfiles",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          965.0,
+          2254.0
+        ],
+        [
+          1123.0,
+          2254.0
+        ],
+        [
+          1123.0,
+          2277.0
+        ],
+        [
+          965.0,
+          2277.0
+        ]
+      ],
+      "text": "C.Auditfiles",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          457.0,
+          2343.0
+        ],
+        [
+          1148.0,
+          2343.0
+        ],
+        [
+          1148.0,
+          2372.0
+        ],
+        [
+          457.0,
+          2372.0
+        ]
+      ],
+      "text": "2018年下半年系统架构设计师上午试卷第13页",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1281.0,
+          2184.0
+        ],
+        [
+          1462.0,
+          2184.0
+        ],
+        [
+          1462.0,
+          2212.0
+        ],
+        [
+          1281.0,
+          2212.0
+        ]
+      ],
+      "text": "D.Historyfiles",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1281.0,
+          2254.0
+        ],
+        [
+          1462.0,
+          2254.0
+        ],
+        [
+          1462.0,
+          2282.0
+        ],
+        [
+          1281.0,
+          2282.0
+        ]
+      ],
+      "text": "D.Historyfiles",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1184.0,
+          2343.0
+        ],
+        [
+          1314.0,
+          2343.0
+        ],
+        [
+          1314.0,
+          2372.0
+        ],
+        [
+          1184.0,
+          2372.0
+        ]
+      ],
+      "text": "（共37页）",
+      "confidence": null
+    }
+  ],
+  "plain_text": "／軟考达人\nruankaodaren.com\n里\n乙\n丙\n丁\n7\n9\n5\n4\nB．14\n4\n4\n6\n2\n7\n5\n（69）A.\n〖答案〗B\n〖解析〗\n13\n在如下线性约束条件下：\n的极小值为（）。\n（70）A.16，5\n〖答案〗B\n〖解析〗\n2×+3y<=30；×+2y>=10；\nB，17，5\n3\n7\n5\n6\nC、15\n0\n軟考达人一高效提分的軟考题库\nD．16\n函数2×+3y\nD，25\nDesigningthedatastOragearchitecturS\nimportantactivityinsystemdesign.Thereare\n0\ntWOmaintypesOfdataStOrageformats:fi|esanddatabases.FilesareelectronicOfdatathathave\nbeenoptimizedtOperformaparticulartransaction.Therearesevera|typesOffilesthatdifferin\nthewaytheyareusedtOsuportanapplication.（71）StOreCOreinformationthatisimportanttO\nthebusinessand\norespecifically，tOtheapplicationsuchasorderinformationorcustomer\n》2）containstaticvalues，suchasalistOfvalidcodesorthenames\nmailinginformatio\nofcities·TypicaIIy•thelistisusedforvalidation.AdatabaseisacollectionOfgroupingsof\ninformatlom\"atarerelatedtOeachotherinsomeway.TherearemanydifferenttypesOf\ndatabasesthatexistonthemarkettOday.（73）isgiventOthosedatabaseswhicharebasedon\nOlder，sometimesoutdatedtechnologythatisseldomusedtOdevelopnewapplications·\narecollectionsofrecordsthatarerelatedtOeachotherthroughpointerslnrelationaldatabase\n（75）canbeusedinensuringthatvalueslinkingthetablestogetherthroughtheprimaryand\nforeignkeysarevalidandcorrectlysynchronized.\n（71）A.MasterfilesB.L00k-upfi|es\nC.Transactionfiles\n（72）A.MasterfilesB.Look-upfiles\nC.Auditfiles\n2018年下半年系统架构设计师上午试卷第13页\nD.Historyfiles\nD.Historyfiles\n（共37页）",
+  "engine_elapsed": [
+    1.262925
+  ]
+}

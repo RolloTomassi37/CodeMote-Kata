@@ -1,0 +1,81 @@
+{
+  "source_id": "2019-下半年-综合知识-d8dbc3c4da",
+  "page_number": 13,
+  "width": 1786,
+  "height": 2525,
+  "method": "windows_media_ocr",
+  "render_scale": 3.0,
+  "average_confidence": null,
+  "lines": [
+    {
+      "bbox": [
+        [
+          292.0,
+          87.0
+        ],
+        [
+          518.0,
+          87.0
+        ],
+        [
+          518.0,
+          136.0
+        ],
+        [
+          292.0,
+          136.0
+        ]
+      ],
+      "text": "軟考达人",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          292.0,
+          151.0
+        ],
+        [
+          525.0,
+          151.0
+        ],
+        [
+          525.0,
+          169.0
+        ],
+        [
+          292.0,
+          169.0
+        ]
+      ],
+      "text": "ruankaodaren.com",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1217.0,
+          155.0
+        ],
+        [
+          1547.0,
+          155.0
+        ],
+        [
+          1547.0,
+          178.0
+        ],
+        [
+          1217.0,
+          178.0
+        ]
+      ],
+      "text": "軟考达人一高效提分的軟考题庫",
+      "confidence": null
+    }
+  ],
+  "plain_text": "軟考达人\nruankaodaren.com\n軟考达人一高效提分的軟考题庫",
+  "engine_elapsed": [
+    0.280427
+  ]
+}

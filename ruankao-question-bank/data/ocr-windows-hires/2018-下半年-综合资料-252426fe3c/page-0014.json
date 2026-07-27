@@ -1,0 +1,521 @@
+{
+  "source_id": "2018-下半年-综合资料-252426fe3c",
+  "page_number": 14,
+  "width": 1786,
+  "height": 2526,
+  "method": "windows_media_ocr",
+  "render_scale": 3.0,
+  "average_confidence": null,
+  "lines": [
+    {
+      "bbox": [
+        [
+          248.0,
+          87.0
+        ],
+        [
+          518.0,
+          87.0
+        ],
+        [
+          518.0,
+          135.0
+        ],
+        [
+          248.0,
+          135.0
+        ]
+      ],
+      "text": "／軟考达人",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          292.0,
+          150.0
+        ],
+        [
+          525.0,
+          150.0
+        ],
+        [
+          525.0,
+          169.0
+        ],
+        [
+          292.0,
+          169.0
+        ]
+      ],
+      "text": "ruankaodaren.com",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          351.0,
+          239.0
+        ],
+        [
+          453.0,
+          239.0
+        ],
+        [
+          453.0,
+          264.0
+        ],
+        [
+          351.0,
+          264.0
+        ]
+      ],
+      "text": "（73）A.",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          464.0,
+          241.0
+        ],
+        [
+          670.0,
+          241.0
+        ],
+        [
+          670.0,
+          269.0
+        ],
+        [
+          464.0,
+          269.0
+        ]
+      ],
+      "text": "Legacydatabase",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          429.0,
+          310.0
+        ],
+        [
+          807.0,
+          310.0
+        ],
+        [
+          807.0,
+          333.0
+        ],
+        [
+          429.0,
+          333.0
+        ]
+      ],
+      "text": "C.Multidimensionaldatabase",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          351.0,
+          379.0
+        ],
+        [
+          736.0,
+          379.0
+        ],
+        [
+          736.0,
+          404.0
+        ],
+        [
+          351.0,
+          404.0
+        ]
+      ],
+      "text": "（74）A.Hierarchicaldatabase",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          429.0,
+          451.0
+        ],
+        [
+          737.0,
+          451.0
+        ],
+        [
+          737.0,
+          474.0
+        ],
+        [
+          429.0,
+          474.0
+        ]
+      ],
+      "text": "C.Linkedtabledatabase",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          351.0,
+          519.0
+        ],
+        [
+          769.0,
+          519.0
+        ],
+        [
+          769.0,
+          550.0
+        ],
+        [
+          351.0,
+          550.0
+        ]
+      ],
+      "text": "（75）A.identifyingrelationships",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          429.0,
+          591.0
+        ],
+        [
+          707.0,
+          591.0
+        ],
+        [
+          707.0,
+          619.0
+        ],
+        [
+          429.0,
+          619.0
+        ]
+      ],
+      "text": "C.referentialintegrity",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          285.0,
+          657.0
+        ],
+        [
+          614.0,
+          657.0
+        ],
+        [
+          614.0,
+          687.0
+        ],
+        [
+          285.0,
+          687.0
+        ]
+      ],
+      "text": "〖答案〗AcAAc",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          285.0,
+          728.0
+        ],
+        [
+          383.0,
+          728.0
+        ],
+        [
+          383.0,
+          758.0
+        ],
+        [
+          285.0,
+          758.0
+        ]
+      ],
+      "text": "〖解析〗",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          330.0,
+          1299.0
+        ],
+        [
+          476.0,
+          1299.0
+        ],
+        [
+          476.0,
+          1327.0
+        ],
+        [
+          330.0,
+          1327.0
+        ]
+      ],
+      "text": "·/考达人",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1217.0,
+          155.0
+        ],
+        [
+          1547.0,
+          155.0
+        ],
+        [
+          1547.0,
+          177.0
+        ],
+        [
+          1217.0,
+          177.0
+        ]
+      ],
+      "text": "軟考达人一高效提分的軟考题库",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          966.0,
+          241.0
+        ],
+        [
+          1212.0,
+          241.0
+        ],
+        [
+          1212.0,
+          269.0
+        ],
+        [
+          966.0,
+          269.0
+        ]
+      ],
+      "text": "B.Backupdatabase",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          966.0,
+          310.0
+        ],
+        [
+          1264.0,
+          310.0
+        ],
+        [
+          1264.0,
+          338.0
+        ],
+        [
+          966.0,
+          338.0
+        ]
+      ],
+      "text": "D.Workgroupdatabase",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          966.0,
+          381.0
+        ],
+        [
+          1262.0,
+          381.0
+        ],
+        [
+          1262.0,
+          409.0
+        ],
+        [
+          966.0,
+          409.0
+        ]
+      ],
+      "text": "B.Workgroupdatabase",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          966.0,
+          451.0
+        ],
+        [
+          1231.0,
+          451.0
+        ],
+        [
+          1231.0,
+          474.0
+        ],
+        [
+          966.0,
+          474.0
+        ]
+      ],
+      "text": "D.Networkdatabase",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          966.0,
+          522.0
+        ],
+        [
+          1171.0,
+          522.0
+        ],
+        [
+          1171.0,
+          545.0
+        ],
+        [
+          966.0,
+          545.0
+        ]
+      ],
+      "text": "B.normalization",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          966.0,
+          591.0
+        ],
+        [
+          1201.0,
+          591.0
+        ],
+        [
+          1201.0,
+          619.0
+        ],
+        [
+          966.0,
+          619.0
+        ]
+      ],
+      "text": "D.StOreprocedure",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1091.0,
+          1097.0
+        ],
+        [
+          1105.0,
+          1097.0
+        ],
+        [
+          1105.0,
+          1111.0
+        ],
+        [
+          1091.0,
+          1111.0
+        ]
+      ],
+      "text": "0",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          666.0,
+          1132.0
+        ],
+        [
+          1529.0,
+          1132.0
+        ],
+        [
+          1529.0,
+          1227.0
+        ],
+        [
+          666.0,
+          1227.0
+        ]
+      ],
+      "text": "大软考题库-微信搜一搜",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          457.0,
+          2343.0
+        ],
+        [
+          1148.0,
+          2343.0
+        ],
+        [
+          1148.0,
+          2372.0
+        ],
+        [
+          457.0,
+          2372.0
+        ]
+      ],
+      "text": "2018年下半年系统架构设计师上午试卷第14页",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1184.0,
+          2343.0
+        ],
+        [
+          1314.0,
+          2343.0
+        ],
+        [
+          1314.0,
+          2372.0
+        ],
+        [
+          1184.0,
+          2372.0
+        ]
+      ],
+      "text": "（共37页）",
+      "confidence": null
+    }
+  ],
+  "plain_text": "／軟考达人\nruankaodaren.com\n（73）A.\nLegacydatabase\nC.Multidimensionaldatabase\n（74）A.Hierarchicaldatabase\nC.Linkedtabledatabase\n（75）A.identifyingrelationships\nC.referentialintegrity\n〖答案〗AcAAc\n〖解析〗\n·/考达人\n軟考达人一高效提分的軟考题库\nB.Backupdatabase\nD.Workgroupdatabase\nB.Workgroupdatabase\nD.Networkdatabase\nB.normalization\nD.StOreprocedure\n0\n大软考题库-微信搜一搜\n2018年下半年系统架构设计师上午试卷第14页\n（共37页）",
+  "engine_elapsed": [
+    0.541023
+  ]
+}

@@ -1,0 +1,1335 @@
+{
+  "source_id": "2023-下半年-待分类-5692c38412",
+  "page_number": 21,
+  "width": 1786,
+  "height": 2526,
+  "method": "windows_media_ocr",
+  "render_scale": 3.0,
+  "average_confidence": null,
+  "lines": [
+    {
+      "bbox": [
+        [
+          750.0,
+          56.0
+        ],
+        [
+          1035.0,
+          56.0
+        ],
+        [
+          1035.0,
+          79.0
+        ],
+        [
+          750.0,
+          79.0
+        ]
+      ],
+      "text": "淘宝搜索：文老师软考教育",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          678.0,
+          85.0
+        ],
+        [
+          1109.0,
+          85.0
+        ],
+        [
+          1109.0,
+          107.0
+        ],
+        [
+          678.0,
+          107.0
+        ]
+      ],
+      "text": "浏览器输入网址：wenlaoshi.taobao.com",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          110.0,
+          127.0
+        ],
+        [
+          440.0,
+          127.0
+        ],
+        [
+          440.0,
+          160.0
+        ],
+        [
+          110.0,
+          160.0
+        ]
+      ],
+      "text": "为：6+7+9+6+7=35分",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          184.0,
+          197.0
+        ],
+        [
+          1653.0,
+          197.0
+        ],
+        [
+          1653.0,
+          230.0
+        ],
+        [
+          184.0,
+          230.0
+        ]
+      ],
+      "text": "因此最终的录用定岗方案为：A为日语翻译（7分），B为英语翻译（7分），为俄语翻译（8分），",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          109.0,
+          267.0
+        ],
+        [
+          1400.0,
+          267.0
+        ],
+        [
+          1400.0,
+          300.0
+        ],
+        [
+          109.0,
+          300.0
+        ]
+      ],
+      "text": "D为英语翻译（8分），E为德语翻译（7分），总分最大为37分。答案选择c选项。",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          181.0,
+          407.0
+        ],
+        [
+          569.0,
+          407.0
+        ],
+        [
+          569.0,
+          441.0
+        ],
+        [
+          181.0,
+          441.0
+        ]
+      ],
+      "text": "2023年11月第71一75题",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          180.0,
+          481.0
+        ],
+        [
+          1667.0,
+          481.0
+        ],
+        [
+          1667.0,
+          512.0
+        ],
+        [
+          180.0,
+          512.0
+        ]
+      ],
+      "text": "HierarchicaIarchitecturaldesignorganizesasystemintOahierarchicalStrUCtUre,",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          108.0,
+          551.0
+        ],
+        [
+          1676.0,
+          551.0
+        ],
+        [
+          1676.0,
+          582.0
+        ],
+        [
+          108.0,
+          582.0
+        ]
+      ],
+      "text": "whereeachlayerprovidesservicestothelayeraboveandactsasaclienttothelayer",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          109.0,
+          622.0
+        ],
+        [
+          268.0,
+          622.0
+        ],
+        [
+          268.0,
+          648.0
+        ],
+        [
+          109.0,
+          648.0
+        ]
+      ],
+      "text": "below.ln",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          376.0,
+          622.0
+        ],
+        [
+          1375.0,
+          622.0
+        ],
+        [
+          1375.0,
+          653.0
+        ],
+        [
+          376.0,
+          653.0
+        ]
+      ],
+      "text": "hierarchicalsystems，internallayerinterfacesareonly",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1484.0,
+          622.0
+        ],
+        [
+          1676.0,
+          622.0
+        ],
+        [
+          1676.0,
+          653.0
+        ],
+        [
+          1484.0,
+          653.0
+        ]
+      ],
+      "text": "tOadjacent",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          111.0,
+          692.0
+        ],
+        [
+          1676.0,
+          692.0
+        ],
+        [
+          1676.0,
+          723.0
+        ],
+        [
+          111.0,
+          723.0
+        ]
+      ],
+      "text": "layersexceptforsomecarefullyselectedoutputfunctions.Connectorsaredefinedby",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          109.0,
+          762.0
+        ],
+        [
+          1133.0,
+          762.0
+        ],
+        [
+          1133.0,
+          793.0
+        ],
+        [
+          109.0,
+          793.0
+        ]
+      ],
+      "text": "protocolsdictatinghOWlayersinteract，withtopological",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1248.0,
+          762.0
+        ],
+        [
+          1677.0,
+          762.0
+        ],
+        [
+          1677.0,
+          793.0
+        ],
+        [
+          1248.0,
+          793.0
+        ]
+      ],
+      "text": "includingconstraintson",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          112.0,
+          832.0
+        ],
+        [
+          1677.0,
+          832.0
+        ],
+        [
+          1677.0,
+          863.0
+        ],
+        [
+          112.0,
+          863.0
+        ]
+      ],
+      "text": "interactionsbetweenadjacentlayers.SinceeachlayeraffectsatmosttWOlayers,and",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          109.0,
+          902.0
+        ],
+        [
+          1678.0,
+          902.0
+        ],
+        [
+          1678.0,
+          933.0
+        ],
+        [
+          109.0,
+          933.0
+        ]
+      ],
+      "text": "aslongasidenticalinterfacesareprovidedtOadjacentlayers,thetransmissiblesystem¯",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          111.0,
+          973.0
+        ],
+        [
+          195.0,
+          973.0
+        ],
+        [
+          195.0,
+          999.0
+        ],
+        [
+          111.0,
+          999.0
+        ]
+      ],
+      "text": "level",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          307.0,
+          973.0
+        ],
+        [
+          1677.0,
+          973.0
+        ],
+        [
+          1677.0,
+          1004.0
+        ],
+        [
+          307.0,
+          1004.0
+        ]
+      ],
+      "text": "permitseachlayertObeimplementeddifferently,whilealsoofferingstrong",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          111.0,
+          1043.0
+        ],
+        [
+          1482.0,
+          1043.0
+        ],
+        [
+          1482.0,
+          1074.0
+        ],
+        [
+          111.0,
+          1074.0
+        ]
+      ],
+      "text": "supportforsoftwarereuse.Componentsinahierarchicalarchitectureare",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1609.0,
+          1044.0
+        ],
+        [
+          1676.0,
+          1044.0
+        ],
+        [
+          1676.0,
+          1069.0
+        ],
+        [
+          1609.0,
+          1069.0
+        ]
+      ],
+      "text": "intO",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          111.0,
+          1113.0
+        ],
+        [
+          1677.0,
+          1113.0
+        ],
+        [
+          1677.0,
+          1144.0
+        ],
+        [
+          111.0,
+          1144.0
+        ]
+      ],
+      "text": "severallayers,eachrepresentingafunctionalaspectoftheapplicationwithitsown",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          111.0,
+          1183.0
+        ],
+        [
+          727.0,
+          1183.0
+        ],
+        [
+          727.0,
+          1214.0
+        ],
+        [
+          111.0,
+          1214.0
+        ]
+      ],
+      "text": "specificroleandresponsibilities.",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          180.0,
+          1254.0
+        ],
+        [
+          205.0,
+          1254.0
+        ],
+        [
+          205.0,
+          1279.0
+        ],
+        [
+          180.0,
+          1279.0
+        ]
+      ],
+      "text": "A.",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          180.0,
+          1325.0
+        ],
+        [
+          205.0,
+          1325.0
+        ],
+        [
+          205.0,
+          1350.0
+        ],
+        [
+          180.0,
+          1350.0
+        ]
+      ],
+      "text": "A.",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          180.0,
+          1395.0
+        ],
+        [
+          205.0,
+          1395.0
+        ],
+        [
+          205.0,
+          1420.0
+        ],
+        [
+          180.0,
+          1420.0
+        ]
+      ],
+      "text": "A.",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          180.0,
+          1465.0
+        ],
+        [
+          205.0,
+          1465.0
+        ],
+        [
+          205.0,
+          1490.0
+        ],
+        [
+          180.0,
+          1490.0
+        ]
+      ],
+      "text": "A.",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          235.0,
+          1253.0
+        ],
+        [
+          285.0,
+          1253.0
+        ],
+        [
+          285.0,
+          1279.0
+        ],
+        [
+          235.0,
+          1279.0
+        ]
+      ],
+      "text": "all",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          360.0,
+          1254.0
+        ],
+        [
+          484.0,
+          1254.0
+        ],
+        [
+          484.0,
+          1279.0
+        ],
+        [
+          360.0,
+          1279.0
+        ]
+      ],
+      "text": "B.some",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          613.0,
+          1254.0
+        ],
+        [
+          701.0,
+          1254.0
+        ],
+        [
+          701.0,
+          1279.0
+        ],
+        [
+          613.0,
+          1279.0
+        ]
+      ],
+      "text": "C.no",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          235.0,
+          1324.0
+        ],
+        [
+          341.0,
+          1324.0
+        ],
+        [
+          341.0,
+          1350.0
+        ],
+        [
+          235.0,
+          1350.0
+        ]
+      ],
+      "text": "hidden",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          236.0,
+          1394.0
+        ],
+        [
+          448.0,
+          1394.0
+        ],
+        [
+          448.0,
+          1420.0
+        ],
+        [
+          236.0,
+          1420.0
+        ]
+      ],
+      "text": "freedomsB.",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          236.0,
+          1464.0
+        ],
+        [
+          448.0,
+          1464.0
+        ],
+        [
+          448.0,
+          1495.0
+        ],
+        [
+          236.0,
+          1495.0
+        ]
+      ],
+      "text": "complexityB.",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          234.0,
+          1535.0
+        ],
+        [
+          341.0,
+          1535.0
+        ],
+        [
+          341.0,
+          1566.0
+        ],
+        [
+          234.0,
+          1566.0
+        ]
+      ],
+      "text": "merged",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          423.0,
+          1536.0
+        ],
+        [
+          448.0,
+          1536.0
+        ],
+        [
+          448.0,
+          1561.0
+        ],
+        [
+          423.0,
+          1561.0
+        ]
+      ],
+      "text": "B.",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          478.0,
+          1324.0
+        ],
+        [
+          655.0,
+          1324.0
+        ],
+        [
+          655.0,
+          1350.0
+        ],
+        [
+          478.0,
+          1350.0
+        ]
+      ],
+      "text": "accessible",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          479.0,
+          1402.0
+        ],
+        [
+          655.0,
+          1402.0
+        ],
+        [
+          655.0,
+          1425.0
+        ],
+        [
+          479.0,
+          1425.0
+        ]
+      ],
+      "text": "expanslons",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          478.0,
+          1464.0
+        ],
+        [
+          674.0,
+          1464.0
+        ],
+        [
+          674.0,
+          1490.0
+        ],
+        [
+          478.0,
+          1490.0
+        ]
+      ],
+      "text": "abstraction",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          478.0,
+          1535.0
+        ],
+        [
+          674.0,
+          1535.0
+        ],
+        [
+          674.0,
+          1566.0
+        ],
+        [
+          478.0,
+          1566.0
+        ]
+      ],
+      "text": "partitioned",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          739.0,
+          1325.0
+        ],
+        [
+          763.0,
+          1325.0
+        ],
+        [
+          763.0,
+          1350.0
+        ],
+        [
+          739.0,
+          1350.0
+        ]
+      ],
+      "text": "C.",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          739.0,
+          1465.0
+        ],
+        [
+          763.0,
+          1465.0
+        ],
+        [
+          763.0,
+          1490.0
+        ],
+        [
+          739.0,
+          1490.0
+        ]
+      ],
+      "text": "C.",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          801.0,
+          1254.0
+        ],
+        [
+          925.0,
+          1254.0
+        ],
+        [
+          925.0,
+          1279.0
+        ],
+        [
+          801.0,
+          1279.0
+        ]
+      ],
+      "text": "D.most",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          793.0,
+          1324.0
+        ],
+        [
+          916.0,
+          1324.0
+        ],
+        [
+          916.0,
+          1350.0
+        ],
+        [
+          793.0,
+          1350.0
+        ]
+      ],
+      "text": "visible",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          991.0,
+          1325.0
+        ],
+        [
+          1015.0,
+          1325.0
+        ],
+        [
+          1015.0,
+          1350.0
+        ],
+        [
+          991.0,
+          1350.0
+        ]
+      ],
+      "text": "D.",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          794.0,
+          1395.0
+        ],
+        [
+          988.0,
+          1395.0
+        ],
+        [
+          988.0,
+          1420.0
+        ],
+        [
+          794.0,
+          1420.0
+        ]
+      ],
+      "text": "constraints",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1047.0,
+          1324.0
+        ],
+        [
+          1259.0,
+          1324.0
+        ],
+        [
+          1259.0,
+          1350.0
+        ],
+        [
+          1047.0,
+          1350.0
+        ]
+      ],
+      "text": "transferable",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1054.0,
+          1394.0
+        ],
+        [
+          1339.0,
+          1394.0
+        ],
+        [
+          1339.0,
+          1420.0
+        ],
+        [
+          1054.0,
+          1420.0
+        ]
+      ],
+      "text": "D.flexibilities",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          796.0,
+          1464.0
+        ],
+        [
+          1286.0,
+          1464.0
+        ],
+        [
+          1286.0,
+          1495.0
+        ],
+        [
+          796.0,
+          1495.0
+        ]
+      ],
+      "text": "implementationD.dependency",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          794.0,
+          1535.0
+        ],
+        [
+          971.0,
+          1535.0
+        ],
+        [
+          971.0,
+          1566.0
+        ],
+        [
+          794.0,
+          1566.0
+        ]
+      ],
+      "text": "duplicated",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1054.0,
+          1535.0
+        ],
+        [
+          1269.0,
+          1535.0
+        ],
+        [
+          1269.0,
+          1561.0
+        ],
+        [
+          1054.0,
+          1561.0
+        ]
+      ],
+      "text": "D.mimmized",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          181.0,
+          1601.0
+        ],
+        [
+          449.0,
+          1601.0
+        ],
+        [
+          449.0,
+          1634.0
+        ],
+        [
+          181.0,
+          1634.0
+        ]
+      ],
+      "text": "答案：BCCBB",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          181.0,
+          1671.0
+        ],
+        [
+          1673.0,
+          1671.0
+        ],
+        [
+          1673.0,
+          1705.0
+        ],
+        [
+          181.0,
+          1705.0
+        ]
+      ],
+      "text": "解析：层次式体系结构设计是将系统组成一个层次结构，每一层为上层服务，并作为下层客户。",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          109.0,
+          1741.0
+        ],
+        [
+          1691.0,
+          1741.0
+        ],
+        [
+          1691.0,
+          1775.0
+        ],
+        [
+          109.0,
+          1775.0
+        ]
+      ],
+      "text": "在（一些some)层次系统中，除了一些精心挑选的输出函数外，内部的层接口只对相邻的层（可见show)。",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          109.0,
+          1812.0
+        ],
+        [
+          1674.0,
+          1812.0
+        ],
+        [
+          1674.0,
+          1846.0
+        ],
+        [
+          109.0,
+          1846.0
+        ]
+      ],
+      "text": "连接件通过决定层间如何交互的协议来定义，拓扑约束包括对相邻层间交互的（约束limiting)。由",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          110.0,
+          1882.0
+        ],
+        [
+          1676.0,
+          1882.0
+        ],
+        [
+          1676.0,
+          1916.0
+        ],
+        [
+          110.0,
+          1916.0
+        ]
+      ],
+      "text": "于每一层最多只影响两层，同时只要给相邻层提供相同的接口，可传递的系统级（抽象abstrate)允",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          109.0,
+          1952.0
+        ],
+        [
+          1677.0,
+          1952.0
+        ],
+        [
+          1677.0,
+          1986.0
+        ],
+        [
+          109.0,
+          1986.0
+        ]
+      ],
+      "text": "许每层用不同的方法实现，同样为软件重用提供了强大的支持。在分层次体系结构中的组件被（划分",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          109.0,
+          2022.0
+        ],
+        [
+          1381.0,
+          2022.0
+        ],
+        [
+          1381.0,
+          2057.0
+        ],
+        [
+          109.0,
+          2057.0
+        ]
+      ],
+      "text": "partition)成几个层，每个层代表应用的一个功能，都有自己特定的角色和职能。",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          113.0,
+          2149.0
+        ],
+        [
+          236.0,
+          2149.0
+        ],
+        [
+          236.0,
+          2210.0
+        ],
+        [
+          113.0,
+          2210.0
+        ]
+      ],
+      "text": "案例",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          181.0,
+          2305.0
+        ],
+        [
+          751.0,
+          2305.0
+        ],
+        [
+          751.0,
+          2340.0
+        ],
+        [
+          181.0,
+          2340.0
+        ]
+      ],
+      "text": "试题一（文老师考前押题中的题目）：",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          181.0,
+          2376.0
+        ],
+        [
+          913.0,
+          2376.0
+        ],
+        [
+          913.0,
+          2409.0
+        ],
+        [
+          181.0,
+          2409.0
+        ]
+      ],
+      "text": "某网作为某电视台在互联网上的大型门户入口，",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          958.0,
+          2376.0
+        ],
+        [
+          1677.0,
+          2376.0
+        ],
+        [
+          1677.0,
+          2410.0
+        ],
+        [
+          958.0,
+          2410.0
+        ]
+      ],
+      "text": "某一年成为某奥运会中国大陆地区的特权转播",
+      "confidence": null
+    }
+  ],
+  "plain_text": "淘宝搜索：文老师软考教育\n浏览器输入网址：wenlaoshi.taobao.com\n为：6+7+9+6+7=35分\n因此最终的录用定岗方案为：A为日语翻译（7分），B为英语翻译（7分），为俄语翻译（8分），\nD为英语翻译（8分），E为德语翻译（7分），总分最大为37分。答案选择c选项。\n2023年11月第71一75题\nHierarchicaIarchitecturaldesignorganizesasystemintOahierarchicalStrUCtUre,\nwhereeachlayerprovidesservicestothelayeraboveandactsasaclienttothelayer\nbelow.ln\nhierarchicalsystems，internallayerinterfacesareonly\ntOadjacent\nlayersexceptforsomecarefullyselectedoutputfunctions.Connectorsaredefinedby\nprotocolsdictatinghOWlayersinteract，withtopological\nincludingconstraintson\ninteractionsbetweenadjacentlayers.SinceeachlayeraffectsatmosttWOlayers,and\naslongasidenticalinterfacesareprovidedtOadjacentlayers,thetransmissiblesystem¯\nlevel\npermitseachlayertObeimplementeddifferently,whilealsoofferingstrong\nsupportforsoftwarereuse.Componentsinahierarchicalarchitectureare\nintO\nseverallayers,eachrepresentingafunctionalaspectoftheapplicationwithitsown\nspecificroleandresponsibilities.\nA.\nA.\nA.\nA.\nall\nB.some\nC.no\nhidden\nfreedomsB.\ncomplexityB.\nmerged\nB.\naccessible\nexpanslons\nabstraction\npartitioned\nC.\nC.\nD.most\nvisible\nD.\nconstraints\ntransferable\nD.flexibilities\nimplementationD.dependency\nduplicated\nD.mimmized\n答案：BCCBB\n解析：层次式体系结构设计是将系统组成一个层次结构，每一层为上层服务，并作为下层客户。\n在（一些some)层次系统中，除了一些精心挑选的输出函数外，内部的层接口只对相邻的层（可见show)。\n连接件通过决定层间如何交互的协议来定义，拓扑约束包括对相邻层间交互的（约束limiting)。由\n于每一层最多只影响两层，同时只要给相邻层提供相同的接口，可传递的系统级（抽象abstrate)允\n许每层用不同的方法实现，同样为软件重用提供了强大的支持。在分层次体系结构中的组件被（划分\npartition)成几个层，每个层代表应用的一个功能，都有自己特定的角色和职能。\n案例\n试题一（文老师考前押题中的题目）：\n某网作为某电视台在互联网上的大型门户入口，\n某一年成为某奥运会中国大陆地区的特权转播",
+  "engine_elapsed": [
+    1.058208
+  ]
+}

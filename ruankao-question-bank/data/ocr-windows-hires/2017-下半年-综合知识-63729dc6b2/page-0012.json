@@ -1,0 +1,1225 @@
+{
+  "source_id": "2017-下半年-综合知识-63729dc6b2",
+  "page_number": 12,
+  "width": 1786,
+  "height": 2526,
+  "method": "windows_media_ocr",
+  "render_scale": 3.0,
+  "average_confidence": null,
+  "lines": [
+    {
+      "bbox": [
+        [
+          248.0,
+          87.0
+        ],
+        [
+          518.0,
+          87.0
+        ],
+        [
+          518.0,
+          135.0
+        ],
+        [
+          248.0,
+          135.0
+        ]
+      ],
+      "text": "／軟考达人",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          292.0,
+          150.0
+        ],
+        [
+          525.0,
+          150.0
+        ],
+        [
+          525.0,
+          169.0
+        ],
+        [
+          292.0,
+          169.0
+        ]
+      ],
+      "text": "ruankaodaren.com",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          336.0,
+          236.0
+        ],
+        [
+          522.0,
+          236.0
+        ],
+        [
+          522.0,
+          268.0
+        ],
+        [
+          336.0,
+          268.0
+        ]
+      ],
+      "text": "（67）A．“用友”",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          382.0,
+          307.0
+        ],
+        [
+          517.0,
+          307.0
+        ],
+        [
+          517.0,
+          336.0
+        ],
+        [
+          382.0,
+          336.0
+        ]
+      ],
+      "text": "c.“用有”",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1217.0,
+          155.0
+        ],
+        [
+          1547.0,
+          155.0
+        ],
+        [
+          1547.0,
+          177.0
+        ],
+        [
+          1217.0,
+          177.0
+        ]
+      ],
+      "text": "軟考达人一高效提分的軟考题库",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          966.0,
+          236.0
+        ],
+        [
+          1303.0,
+          236.0
+        ],
+        [
+          1303.0,
+          266.0
+        ],
+        [
+          966.0,
+          266.0
+        ]
+      ],
+      "text": "B.“用友”与“用有”都",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          966.0,
+          307.0
+        ],
+        [
+          1336.0,
+          307.0
+        ],
+        [
+          1336.0,
+          336.0
+        ],
+        [
+          966.0,
+          336.0
+        ]
+      ],
+      "text": "D.由甲、乙抽签结果确定谁",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          338.0,
+          448.0
+        ],
+        [
+          1515.0,
+          448.0
+        ],
+        [
+          1515.0,
+          479.0
+        ],
+        [
+          338.0,
+          479.0
+        ]
+      ],
+      "text": "．某人持有盗版软件，但不知道该软件是盗版的，该软件的提供者不能证明其提供的",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          273.0,
+          517.0
+        ],
+        [
+          1197.0,
+          517.0
+        ],
+        [
+          1197.0,
+          550.0
+        ],
+        [
+          273.0,
+          550.0
+        ]
+      ],
+      "text": "复制品有合法来源。此情况下，则该软件的、．．旦上．应承担法律责任。",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          336.0,
+          588.0
+        ],
+        [
+          504.0,
+          588.0
+        ],
+        [
+          504.0,
+          619.0
+        ],
+        [
+          336.0,
+          619.0
+        ]
+      ],
+      "text": "（68）A．持有者",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          382.0,
+          658.0
+        ],
+        [
+          498.0,
+          658.0
+        ],
+        [
+          498.0,
+          687.0
+        ],
+        [
+          382.0,
+          687.0
+        ]
+      ],
+      "text": "c，提供者",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          966.0,
+          588.0
+        ],
+        [
+          1239.0,
+          588.0
+        ],
+        [
+          1239.0,
+          617.0
+        ],
+        [
+          966.0,
+          617.0
+        ]
+      ],
+      "text": "B．持有者和提供者均",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          966.0,
+          658.0
+        ],
+        [
+          1272.0,
+          658.0
+        ],
+        [
+          1272.0,
+          687.0
+        ],
+        [
+          966.0,
+          687.0
+        ]
+      ],
+      "text": "D詩有者和提供者均不",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          338.0,
+          799.0
+        ],
+        [
+          1515.0,
+          799.0
+        ],
+        [
+          1515.0,
+          835.0
+        ],
+        [
+          338.0,
+          835.0
+        ]
+      ],
+      "text": "．某工程包括A、B、c、D四个作业，其衔接关系、正常进度下所需禾和所直接费",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          861.0
+        ],
+        [
+          1516.0,
+          861.0
+        ],
+        [
+          1516.0,
+          898.0
+        ],
+        [
+          272.0,
+          898.0
+        ]
+      ],
+      "text": "用、赶工进度下所需的最少天数和每天需要增加的直接费用见下表。该亍程的间接费用为每",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          939.0
+        ],
+        [
+          1515.0,
+          939.0
+        ],
+        [
+          1515.0,
+          971.0
+        ],
+        [
+          272.0,
+          971.0
+        ]
+      ],
+      "text": "天5万元。据此，可以估算出完成该工程最少需要费用一〔〗力以此低费用完成该工",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          1009.0
+        ],
+        [
+          503.0,
+          1009.0
+        ],
+        [
+          503.0,
+          1038.0
+        ],
+        [
+          272.0,
+          1038.0
+        ]
+      ],
+      "text": "程需要（70）天。",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          461.0,
+          1090.0
+        ],
+        [
+          578.0,
+          1090.0
+        ],
+        [
+          578.0,
+          1121.0
+        ],
+        [
+          461.0,
+          1121.0
+        ]
+      ],
+      "text": "紧前作业",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          294.0,
+          1125.0
+        ],
+        [
+          343.0,
+          1125.0
+        ],
+        [
+          343.0,
+          1156.0
+        ],
+        [
+          294.0,
+          1156.0
+        ]
+      ],
+      "text": "笮业",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          336.0,
+          1410.0
+        ],
+        [
+          458.0,
+          1410.0
+        ],
+        [
+          458.0,
+          1438.0
+        ],
+        [
+          336.0,
+          1438.0
+        ]
+      ],
+      "text": "（69）A．106",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          336.0,
+          1480.0
+        ],
+        [
+          426.0,
+          1480.0
+        ],
+        [
+          426.0,
+          1509.0
+        ],
+        [
+          336.0,
+          1509.0
+        ]
+      ],
+      "text": "（70）A．7",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          666.0,
+          1090.0
+        ],
+        [
+          755.0,
+          1090.0
+        ],
+        [
+          755.0,
+          1121.0
+        ],
+        [
+          666.0,
+          1121.0
+        ]
+      ],
+      "text": "常进度",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1020.0,
+          1090.0
+        ],
+        [
+          1109.0,
+          1090.0
+        ],
+        [
+          1109.0,
+          1132.0
+        ],
+        [
+          1020.0,
+          1132.0
+        ]
+      ],
+      "text": "手进度",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          666.0,
+          1151.0
+        ],
+        [
+          1109.0,
+          1151.0
+        ],
+        [
+          1109.0,
+          1204.0
+        ],
+        [
+          666.0,
+          1204.0
+        ]
+      ],
+      "text": "需天共需直接费用，万乖曰少天数",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          638.0,
+          1226.0
+        ],
+        [
+          650.0,
+          1226.0
+        ],
+        [
+          650.0,
+          1247.0
+        ],
+        [
+          638.0,
+          1247.0
+        ]
+      ],
+      "text": "3",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          735.0,
+          1226.0
+        ],
+        [
+          762.0,
+          1226.0
+        ],
+        [
+          762.0,
+          1247.0
+        ],
+        [
+          735.0,
+          1247.0
+        ]
+      ],
+      "text": "10",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          735.0,
+          1263.0
+        ],
+        [
+          762.0,
+          1263.0
+        ],
+        [
+          762.0,
+          1285.0
+        ],
+        [
+          735.0,
+          1285.0
+        ]
+      ],
+      "text": "15",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          735.0,
+          1300.0
+        ],
+        [
+          762.0,
+          1300.0
+        ],
+        [
+          762.0,
+          1322.0
+        ],
+        [
+          735.0,
+          1322.0
+        ]
+      ],
+      "text": "12",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          750.0,
+          1338.0
+        ],
+        [
+          763.0,
+          1338.0
+        ],
+        [
+          763.0,
+          1359.0
+        ],
+        [
+          750.0,
+          1359.0
+        ]
+      ],
+      "text": "8",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          691.0,
+          1412.0
+        ],
+        [
+          728.0,
+          1412.0
+        ],
+        [
+          728.0,
+          1466.0
+        ],
+        [
+          691.0,
+          1466.0
+        ]
+      ],
+      "text": "0",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          731.0,
+          1412.0
+        ],
+        [
+          784.0,
+          1412.0
+        ],
+        [
+          784.0,
+          1433.0
+        ],
+        [
+          731.0,
+          1433.0
+        ]
+      ],
+      "text": "．108",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          992.0,
+          1226.0
+        ],
+        [
+          1002.0,
+          1226.0
+        ],
+        [
+          1002.0,
+          1247.0
+        ],
+        [
+          992.0,
+          1247.0
+        ]
+      ],
+      "text": "1",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          992.0,
+          1263.0
+        ],
+        [
+          1005.0,
+          1263.0
+        ],
+        [
+          1005.0,
+          1285.0
+        ],
+        [
+          992.0,
+          1285.0
+        ]
+      ],
+      "text": "3",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          992.0,
+          1300.0
+        ],
+        [
+          1005.0,
+          1300.0
+        ],
+        [
+          1005.0,
+          1322.0
+        ],
+        [
+          992.0,
+          1322.0
+        ]
+      ],
+      "text": "2",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          992.0,
+          1338.0
+        ],
+        [
+          1005.0,
+          1338.0
+        ],
+        [
+          1005.0,
+          1359.0
+        ],
+        [
+          992.0,
+          1359.0
+        ]
+      ],
+      "text": "2",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1028.0,
+          1412.0
+        ],
+        [
+          1098.0,
+          1412.0
+        ],
+        [
+          1098.0,
+          1433.0
+        ],
+        [
+          1028.0,
+          1433.0
+        ]
+      ],
+      "text": "C．109",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1028.0,
+          1482.0
+        ],
+        [
+          1083.0,
+          1482.0
+        ],
+        [
+          1083.0,
+          1503.0
+        ],
+        [
+          1028.0,
+          1503.0
+        ]
+      ],
+      "text": "C．10",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1169.0,
+          1226.0
+        ],
+        [
+          1181.0,
+          1226.0
+        ],
+        [
+          1181.0,
+          1247.0
+        ],
+        [
+          1169.0,
+          1247.0
+        ]
+      ],
+      "text": "4",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1169.0,
+          1263.0
+        ],
+        [
+          1182.0,
+          1263.0
+        ],
+        [
+          1182.0,
+          1285.0
+        ],
+        [
+          1169.0,
+          1285.0
+        ]
+      ],
+      "text": "2",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1169.0,
+          1301.0
+        ],
+        [
+          1181.0,
+          1301.0
+        ],
+        [
+          1181.0,
+          1322.0
+        ],
+        [
+          1169.0,
+          1322.0
+        ]
+      ],
+      "text": "4",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1169.0,
+          1337.0
+        ],
+        [
+          1182.0,
+          1337.0
+        ],
+        [
+          1182.0,
+          1359.0
+        ],
+        [
+          1169.0,
+          1359.0
+        ]
+      ],
+      "text": "2",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1197.0,
+          1150.0
+        ],
+        [
+          1480.0,
+          1150.0
+        ],
+        [
+          1480.0,
+          1181.0
+        ],
+        [
+          1197.0,
+          1181.0
+        ]
+      ],
+      "text": "天需增加直接费用历",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1344.0,
+          1412.0
+        ],
+        [
+          1415.0,
+          1412.0
+        ],
+        [
+          1415.0,
+          1433.0
+        ],
+        [
+          1344.0,
+          1433.0
+        ]
+      ],
+      "text": "D．115",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1344.0,
+          1482.0
+        ],
+        [
+          1400.0,
+          1482.0
+        ],
+        [
+          1400.0,
+          1503.0
+        ],
+        [
+          1344.0,
+          1503.0
+        ]
+      ],
+      "text": "D．12",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          338.0,
+          1618.0
+        ],
+        [
+          1516.0,
+          1618.0
+        ],
+        [
+          1516.0,
+          1651.0
+        ],
+        [
+          338.0,
+          1651.0
+        ]
+      ],
+      "text": "．ThearchitecturedesignspecifiestheoverallarchitectureandtheplacementOfsoftware",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          1691.0
+        ],
+        [
+          1516.0,
+          1691.0
+        ],
+        [
+          1516.0,
+          1719.0
+        ],
+        [
+          272.0,
+          1719.0
+        ]
+      ],
+      "text": "andhardwarethat山beused.ArchitecturedesignisaverycomplexProcessthatisoftenlefttO",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          1761.0
+        ],
+        [
+          1516.0,
+          1761.0
+        ],
+        [
+          1516.0,
+          1790.0
+        ],
+        [
+          272.0,
+          1790.0
+        ]
+      ],
+      "text": "experiencedarchitecturedesignersandconsultants.ThefirstStepistOrefinethe（71）intOmore",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          1832.0
+        ],
+        [
+          1516.0,
+          1832.0
+        ],
+        [
+          1516.0,
+          1860.0
+        ],
+        [
+          272.0,
+          1860.0
+        ]
+      ],
+      "text": "detailedrequirementsthatarethenemployedt0helpselectthearchitecturet0beusedandthe",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          271.0,
+          1902.0
+        ],
+        [
+          1516.0,
+          1902.0
+        ],
+        [
+          1516.0,
+          1930.0
+        ],
+        [
+          271.0,
+          1930.0
+        ]
+      ],
+      "text": "softwarecomponentstObeplacedoneachdevice，lna（72LonealSOhastOdecidewhethertO",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          1973.0
+        ],
+        [
+          1516.0,
+          1973.0
+        ],
+        [
+          1516.0,
+          2000.0
+        ],
+        [
+          272.0,
+          2000.0
+        ]
+      ],
+      "text": "useatwo-tier,three-tier,orn-tierarchitecture.Thentherequirementsandthearchitecture",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          2043.0
+        ],
+        [
+          1516.0,
+          2043.0
+        ],
+        [
+          1516.0,
+          2071.0
+        ],
+        [
+          272.0,
+          2071.0
+        ]
+      ],
+      "text": "designareusedtOdevelopthehardwareandsoftwarespecification.Therearefourprimary",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          271.0,
+          2113.0
+        ],
+        [
+          1515.0,
+          2113.0
+        ],
+        [
+          1515.0,
+          2141.0
+        ],
+        [
+          271.0,
+          2141.0
+        ]
+      ],
+      "text": "typesOfnonfunctionalrequirementsthatcanbeimportantindesigningthearchitecture.（73）",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          271.0,
+          2183.0
+        ],
+        [
+          1517.0,
+          2183.0
+        ],
+        [
+          1517.0,
+          2211.0
+        ],
+        [
+          271.0,
+          2211.0
+        ]
+      ],
+      "text": "specifytheoperatingenvironment(s)inwhichthesystemmustperformandhOWthosemay",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          2253.0
+        ],
+        [
+          1516.0,
+          2253.0
+        ],
+        [
+          1516.0,
+          2281.0
+        ],
+        [
+          272.0,
+          2281.0
+        ]
+      ],
+      "text": "changeovertime.〖〗focusonthenonfunctionalrequirementsissuessuchasresponse",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          457.0,
+          2343.0
+        ],
+        [
+          1314.0,
+          2343.0
+        ],
+        [
+          1314.0,
+          2372.0
+        ],
+        [
+          457.0,
+          2372.0
+        ]
+      ],
+      "text": "2017年下半年系统架构设计师上午试卷第12页（共13页）",
+      "confidence": null
+    }
+  ],
+  "plain_text": "／軟考达人\nruankaodaren.com\n（67）A．“用友”\nc.“用有”\n軟考达人一高效提分的軟考题库\nB.“用友”与“用有”都\nD.由甲、乙抽签结果确定谁\n．某人持有盗版软件，但不知道该软件是盗版的，该软件的提供者不能证明其提供的\n复制品有合法来源。此情况下，则该软件的、．．旦上．应承担法律责任。\n（68）A．持有者\nc，提供者\nB．持有者和提供者均\nD詩有者和提供者均不\n．某工程包括A、B、c、D四个作业，其衔接关系、正常进度下所需禾和所直接费\n用、赶工进度下所需的最少天数和每天需要增加的直接费用见下表。该亍程的间接费用为每\n天5万元。据此，可以估算出完成该工程最少需要费用一〔〗力以此低费用完成该工\n程需要（70）天。\n紧前作业\n笮业\n（69）A．106\n（70）A．7\n常进度\n手进度\n需天共需直接费用，万乖曰少天数\n3\n10\n15\n12\n8\n0\n．108\n1\n3\n2\n2\nC．109\nC．10\n4\n2\n4\n2\n天需增加直接费用历\nD．115\nD．12\n．ThearchitecturedesignspecifiestheoverallarchitectureandtheplacementOfsoftware\nandhardwarethat山beused.ArchitecturedesignisaverycomplexProcessthatisoftenlefttO\nexperiencedarchitecturedesignersandconsultants.ThefirstStepistOrefinethe（71）intOmore\ndetailedrequirementsthatarethenemployedt0helpselectthearchitecturet0beusedandthe\nsoftwarecomponentstObeplacedoneachdevice，lna（72LonealSOhastOdecidewhethertO\nuseatwo-tier,three-tier,orn-tierarchitecture.Thentherequirementsandthearchitecture\ndesignareusedtOdevelopthehardwareandsoftwarespecification.Therearefourprimary\ntypesOfnonfunctionalrequirementsthatcanbeimportantindesigningthearchitecture.（73）\nspecifytheoperatingenvironment(s)inwhichthesystemmustperformandhOWthosemay\nchangeovertime.〖〗focusonthenonfunctionalrequirementsissuessuchasresponse\n2017年下半年系统架构设计师上午试卷第12页（共13页）",
+  "engine_elapsed": [
+    1.041736
+  ]
+}

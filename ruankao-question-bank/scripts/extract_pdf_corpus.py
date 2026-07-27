@@ -31,6 +31,16 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--all-pdfs", action="store_true", help="Include duplicate/non-canonical PDFs.")
     parser.add_argument("--source-id", action="append", help="Only extract selected source id(s).")
     parser.add_argument("--max-pages", type=int, default=None, help="Limit pages per PDF for sampling.")
+    parser.add_argument(
+        "--render-scale",
+        type=float,
+        default=1.5,
+        help="PDF render scale used before OCR (default: 1.5).",
+    )
+    parser.add_argument(
+        "--ocr-directory",
+        help="Override the OCR output directory name below --output.",
+    )
     return parser.parse_args()
 
 
@@ -169,10 +179,18 @@ async def windows_ocr(png_bytes: bytes) -> list[dict[str, Any]]:
 
 
 def extract_source(
-    record: dict[str, Any], output_root: str, max_pages: int | None, engine_name: str
+    record: dict[str, Any],
+    output_root: str,
+    max_pages: int | None,
+    engine_name: str,
+    render_scale: float,
+    ocr_directory: str | None,
 ) -> dict[str, Any]:
     started = time.time()
-    output_dir = Path(output_root) / ("ocr-windows" if engine_name == "windows" else "ocr") / record["source_id"]
+    engine_directory = ocr_directory or (
+        "ocr-windows" if engine_name == "windows" else "ocr"
+    )
+    output_dir = Path(output_root) / engine_directory / record["source_id"]
     output_dir.mkdir(parents=True, exist_ok=True)
     errors: list[dict[str, Any]] = []
     extracted = 0
@@ -188,7 +206,11 @@ def extract_source(
                 continue
             try:
                 page = doc.load_page(page_index)
-                pix = page.get_pixmap(matrix=fitz.Matrix(1.5, 1.5), alpha=False, colorspace=fitz.csRGB)
+                pix = page.get_pixmap(
+                    matrix=fitz.Matrix(render_scale, render_scale),
+                    alpha=False,
+                    colorspace=fitz.csRGB,
+                )
                 if engine_name == "windows":
                     ocr_started = time.time()
                     lines = asyncio.run(windows_ocr(pix.tobytes("png")))
@@ -215,6 +237,7 @@ def extract_source(
                     "width": pix.width,
                     "height": pix.height,
                     "method": "windows_media_ocr" if engine_name == "windows" else "rapidocr_onnxruntime",
+                    "render_scale": render_scale,
                     "average_confidence": confidence,
                     "lines": lines,
                     "plain_text": "\n".join(x["text"] for x in lines),
@@ -255,7 +278,15 @@ def main() -> int:
     summaries: list[dict[str, Any]] = []
     with ProcessPoolExecutor(max_workers=args.workers) as executor:
         futures = {
-            executor.submit(extract_source, item, str(args.output), args.max_pages, args.engine): item
+            executor.submit(
+                extract_source,
+                item,
+                str(args.output),
+                args.max_pages,
+                args.engine,
+                args.render_scale,
+                args.ocr_directory,
+            ): item
             for item in selected
         }
         for completed, future in enumerate(as_completed(futures), start=1):
@@ -282,6 +313,8 @@ def main() -> int:
     extraction_summary = {
         "source_root": str(args.source),
         "engine": args.engine,
+        "render_scale": args.render_scale,
+        "ocr_directory": args.ocr_directory,
         "selected_sources": len(selected),
         "expected_pages": sum((item["page_count"] or 0) for item in selected),
         "new_pages": sum(item["extracted"] for item in summaries),

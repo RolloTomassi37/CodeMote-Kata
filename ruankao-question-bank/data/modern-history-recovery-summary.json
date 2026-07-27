@@ -1,0 +1,301 @@
+{
+  "generatedOn": "2026-07-21",
+  "scope": "2017-2026 系统架构设计师题库",
+  "summary": {
+    "pdfFiles": 28,
+    "hiresOcrPages": 400,
+    "drafts": 96,
+    "ready": 452,
+    "yearsWithLocalSources": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "yearsWithoutLocalSources": [
+      2026
+    ]
+  },
+  "years": [
+    {
+      "year": 2017,
+      "pdfFiles": 4,
+      "sourceFiles": [
+        "2017年下半年 系统架构设计师 案例分析.pdf",
+        "2017年下半年 系统架构设计师 答案详解.pdf",
+        "2017年下半年 系统架构设计师 综合知识.pdf",
+        "2017年下半年 系统架构设计师 论文.pdf"
+      ],
+      "hiresOcrPages": 61,
+      "hiresOcrSources": [
+        "2017-下半年-综合知识-63729dc6b2",
+        "2017-下半年-综合资料-a983bd6d07"
+      ],
+      "rapidOcrPages": 2,
+      "rapidOcrSources": [
+        "2017-下半年-综合资料-a983bd6d07"
+      ],
+      "legacyWindowsOcrPages": 48,
+      "legacyWindowsOcrSources": [
+        "2017-下半年-综合资料-a983bd6d07"
+      ],
+      "drafts": 10,
+      "ready": 65,
+      "sourceLevel": "官方完整资料",
+      "stage": "文字题已恢复",
+      "action": "继续为依赖原图的题接入本地媒体，并逐题复核解析。"
+    },
+    {
+      "year": 2018,
+      "pdfFiles": 4,
+      "sourceFiles": [
+        "2018年下半年 系统架构设计师 案例分析.pdf",
+        "2018年下半年 系统架构设计师 答案详解.pdf",
+        "2018年下半年 系统架构设计师 综合知识.pdf",
+        "2018年下半年 系统架构设计师 论文.pdf"
+      ],
+      "hiresOcrPages": 49,
+      "hiresOcrSources": [
+        "2018-下半年-综合知识-a3596c7a41",
+        "2018-下半年-综合资料-252426fe3c"
+      ],
+      "rapidOcrPages": 2,
+      "rapidOcrSources": [
+        "2018-下半年-综合资料-252426fe3c"
+      ],
+      "legacyWindowsOcrPages": 37,
+      "legacyWindowsOcrSources": [
+        "2018-下半年-综合资料-252426fe3c"
+      ],
+      "drafts": 7,
+      "ready": 68,
+      "sourceLevel": "官方完整资料",
+      "stage": "文字题已恢复",
+      "action": "继续为依赖原图的题接入本地媒体，并逐题复核解析。"
+    },
+    {
+      "year": 2019,
+      "pdfFiles": 6,
+      "sourceFiles": [
+        "2019年系统架构师考试科目一：综合知识真题+解析.pdf",
+        "2019年系统架构师考试科目一：综合知识真题.pdf",
+        "2019年系统架构师考试科目三：论文真题+解析.pdf",
+        "2019年系统架构师考试科目三：论文真题.pdf",
+        "2019年系统架构师考试科目二：案例分析真题+解析.pdf",
+        "2019年系统架构师考试科目二：案例分析真题.pdf"
+      ],
+      "hiresOcrPages": 35,
+      "hiresOcrSources": [
+        "2019-下半年-综合知识-987c99e194",
+        "2019-下半年-综合知识-d8dbc3c4da"
+      ],
+      "rapidOcrPages": 6,
+      "rapidOcrSources": [
+        "2019-下半年-案例分析-559d4d206a",
+        "2019-下半年-综合知识-987c99e194",
+        "2019-下半年-论文写作-2c183e33ba"
+      ],
+      "legacyWindowsOcrPages": 36,
+      "legacyWindowsOcrSources": [
+        "2019-下半年-案例分析-559d4d206a",
+        "2019-下半年-综合知识-987c99e194",
+        "2019-下半年-论文写作-2c183e33ba"
+      ],
+      "drafts": 9,
+      "ready": 66,
+      "sourceLevel": "官方完整资料",
+      "stage": "文字题已恢复",
+      "action": "补齐图表题媒体，继续用本地解析卷扩充逐题解析。"
+    },
+    {
+      "year": 2020,
+      "pdfFiles": 3,
+      "sourceFiles": [
+        "2020年系统架构师真题（案例分析及答案解析）.pdf",
+        "2020年系统架构师真题（综合知识及答案解析）.pdf",
+        "2020年系统架构师真题（论文+答案解析）.pdf"
+      ],
+      "hiresOcrPages": 21,
+      "hiresOcrSources": [
+        "2020-下半年-综合知识-077e2c6c89"
+      ],
+      "rapidOcrPages": 6,
+      "rapidOcrSources": [
+        "2020-下半年-案例分析-8527569075",
+        "2020-下半年-综合知识-077e2c6c89",
+        "2020-下半年-论文写作-e16f3e000a"
+      ],
+      "legacyWindowsOcrPages": 38,
+      "legacyWindowsOcrSources": [
+        "2020-下半年-案例分析-8527569075",
+        "2020-下半年-综合知识-077e2c6c89",
+        "2020-下半年-论文写作-e16f3e000a"
+      ],
+      "drafts": 4,
+      "ready": 72,
+      "sourceLevel": "官方完整资料",
+      "stage": "文字题已恢复",
+      "action": "补齐图表题媒体，并复核剩余结构不完整题。"
+    },
+    {
+      "year": 2021,
+      "pdfFiles": 1,
+      "sourceFiles": [
+        "2021.11系统架构设计师真题及解析.pdf"
+      ],
+      "hiresOcrPages": 35,
+      "hiresOcrSources": [
+        "2021-下半年-综合资料-38c4e4341e"
+      ],
+      "rapidOcrPages": 2,
+      "rapidOcrSources": [
+        "2021-下半年-综合资料-38c4e4341e"
+      ],
+      "legacyWindowsOcrPages": 35,
+      "legacyWindowsOcrSources": [
+        "2021-下半年-综合资料-38c4e4341e"
+      ],
+      "drafts": 25,
+      "ready": 70,
+      "sourceLevel": "官方完整资料",
+      "stage": "文字题已恢复",
+      "action": "优先复原图表题，并继续清理既有 OCR 草稿。"
+    },
+    {
+      "year": 2022,
+      "pdfFiles": 5,
+      "sourceFiles": [
+        "2022.11系统架构设计师真题及解析.pdf",
+        "2022年系统架构设计师真题-案例分析.pdf",
+        "2022年系统架构设计师真题-答案解析.pdf",
+        "2022年系统架构设计师真题-综合知识.pdf",
+        "2022年系统架构设计师真题-论文写作.pdf"
+      ],
+      "hiresOcrPages": 41,
+      "hiresOcrSources": [
+        "2022-下半年-综合知识-723740d270",
+        "2022-下半年-综合资料-ab4b0d3658"
+      ],
+      "rapidOcrPages": 8,
+      "rapidOcrSources": [
+        "2022-下半年-案例分析-9f1c47ffc7",
+        "2022-下半年-综合知识-723740d270",
+        "2022-下半年-综合资料-ab4b0d3658",
+        "2022-下半年-论文写作-d06a0cdd34"
+      ],
+      "legacyWindowsOcrPages": 53,
+      "legacyWindowsOcrSources": [
+        "2022-下半年-案例分析-9f1c47ffc7",
+        "2022-下半年-综合知识-723740d270",
+        "2022-下半年-综合资料-ab4b0d3658",
+        "2022-下半年-论文写作-d06a0cdd34"
+      ],
+      "drafts": 5,
+      "ready": 70,
+      "sourceLevel": "官方完整资料",
+      "stage": "文字题已恢复",
+      "action": "补齐图表题媒体，并用独立答案解析卷继续增强解析。"
+    },
+    {
+      "year": 2023,
+      "pdfFiles": 1,
+      "sourceFiles": [
+        "2023年11月系统架构设计师真题.pdf"
+      ],
+      "hiresOcrPages": 28,
+      "hiresOcrSources": [
+        "2023-下半年-待分类-5692c38412"
+      ],
+      "rapidOcrPages": 2,
+      "rapidOcrSources": [
+        "2023-下半年-待分类-5692c38412"
+      ],
+      "legacyWindowsOcrPages": 28,
+      "legacyWindowsOcrSources": [
+        "2023-下半年-待分类-5692c38412"
+      ],
+      "drafts": 18,
+      "ready": 17,
+      "sourceLevel": "考后还原题",
+      "stage": "部分已恢复",
+      "action": "保留回忆题标记，补齐缺选项并拆分多空题，不冒充官方原卷。"
+    },
+    {
+      "year": 2024,
+      "pdfFiles": 2,
+      "sourceFiles": [
+        "2024年05月系统架构设计师真题回忆版.pdf",
+        "2024.11系统架构设计师真题回忆.pdf"
+      ],
+      "hiresOcrPages": 64,
+      "hiresOcrSources": [
+        "2024-上半年-综合资料-138d8e46bf",
+        "2024-下半年-综合资料-11f23471ac"
+      ],
+      "rapidOcrPages": 4,
+      "rapidOcrSources": [
+        "2024-上半年-综合资料-138d8e46bf",
+        "2024-下半年-综合资料-11f23471ac"
+      ],
+      "legacyWindowsOcrPages": 64,
+      "legacyWindowsOcrSources": [
+        "2024-上半年-综合资料-138d8e46bf",
+        "2024-下半年-综合资料-11f23471ac"
+      ],
+      "drafts": 0,
+      "ready": 0,
+      "sourceLevel": "考点回忆为主",
+      "stage": "原始题面不完整",
+      "action": "完整题进入回忆题层；只有考点、答案或残缺选项的内容进入知识点层。"
+    },
+    {
+      "year": 2025,
+      "pdfFiles": 2,
+      "sourceFiles": [
+        "202505系统架构设计师真题回忆.pdf",
+        "202511系统架构设计师真题回忆.pdf"
+      ],
+      "hiresOcrPages": 66,
+      "hiresOcrSources": [
+        "2025-上半年-综合资料-77ec12faaf",
+        "2025-下半年-综合资料-d02fb06aaa"
+      ],
+      "rapidOcrPages": 4,
+      "rapidOcrSources": [
+        "2025-上半年-综合资料-77ec12faaf",
+        "2025-下半年-综合资料-d02fb06aaa"
+      ],
+      "legacyWindowsOcrPages": 66,
+      "legacyWindowsOcrSources": [
+        "2025-上半年-综合资料-77ec12faaf",
+        "2025-下半年-综合资料-d02fb06aaa"
+      ],
+      "drafts": 18,
+      "ready": 24,
+      "sourceLevel": "考后回忆题",
+      "stage": "部分已恢复",
+      "action": "优先校订题干和四个选项齐全的题，其余保留在人工复原队列。"
+    },
+    {
+      "year": 2026,
+      "pdfFiles": 0,
+      "sourceFiles": [],
+      "hiresOcrPages": 0,
+      "hiresOcrSources": [],
+      "rapidOcrPages": 0,
+      "rapidOcrSources": [],
+      "legacyWindowsOcrPages": 0,
+      "legacyWindowsOcrSources": [],
+      "drafts": 0,
+      "ready": 0,
+      "sourceLevel": "公开回忆资料",
+      "stage": "待归档到本地",
+      "action": "归档已发现的公开回忆页，核验题干完整度后再进入回忆题层。"
+    }
+  ]
+}

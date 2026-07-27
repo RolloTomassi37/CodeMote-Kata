@@ -1,0 +1,309 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Codemote-kata · Focus Sheet 全量选择题预览</title><style>
+:root {
+  --fs-page: #eef1f4;
+  --fs-surface: #ffffff;
+  --fs-ink: #1d2a35;
+  --fs-muted: #5d6b76;
+  --fs-line: #ced6dd;
+  --fs-primary: #4338ca;
+  --fs-primary-soft: #eef2ff;
+  --fs-teal: #0f766e;
+  --fs-teal-soft: #e4f4f1;
+  --fs-amber: #a84d08;
+  --fs-amber-soft: #fff4d6;
+  --fs-note: #f7f9fa;
+}
+
+* { box-sizing: border-box; }
+
+.card {
+  margin: 0;
+  padding: 20px 12px 32px;
+  color: var(--fs-ink);
+  background: var(--fs-page);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+  text-align: left;
+}
+
+.nightMode {
+  --fs-page: #17191f;
+  --fs-surface: #22252d;
+  --fs-ink: #f3f4f6;
+  --fs-muted: #b8bec9;
+  --fs-line: #454b57;
+  --fs-primary: #a5b4fc;
+  --fs-primary-soft: #30334a;
+  --fs-teal: #6ee7d8;
+  --fs-teal-soft: #243f3d;
+  --fs-amber: #f6bd60;
+  --fs-amber-soft: #493721;
+  --fs-note: #292d36;
+}
+
+.fs-shell { width: 100%; max-width: 760px; margin: 0 auto; }
+
+.fs-card {
+  border: 1px solid var(--fs-line);
+  border-radius: 8px;
+  background: var(--fs-surface);
+  overflow: hidden;
+}
+
+.fs-body,
+.fs-footer { padding: 20px 22px; }
+
+.fs-topbar {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--fs-line);
+  padding: 13px 22px;
+}
+
+.fs-brand {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--fs-primary);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.fs-brand-mark {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  color: var(--fs-surface);
+  background: var(--fs-primary);
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.fs-counter {
+  flex: 0 0 auto;
+  color: var(--fs-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fs-header {
+  border-bottom: 1px solid var(--fs-line);
+  padding: 14px 22px;
+}
+
+.fs-footer { border-top: 1px solid var(--fs-line); }
+
+.fs-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--fs-muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.fs-meta span {
+  border: 1px solid var(--fs-line);
+  border-radius: 6px;
+  padding: 4px 7px;
+}
+
+.fs-meta .fs-recall { color: var(--fs-amber); border-color: var(--fs-amber); }
+.fs-meta .fs-verified { color: var(--fs-teal); border-color: var(--fs-teal); }
+
+.fs-question-type {
+  margin-bottom: 10px;
+  color: var(--fs-primary);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.fs-question {
+  margin: 0 0 18px;
+  color: var(--fs-ink);
+  font-size: 21px;
+  line-height: 1.55;
+}
+
+.fs-options { display: grid; gap: 9px; }
+
+.fs-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border: 1px solid var(--fs-line);
+  border-radius: 6px;
+  padding: 11px;
+  background: var(--fs-note);
+  line-height: 1.5;
+}
+
+.fs-option-key {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--fs-primary);
+  border-radius: 6px;
+  color: var(--fs-primary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.fs-option-text,
+.fs-question,
+.fs-content,
+.fs-section p,
+.fs-section li,
+.fs-source,
+.fs-analysis-meta { overflow-wrap: anywhere; }
+
+.fs-recall-cue {
+  margin: 18px 0 0;
+  border-left: 3px solid var(--fs-amber);
+  padding: 9px 12px;
+  color: var(--fs-ink);
+  background: var(--fs-amber-soft);
+  line-height: 1.55;
+}
+
+.fs-progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--fs-muted);
+  font-size: 12px;
+}
+
+.fs-footer-topic { min-width: 0; overflow-wrap: anywhere; }
+.fs-progress-row progress { width: min(180px, 45%); accent-color: var(--fs-primary); }
+
+.fs-section + .fs-section { margin-top: 22px; }
+
+.fs-section h2 {
+  margin: 0 0 9px;
+  color: var(--fs-ink);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.fs-section h3 { margin: 14px 0 5px; font-size: 14px; line-height: 1.4; }
+.fs-section p { margin: 0; line-height: 1.6; }
+.fs-section ul { margin: 8px 0 0; padding-left: 20px; }
+.fs-section li + li { margin-top: 7px; }
+
+.fs-existing-analysis,
+.fs-codex-analysis,
+.fs-english-notes { padding-left: 12px; }
+.fs-existing-analysis { border-left: 3px solid var(--fs-muted); }
+.fs-codex-analysis { border-left: 3px solid var(--fs-primary); }
+.fs-codex-analysis h2,
+.fs-codex-analysis h3 { color: var(--fs-primary); }
+.fs-english-notes { border-left: 3px solid var(--fs-teal); }
+.fs-english-notes h2,
+.fs-english-notes h3 { color: var(--fs-teal); }
+
+.fs-answer-summary {
+  border: 1px solid var(--fs-teal);
+  border-radius: 6px;
+  padding: 14px;
+  background: var(--fs-teal-soft);
+}
+
+.fs-answer-line { display: flex; align-items: baseline; gap: 10px; }
+.fs-answer-letter {
+  min-width: 28px;
+  color: var(--fs-teal);
+  font-size: 24px;
+  line-height: 1;
+}
+.fs-answer-text { color: var(--fs-ink); font-size: 17px; font-weight: 700; }
+.fs-answer-mnemonic { margin-top: 9px !important; color: var(--fs-muted); }
+.fs-diagram { margin: 0; border: 1px solid var(--fs-line); border-radius: 6px; padding: 10px; }
+.fs-wave-image { display: block; width: 100%; height: auto; }
+.fs-terms { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; }
+.fs-terms li { border: 1px solid var(--fs-teal); border-radius: 6px; padding: 4px 7px; }
+.fs-reference-links a { color: var(--fs-primary); }
+.fs-quality-note {
+  border-left: 3px solid var(--fs-amber);
+  padding: 10px 12px;
+  background: var(--fs-amber-soft);
+}
+.fs-source,
+.fs-analysis-meta { color: var(--fs-muted); font-size: 13px; line-height: 1.5; }
+
+@media (max-width: 560px) {
+  .card { padding: 10px 6px 20px; }
+  .fs-topbar,
+  .fs-header,
+  .fs-body,
+  .fs-footer { padding: 16px; }
+  .fs-topbar { min-height: 54px; }
+  .fs-question { font-size: 19px; }
+  .fs-progress-row { align-items: flex-start; flex-direction: column; }
+  .fs-progress-row progress { width: 100%; }
+}
+</style><style>body{margin:0}.preview-label{max-width:760px;margin:18px auto 8px;padding:0 12px;font:700 13px sans-serif}</style></head><body class="card"><div class="preview-label">Front</div>
+<main class="fs-shell">
+  <article class="fs-card" data-note-id="2025-下半年-综合资料-d02fb06aaa-p0003-q1">
+    <header class="fs-topbar">
+      <div class="fs-brand"><span class="fs-brand-mark" aria-hidden="true">C</span><span>CODEMOTE-KATA</span></div>
+      <div class="fs-counter" aria-label="Card progress">1 / 1003</div>
+    </header>
+    <section class="fs-header">
+      <div class="fs-meta">
+        <span>2025</span>
+        <span>下半年</span>
+        <span>综合知识</span>
+        <span>第 1 题</span>
+        <span class="fs-recall">回忆题</span>
+	        <span class="fs-verified">已校验</span>
+	      </div>
+    </section>
+    <section class="fs-body">
+      <div class="fs-question-type">SINGLE CHOICE · 单项选择</div>
+      <h1 class="fs-question">下列编码方式中，自带同步时钟信号的典型编码是（）。</h1>
+      <div class="fs-options">
+        <div class="fs-option"><span class="fs-option-key">A</span><span class="fs-option-text">归零码</span></div>
+        <div class="fs-option"><span class="fs-option-key">B</span><span class="fs-option-text">不归零码</span></div>
+        <div class="fs-option"><span class="fs-option-key">C</span><span class="fs-option-text">曼彻斯特编码</span></div>
+        <div class="fs-option"><span class="fs-option-key">D</span><span class="fs-option-text">定比码</span></div>
+      </div>
+      <aside class="fs-recall-cue">判断哪种编码在每一个码元内部都安排了可用于恢复时钟的固定跳变。</aside>
+    </section>
+    <footer class="fs-footer"><div class="fs-progress-row"><span class="fs-footer-topic">计算机网络 / 线路编码与自同步</span><progress value="1" max="1003"></progress></div></footer>
+  </article>
+</main>
+<div class="preview-label">Back</div>
+<main class="fs-shell">
+  <article class="fs-card">
+    <header class="fs-topbar">
+      <div class="fs-brand"><span class="fs-brand-mark" aria-hidden="true">C</span><span>CODEMOTE-KATA</span></div>
+      <div class="fs-counter" aria-label="Card progress">1 / 1003</div>
+    </header>
+    <section class="fs-body fs-content">
+      <section class="fs-section fs-answer-summary"><h2>答案摘要</h2><div class="fs-answer-line"><b class="fs-answer-letter">C</b><span class="fs-answer-text">曼彻斯特编码</span></div><p class="fs-answer-mnemonic">码元中点必跳变，接收端可从数据波形中恢复时钟。</p></section>
+      <figure class="fs-section fs-diagram"><img class="fs-wave-image" src="_codemote_manchester.svg" alt="NRZ 与曼彻斯特编码波形对比"></figure>
+      <section class="fs-section fs-existing-analysis"><h2>题库已有解析</h2><p>曼彻斯特编码在每个比特中间都发生电平跳变，接收端可利用该固定跳变恢复时钟，因此具有自同步能力。</p></section>
+      <section class="fs-section"><h2>题库中文知识点</h2><p>曼彻斯特编码用比特中点跳变同时携带数据和时钟信息，优点是同步可靠，代价是所需带宽通常高于 NRZ。</p></section>
+      <section class="fs-section" lang="en"><h2>Existing English Notes</h2><p>Manchester encoding uses a transition in the middle of every bit period, allowing the receiver to recover timing from the signal itself.</p></section>
+      <section class="fs-section fs-codex-analysis"><h2>AI 中文深度解析</h2><section class="fs-deep-section"><h3>易错点</h3><p>不要因为归零码“会归零”就认定它一定能稳定恢复时钟；也不要把“定比码改善跳变密度”与“每比特强制中点跳变”混为一谈。</p></section><section class="fs-deep-section"><h3>延伸知识</h3><p>差分曼彻斯特编码同样在每个比特中点强制跳变，但数据值由比特边界处是否跳变表示。两种曼彻斯特约定可能交换 0/1 对应的跳变方向，真正稳定的判据是“中点必跳变”。</p></section><section class="fs-deep-section"><h3>考点定位</h3><p>本题考查数字基带传输中的线路编码，以及“自同步”与“时钟恢复”的关系。判断关键不是编码名字，而是波形是否能稳定提供码元边界信息。</p></section><section class="fs-deep-section"><h3>解题思路</h3><p>看到“自带同步时钟”时，先找“每个码元都有固定跳变”的编码。四个选项中，最典型的就是曼彻斯特编码。</p></section><section class="fs-deep-section"><h3>逐项判断</h3><ul><li><b>A</b> 归零码会在码元内回到零电平，跳变较多，但并非教材中“把时钟嵌入每个码元”的典型答案。</li><li><b>B</b> 不归零码遇到连续相同比特时可能长时间不跳变，接收时钟容易漂移，不能稳定自同步。</li><li><b>C</b> 曼彻斯特编码把一个比特分成两个半比特，并强制在中点改变电平；该固定跳变可供接收端恢复时钟。</li><li><b>D</b> 定比码通过限制连续相同码元、改善跳变密度来辅助同步，但不等于每个原始比特内部都直接携带固定时钟跳变。</li></ul></section></section>
+      <section class="fs-section fs-english-notes" lang="en"><h2>English Technical Notes</h2><section class="fs-technical-note"><h3>Core mechanism</h3><p>Manchester coding divides each bit cell into two equal half-bit intervals. The signal must change level at the center of the bit cell, so the receiver can derive timing information from the data waveform itself.</p></section><section class="fs-technical-note"><h3>Document-based insight</h3><p>Microchip implementation notes treat the midpoint as a fixed timing event and recommend timer/counter-based generation at half-bit intervals. Clock-source accuracy therefore affects both data rate and waveform duty cycle.</p></section><section class="fs-technical-note"><h3>Engineering trade-off</h3><p>Compared with NRZ, Manchester coding provides stronger timing recovery, but it uses two signal elements per data bit and consumes more signaling bandwidth.</p></section></section>
+      <section class="fs-section" lang="en"><h2>English Terms</h2><ul class="fs-terms"><li>self-clocking</li><li>clock recovery</li><li>mid-bit transition</li><li>bit cell</li><li>half-bit interval</li></ul></section>
+      <section class="fs-section fs-reference-links"><h2>References</h2><ul><li><a href="https://www.microchip.com/en-us/application-notes/an9164" rel="noopener noreferrer">Microchip: AN9164: Manchester Coding Basics</a></li><li><a href="https://ww1.microchip.com/downloads/en/AppNotes/TB3218-Getting-Started-with-CCL-90003218A.pdf" rel="noopener noreferrer">Microchip: TB3218: Getting Started with CCL</a></li><li><a href="https://onlinedocs.microchip.com/oxy/GUID-0CDBB4BA-5972-4F58-98B2-3F0408F3E10B-en-US-1/GUID-910C4B97-3A38-4F04-A78A-DF74EE1A3612.html" rel="noopener noreferrer">Microchip: TB3200: DALI Bus Communication</a></li></ul></section>
+      <section class="fs-section fs-quality-note"><h2>质量说明</h2><p>本题 D 项为“定比码”。差分曼彻斯特不是本题选项，只作为相邻概念辨析。</p></section>
+      <section class="fs-section fs-source"><h2>来源</h2><p>202511系统架构设计师真题回忆.pdf，第 3 页</p></section>
+      <footer class="fs-section fs-analysis-meta">Codex · Focus Sheet v1 · 2026-07-23</footer>
+    </section>
+    <footer class="fs-footer"><div class="fs-progress-row"><span class="fs-footer-topic">计算机网络 / 线路编码与自同步</span><progress value="1" max="1003"></progress></div></footer>
+  </article>
+</main>
+</body></html>

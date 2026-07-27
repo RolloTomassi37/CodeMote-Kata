@@ -1,0 +1,1071 @@
+{
+  "source_id": "2025-上半年-综合资料-77ec12faaf",
+  "page_number": 8,
+  "width": 1786,
+  "height": 2526,
+  "method": "windows_media_ocr",
+  "render_scale": 3.0,
+  "average_confidence": null,
+  "lines": [
+    {
+      "bbox": [
+        [
+          750.0,
+          56.0
+        ],
+        [
+          1035.0,
+          56.0
+        ],
+        [
+          1035.0,
+          79.0
+        ],
+        [
+          750.0,
+          79.0
+        ]
+      ],
+      "text": "淘宝搜索：文老师软考教育",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          678.0,
+          85.0
+        ],
+        [
+          1109.0,
+          85.0
+        ],
+        [
+          1109.0,
+          107.0
+        ],
+        [
+          678.0,
+          107.0
+        ]
+      ],
+      "text": "浏览器输入网址：wenlaoshi.taobao.com",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          132.0,
+          138.0
+        ],
+        [
+          1293.0,
+          138.0
+        ],
+        [
+          1293.0,
+          161.0
+        ],
+        [
+          132.0,
+          161.0
+        ]
+      ],
+      "text": "在数据流图中，题目描述的“数据流可以产生b或c，但不能同时产生”属于互斥选择关系。各选项符号的含义如下：",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          186.0,
+          268.0
+        ],
+        [
+          1161.0,
+          268.0
+        ],
+        [
+          1161.0,
+          291.0
+        ],
+        [
+          186.0,
+          291.0
+        ]
+      ],
+      "text": "通常表示数据流的合并，即多个数据流汇合后共同输入到同一处理过程，与互斥无关。",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          186.0,
+          385.0
+        ],
+        [
+          1161.0,
+          385.0
+        ],
+        [
+          1161.0,
+          408.0
+        ],
+        [
+          186.0,
+          408.0
+        ]
+      ],
+      "text": "在数据流图中无明确标准含义，可能表示重复或连接，但与题目要求的互斥逻辑无关。",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          159.0,
+          425.0
+        ],
+        [
+          258.0,
+          425.0
+        ],
+        [
+          258.0,
+          449.0
+        ],
+        [
+          159.0,
+          449.0
+        ]
+      ],
+      "text": "·C：0",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          186.0,
+          501.0
+        ],
+        [
+          888.0,
+          501.0
+        ],
+        [
+          888.0,
+          525.0
+        ],
+        [
+          186.0,
+          525.0
+        ]
+      ],
+      "text": "代表数据存储〈如文件、数据库），与数据流的逻辑关系无关。",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          186.0,
+          617.0
+        ],
+        [
+          1333.0,
+          617.0
+        ],
+        [
+          1333.0,
+          641.0
+        ],
+        [
+          186.0,
+          641.0
+        ]
+      ],
+      "text": "异或苻号(XOR)，表示互斥选择，即两个选项中只能选择一个，不能同时成立，完全符合题目要求。",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          132.0,
+          671.0
+        ],
+        [
+          215.0,
+          671.0
+        ],
+        [
+          215.0,
+          694.0
+        ],
+        [
+          132.0,
+          694.0
+        ]
+      ],
+      "text": "答案：D",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          146.0,
+          748.0
+        ],
+        [
+          614.0,
+          748.0
+        ],
+        [
+          614.0,
+          770.0
+        ],
+        [
+          146.0,
+          770.0
+        ]
+      ],
+      "text": "（异或符号O正确表示数据流b和c的互斥关系。）",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          109.0,
+          828.0
+        ],
+        [
+          1394.0,
+          828.0
+        ],
+        [
+          1394.0,
+          863.0
+        ],
+        [
+          109.0,
+          863.0
+        ]
+      ],
+      "text": "31．35英文题考质量属性(architect's,meaningless;vocabulary;performance;scenarios)，",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          218.0,
+          916.0
+        ],
+        [
+          300.0,
+          916.0
+        ],
+        [
+          300.0,
+          949.0
+        ],
+        [
+          218.0,
+          949.0
+        ]
+      ],
+      "text": "6：07",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          224.0,
+          1043.0
+        ],
+        [
+          1187.0,
+          1043.0
+        ],
+        [
+          1187.0,
+          1101.0
+        ],
+        [
+          224.0,
+          1101.0
+        ]
+      ],
+      "text": "×people.ece.ubc.ca/matei/EECE4...",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          168.0,
+          1223.0
+        ],
+        [
+          490.0,
+          1223.0
+        ],
+        [
+          490.0,
+          1245.0
+        ],
+        [
+          168.0,
+          1245.0
+        ]
+      ],
+      "text": "43SystemQuaIityAttributes",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          168.0,
+          1273.0
+        ],
+        [
+          1333.0,
+          1273.0
+        ],
+        [
+          1333.0,
+          1286.0
+        ],
+        [
+          168.0,
+          1286.0
+        ]
+      ],
+      "text": "Systemqualityattributeshavebeenofinteresttothe詞什recommunityattsincethe1970s．Thereareav酊忡Ofpubbshedtaxonomies引准fin山on《．酊manyofthemhavetheirOW'》r“e酊0“0",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          168.0,
+          1288.0
+        ],
+        [
+          945.0,
+          1288.0
+        ],
+        [
+          945.0,
+          1301.0
+        ],
+        [
+          168.0,
+          1301.0
+        ]
+      ],
+      "text": "practitionercommunittes.Froman0渊飞perspectrve.therearethreeproblemswithprev•ous0000nsvstemqualityattributes:",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          217.0,
+          1332.0
+        ],
+        [
+          1335.0,
+          1332.0
+        ],
+        [
+          1335.0,
+          1344.0
+        ],
+        [
+          217.0,
+          1344.0
+        ]
+      ],
+      "text": "Thed斷0pro溯0，oranattribute0notoperational-就ismeaninglesstOsaythatasystemwiLlbemo山帕b《e，Every煢emmodifiablewith代5卩ecttOonesetOf山0andnotmodifiable",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          217.0,
+          1349.0
+        ],
+        [
+          514.0,
+          1349.0
+        ],
+        [
+          514.0,
+          1360.0
+        ],
+        [
+          217.0,
+          1360.0
+        ]
+      ],
+      "text": "withrespecttoanother.Theotherattributesare0《ni",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          217.0,
+          1384.0
+        ],
+        [
+          1340.0,
+          1384.0
+        ],
+        [
+          1340.0,
+          1396.0
+        ],
+        [
+          217.0,
+          1396.0
+        ]
+      ],
+      "text": "Afo以0of000巧生on@often0nwhichqui评a卩酊tl《ul酊aspectb到05tO.aemfailureanaspectOfail山anp上酞Ofsecurity.or0《卩0《tOfusabiüty?《three0凿的ucornmunities",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          217.0,
+          1400.0
+        ],
+        [
+          456.0,
+          1400.0
+        ],
+        [
+          456.0,
+          1412.0
+        ],
+        [
+          217.0,
+          1412.0
+        ]
+      ],
+      "text": "、髑u《d0m““50卩05忙mtailure.",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          217.0,
+          1436.0
+        ],
+        [
+          1314.0,
+          1436.0
+        ],
+        [
+          1314.0,
+          1449.0
+        ],
+        [
+          217.0,
+          1449.0
+        ]
+      ],
+      "text": "Ea山attributeCO亇到0hasdeveloped0n3№《a掣The0e00mn匚communityhas•events•a市v貊0atasystem.thesecuritycommunity，•attacks\"arrivingasvstem.，a“bilj",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          217.0,
+          1452.0
+        ],
+        [
+          1222.0,
+          1452.0
+        ],
+        [
+          1222.0,
+          1465.0
+        ],
+        [
+          217.0,
+          1465.0
+        ]
+      ],
+      "text": "匚omm刂00has出№r·aSyStem,andtheu酬communityhas气虻rinput.\"AII0《乜旧虻may茈tuarefertOthesameoccurrence,bl.naredescrtbedusingdtfferentterms-",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          168.0,
+          1489.0
+        ],
+        [
+          1339.0,
+          1489.0
+        ],
+        [
+          1339.0,
+          1502.0
+        ],
+        [
+          168.0,
+          1502.0
+        ]
+      ],
+      "text": "A0地tiontothefirsttwooftheseproblems俪0n0下硭retion引加0n0andoverlappingattribute亡on《e“还》0t0凵@引0attnbute叟创旧00meansot013“》如ngQualityattributes-A飞ou虍onto00",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          168.0,
+          1506.0
+        ],
+        [
+          1180.0,
+          1506.0
+        ],
+        [
+          1180.0,
+          1518.0
+        ],
+        [
+          168.0,
+          1518.0
+        ]
+      ],
+      "text": "third划．ObIem0tOprovide0briefdisculOnOfea匚0attribute-concentratingonitsundertyingconcerns-toillustrate0忙C01跹e卩tsthatare加nd引，忙nt引巧thatattnOu《0仃丁nun．",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          168.0,
+          1549.0
+        ],
+        [
+          493.0,
+          1549.0
+        ],
+        [
+          493.0,
+          1566.0
+        ],
+        [
+          168.0,
+          1566.0
+        ]
+      ],
+      "text": "QUA凵TYATTRIBUTESCENARIOS",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          135.0,
+          1614.0
+        ],
+        [
+          1270.0,
+          1614.0
+        ],
+        [
+          1270.0,
+          1632.0
+        ],
+        [
+          135.0,
+          1632.0
+        ]
+      ],
+      "text": "SystemqualityattributeshavebeenOfinteresttOthesoftwarecommunityatleastsincethe1970S．ThereareavarieOf",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          147.0,
+          1640.0
+        ],
+        [
+          1257.0,
+          1640.0
+        ],
+        [
+          1257.0,
+          1660.0
+        ],
+        [
+          147.0,
+          1660.0
+        ]
+      ],
+      "text": "ublishedtaxonomiesanddefinitions,andmanyOfthemhavetheirownresearchandpractitionercommunities.Fromn",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          134.0,
+          1665.0
+        ],
+        [
+          1094.0,
+          1665.0
+        ],
+        [
+          1094.0,
+          1685.0
+        ],
+        [
+          134.0,
+          1685.0
+        ]
+      ],
+      "text": "architect'serspective,therearethreeproblemswithpreviousdiscussionsOfsystemqualityattributes:",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1418.0,
+          828.0
+        ],
+        [
+          1476.0,
+          828.0
+        ],
+        [
+          1476.0,
+          861.0
+        ],
+        [
+          1418.0,
+          861.0
+        ]
+      ],
+      "text": "5分",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          174.0,
+          1731.0
+        ],
+        [
+          186.0,
+          1731.0
+        ],
+        [
+          186.0,
+          1743.0
+        ],
+        [
+          174.0,
+          1743.0
+        ]
+      ],
+      "text": "0",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          207.0,
+          1731.0
+        ],
+        [
+          1300.0,
+          1731.0
+        ],
+        [
+          1300.0,
+          1750.0
+        ],
+        [
+          207.0,
+          1750.0
+        ]
+      ],
+      "text": "Thedefinitionsprovidedforanattributearenotoperational.ltimeaningless0saythatasystemwillbemodifiable.",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          209.0,
+          1759.0
+        ],
+        [
+          1285.0,
+          1759.0
+        ],
+        [
+          1285.0,
+          1778.0
+        ],
+        [
+          209.0,
+          1778.0
+        ]
+      ],
+      "text": "EverysystemismodifiablewithrespecttOonesetOfchangesandnotmodifiablewithrespecttOanother.Theother",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          208.0,
+          1785.0
+        ],
+        [
+          406.0,
+          1785.0
+        ],
+        [
+          406.0,
+          1801.0
+        ],
+        [
+          208.0,
+          1801.0
+        ]
+      ],
+      "text": "attnbutesaresimilar.",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          207.0,
+          1840.0
+        ],
+        [
+          1329.0,
+          1840.0
+        ],
+        [
+          1329.0,
+          1860.0
+        ],
+        [
+          207.0,
+          1860.0
+        ]
+      ],
+      "text": "AfocusOfdiscussionisoftenonwhichqualityaparticularaspectbelongstO.lsasystemfailureanaspectOfavailability,",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          208.0,
+          1868.0
+        ],
+        [
+          1340.0,
+          1868.0
+        ],
+        [
+          1340.0,
+          1888.0
+        ],
+        [
+          208.0,
+          1888.0
+        ]
+      ],
+      "text": "anaspectOfsecurity,oranaspectOfusability?AIIthreeattributecommunitieswouldclaimownershipOfasystemfailure、",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          209.0,
+          1923.0
+        ],
+        [
+          771.0,
+          1923.0
+        ],
+        [
+          771.0,
+          1943.0
+        ],
+        [
+          209.0,
+          1943.0
+        ]
+      ],
+      "text": "EachattnbutecommunityhasdevelopeditsOWvocabulary.",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          208.0,
+          1951.0
+        ],
+        [
+          1333.0,
+          1951.0
+        ],
+        [
+          1333.0,
+          1971.0
+        ],
+        [
+          208.0,
+          1971.0
+        ]
+      ],
+      "text": "system,thesecuritycommunityhas\"attacks\"arrivingatasystem,theavailabilitycommunityhas\"failures\"Ofasystem,",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          208.0,
+          1976.0
+        ],
+        [
+          1316.0,
+          1976.0
+        ],
+        [
+          1316.0,
+          1996.0
+        ],
+        [
+          208.0,
+          1996.0
+        ]
+      ],
+      "text": "andtheusabilitycommunityhas\"userinput.\"AIIOfthesemayactuallyrefertOthesameoccurrence,butaredescribed",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          209.0,
+          2003.0
+        ],
+        [
+          407.0,
+          2003.0
+        ],
+        [
+          407.0,
+          2021.0
+        ],
+        [
+          209.0,
+          2021.0
+        ]
+      ],
+      "text": "usingdifferentterms.",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          134.0,
+          2056.0
+        ],
+        [
+          1289.0,
+          2056.0
+        ],
+        [
+          1289.0,
+          2076.0
+        ],
+        [
+          134.0,
+          2076.0
+        ]
+      ],
+      "text": "AsolutiontOthefirsttWOOftheseproblems（nonoperationaldefinitionsandoverlappingattributeconcerns)istOusequality",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          134.0,
+          2084.0
+        ],
+        [
+          1328.0,
+          2084.0
+        ],
+        [
+          1328.0,
+          2103.0
+        ],
+        [
+          134.0,
+          2103.0
+        ]
+      ],
+      "text": "attributecenariosSmeansOfcharacterizingqualityattributes.AsolutiontOthethirdproblemiStOprovideabriefdiscussion",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          134.0,
+          2108.0
+        ],
+        [
+          218.0,
+          2108.0
+        ],
+        [
+          218.0,
+          2124.0
+        ],
+        [
+          134.0,
+          2124.0
+        ]
+      ],
+      "text": "ofeacha",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          134.0,
+          2136.0
+        ],
+        [
+          242.0,
+          2136.0
+        ],
+        [
+          242.0,
+          2154.0
+        ],
+        [
+          134.0,
+          2154.0
+        ]
+      ],
+      "text": "community.",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          317.0,
+          2108.0
+        ],
+        [
+          1267.0,
+          2108.0
+        ],
+        [
+          1267.0,
+          2129.0
+        ],
+        [
+          317.0,
+          2129.0
+        ]
+      ],
+      "text": "ncentratingonitSunderlyingconcerns-toillustratetheconceptsthatarefundamentaltOthatattribute",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          109.0,
+          2239.0
+        ],
+        [
+          537.0,
+          2239.0
+        ],
+        [
+          537.0,
+          2272.0
+        ],
+        [
+          109.0,
+          2272.0
+        ]
+      ],
+      "text": "36．用例模型不包含哪种关系？",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          159.0,
+          2306.0
+        ],
+        [
+          472.0,
+          2306.0
+        ],
+        [
+          472.0,
+          2339.0
+        ],
+        [
+          159.0,
+          2339.0
+        ]
+      ],
+      "text": "包含扩展泛化聚合",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          109.0,
+          2373.0
+        ],
+        [
+          720.0,
+          2373.0
+        ],
+        [
+          720.0,
+          2406.0
+        ],
+        [
+          109.0,
+          2406.0
+        ]
+      ],
+      "text": "37．以下哪个开发模式增加风险评估的环节",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          741.0,
+          2375.0
+        ],
+        [
+          801.0,
+          2375.0
+        ],
+        [
+          801.0,
+          2407.0
+        ],
+        [
+          741.0,
+          2407.0
+        ]
+      ],
+      "text": "07",
+      "confidence": null
+    }
+  ],
+  "plain_text": "淘宝搜索：文老师软考教育\n浏览器输入网址：wenlaoshi.taobao.com\n在数据流图中，题目描述的“数据流可以产生b或c，但不能同时产生”属于互斥选择关系。各选项符号的含义如下：\n通常表示数据流的合并，即多个数据流汇合后共同输入到同一处理过程，与互斥无关。\n在数据流图中无明确标准含义，可能表示重复或连接，但与题目要求的互斥逻辑无关。\n·C：0\n代表数据存储〈如文件、数据库），与数据流的逻辑关系无关。\n异或苻号(XOR)，表示互斥选择，即两个选项中只能选择一个，不能同时成立，完全符合题目要求。\n答案：D\n（异或符号O正确表示数据流b和c的互斥关系。）\n31．35英文题考质量属性(architect's,meaningless;vocabulary;performance;scenarios)，\n6：07\n×people.ece.ubc.ca/matei/EECE4...\n43SystemQuaIityAttributes\nSystemqualityattributeshavebeenofinteresttothe詞什recommunityattsincethe1970s．Thereareav酊忡Ofpubbshedtaxonomies引准fin山on《．酊manyofthemhavetheirOW'》r“e酊0“0\npractitionercommunittes.Froman0渊飞perspectrve.therearethreeproblemswithprev•ous0000nsvstemqualityattributes:\nThed斷0pro溯0，oranattribute0notoperational-就ismeaninglesstOsaythatasystemwiLlbemo山帕b《e，Every煢emmodifiablewith代5卩ecttOonesetOf山0andnotmodifiable\nwithrespecttoanother.Theotherattributesare0《ni\nAfo以0of000巧生on@often0nwhichqui评a卩酊tl《ul酊aspectb到05tO.aemfailureanaspectOfail山anp上酞Ofsecurity.or0《卩0《tOfusabiüty?《three0凿的ucornmunities\n、髑u《d0m““50卩05忙mtailure.\nEa山attributeCO亇到0hasdeveloped0n3№《a掣The0e00mn匚communityhas•events•a市v貊0atasystem.thesecuritycommunity，•attacks\"arrivingasvstem.，a“bilj\n匚omm刂00has出№r·aSyStem,andtheu酬communityhas气虻rinput.\"AII0《乜旧虻may茈tuarefertOthesameoccurrence,bl.naredescrtbedusingdtfferentterms-\nA0地tiontothefirsttwooftheseproblems俪0n0下硭retion引加0n0andoverlappingattribute亡on《e“还》0t0凵@引0attnbute叟创旧00meansot013“》如ngQualityattributes-A飞ou虍onto00\nthird划．ObIem0tOprovide0briefdisculOnOfea匚0attribute-concentratingonitsundertyingconcerns-toillustrate0忙C01跹e卩tsthatare加nd引，忙nt引巧thatattnOu《0仃丁nun．\nQUA凵TYATTRIBUTESCENARIOS\nSystemqualityattributeshavebeenOfinteresttOthesoftwarecommunityatleastsincethe1970S．ThereareavarieOf\nublishedtaxonomiesanddefinitions,andmanyOfthemhavetheirownresearchandpractitionercommunities.Fromn\narchitect'serspective,therearethreeproblemswithpreviousdiscussionsOfsystemqualityattributes:\n5分\n0\nThedefinitionsprovidedforanattributearenotoperational.ltimeaningless0saythatasystemwillbemodifiable.\nEverysystemismodifiablewithrespecttOonesetOfchangesandnotmodifiablewithrespecttOanother.Theother\nattnbutesaresimilar.\nAfocusOfdiscussionisoftenonwhichqualityaparticularaspectbelongstO.lsasystemfailureanaspectOfavailability,\nanaspectOfsecurity,oranaspectOfusability?AIIthreeattributecommunitieswouldclaimownershipOfasystemfailure、\nEachattnbutecommunityhasdevelopeditsOWvocabulary.\nsystem,thesecuritycommunityhas\"attacks\"arrivingatasystem,theavailabilitycommunityhas\"failures\"Ofasystem,\nandtheusabilitycommunityhas\"userinput.\"AIIOfthesemayactuallyrefertOthesameoccurrence,butaredescribed\nusingdifferentterms.\nAsolutiontOthefirsttWOOftheseproblems（nonoperationaldefinitionsandoverlappingattributeconcerns)istOusequality\nattributecenariosSmeansOfcharacterizingqualityattributes.AsolutiontOthethirdproblemiStOprovideabriefdiscussion\nofeacha\ncommunity.\nncentratingonitSunderlyingconcerns-toillustratetheconceptsthatarefundamentaltOthatattribute\n36．用例模型不包含哪种关系？\n包含扩展泛化聚合\n37．以下哪个开发模式增加风险评估的环节\n07",
+  "engine_elapsed": [
+    2.540864
+  ]
+}

@@ -1,0 +1,411 @@
+{
+  "source_id": "2017-下半年-综合资料-a983bd6d07",
+  "page_number": 26,
+  "width": 1786,
+  "height": 2526,
+  "method": "windows_media_ocr",
+  "render_scale": 3.0,
+  "average_confidence": null,
+  "lines": [
+    {
+      "bbox": [
+        [
+          248.0,
+          87.0
+        ],
+        [
+          518.0,
+          87.0
+        ],
+        [
+          518.0,
+          135.0
+        ],
+        [
+          248.0,
+          135.0
+        ]
+      ],
+      "text": "／軟考达人",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          292.0,
+          150.0
+        ],
+        [
+          525.0,
+          150.0
+        ],
+        [
+          525.0,
+          169.0
+        ],
+        [
+          292.0,
+          169.0
+        ]
+      ],
+      "text": "ruankaodaren.com",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          273.0,
+          236.0
+        ],
+        [
+          921.0,
+          236.0
+        ],
+        [
+          921.0,
+          266.0
+        ],
+        [
+          273.0,
+          266.0
+        ]
+      ],
+      "text": "Bserver-basedarchitecture（基于服务器的架构）",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          307.0
+        ],
+        [
+          751.0,
+          307.0
+        ],
+        [
+          751.0,
+          336.0
+        ],
+        [
+          272.0,
+          336.0
+        ]
+      ],
+      "text": "Cnetworkarchitecture（网络架构）",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          273.0,
+          377.0
+        ],
+        [
+          974.0,
+          377.0
+        ],
+        [
+          974.0,
+          406.0
+        ],
+        [
+          273.0,
+          406.0
+        ]
+      ],
+      "text": "Dclient-serverarchitecture（客户端-服务器架构）",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          447.0
+        ],
+        [
+          850.0,
+          447.0
+        ],
+        [
+          850.0,
+          480.0
+        ],
+        [
+          272.0,
+          480.0
+        ]
+      ],
+      "text": "73Aoperationalrequirements（操作要求）",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          273.0,
+          517.0
+        ],
+        [
+          739.0,
+          517.0
+        ],
+        [
+          739.0,
+          550.0
+        ],
+        [
+          273.0,
+          550.0
+        ]
+      ],
+      "text": "Bspeedrequirements（速度要求）",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          588.0
+        ],
+        [
+          908.0,
+          588.0
+        ],
+        [
+          908.0,
+          620.0
+        ],
+        [
+          272.0,
+          620.0
+        ]
+      ],
+      "text": "CAccesscontrolrequirements（访问控制要求）",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          273.0,
+          658.0
+        ],
+        [
+          843.0,
+          658.0
+        ],
+        [
+          843.0,
+          690.0
+        ],
+        [
+          273.0,
+          690.0
+        ]
+      ],
+      "text": "Dcustomizationrequirements（用户要求）",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          728.0
+        ],
+        [
+          867.0,
+          728.0
+        ],
+        [
+          867.0,
+          760.0
+        ],
+        [
+          272.0,
+          760.0
+        ]
+      ],
+      "text": "74Aenvironmentrequirements（环境要求）",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          273.0,
+          798.0
+        ],
+        [
+          918.0,
+          798.0
+        ],
+        [
+          918.0,
+          831.0
+        ],
+        [
+          273.0,
+          831.0
+        ]
+      ],
+      "text": "BMaintainabilityrequirements（可维护性要求）",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          869.0
+        ],
+        [
+          828.0,
+          869.0
+        ],
+        [
+          828.0,
+          901.0
+        ],
+        [
+          272.0,
+          901.0
+        ]
+      ],
+      "text": "Cperformancerequirements（性能要求）",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          273.0,
+          939.0
+        ],
+        [
+          871.0,
+          939.0
+        ],
+        [
+          871.0,
+          971.0
+        ],
+        [
+          273.0,
+          971.0
+        ]
+      ],
+      "text": "Dviruscontrolrequirements（病毒控制要求）",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          1009.0
+        ],
+        [
+          778.0,
+          1009.0
+        ],
+        [
+          778.0,
+          1041.0
+        ],
+        [
+          272.0,
+          1041.0
+        ]
+      ],
+      "text": "75Asafetyrequirements（安全要求）",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          273.0,
+          1079.0
+        ],
+        [
+          747.0,
+          1079.0
+        ],
+        [
+          747.0,
+          1112.0
+        ],
+        [
+          273.0,
+          1112.0
+        ]
+      ],
+      "text": "Bsecurityrequirements（安全要求）",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          1149.0
+        ],
+        [
+          946.0,
+          1149.0
+        ],
+        [
+          946.0,
+          1182.0
+        ],
+        [
+          272.0,
+          1182.0
+        ]
+      ],
+      "text": "CDatamanagementrequirements（数据管理要求",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          273.0,
+          1220.0
+        ],
+        [
+          737.0,
+          1220.0
+        ],
+        [
+          737.0,
+          1252.0
+        ],
+        [
+          273.0,
+          1252.0
+        ]
+      ],
+      "text": "Dsystemrequirements（系统要求）",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1217.0,
+          155.0
+        ],
+        [
+          1547.0,
+          155.0
+        ],
+        [
+          1547.0,
+          177.0
+        ],
+        [
+          1217.0,
+          177.0
+        ]
+      ],
+      "text": "軟考达人一高效提分的軟考题库",
+      "confidence": null
+    }
+  ],
+  "plain_text": "／軟考达人\nruankaodaren.com\nBserver-basedarchitecture（基于服务器的架构）\nCnetworkarchitecture（网络架构）\nDclient-serverarchitecture（客户端-服务器架构）\n73Aoperationalrequirements（操作要求）\nBspeedrequirements（速度要求）\nCAccesscontrolrequirements（访问控制要求）\nDcustomizationrequirements（用户要求）\n74Aenvironmentrequirements（环境要求）\nBMaintainabilityrequirements（可维护性要求）\nCperformancerequirements（性能要求）\nDviruscontrolrequirements（病毒控制要求）\n75Asafetyrequirements（安全要求）\nBsecurityrequirements（安全要求）\nCDatamanagementrequirements（数据管理要求\nDsystemrequirements（系统要求）\n軟考达人一高效提分的軟考题库",
+  "engine_elapsed": [
+    0.590481
+  ]
+}

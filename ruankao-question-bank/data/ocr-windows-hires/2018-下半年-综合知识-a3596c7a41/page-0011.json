@@ -1,0 +1,1203 @@
+{
+  "source_id": "2018-下半年-综合知识-a3596c7a41",
+  "page_number": 11,
+  "width": 1786,
+  "height": 2526,
+  "method": "windows_media_ocr",
+  "render_scale": 3.0,
+  "average_confidence": null,
+  "lines": [
+    {
+      "bbox": [
+        [
+          248.0,
+          87.0
+        ],
+        [
+          518.0,
+          87.0
+        ],
+        [
+          518.0,
+          135.0
+        ],
+        [
+          248.0,
+          135.0
+        ]
+      ],
+      "text": "／軟考达人",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          292.0,
+          150.0
+        ],
+        [
+          525.0,
+          150.0
+        ],
+        [
+          525.0,
+          169.0
+        ],
+        [
+          292.0,
+          169.0
+        ]
+      ],
+      "text": "ruankaodaren.com",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          430.0,
+          236.0
+        ],
+        [
+          1091.0,
+          236.0
+        ],
+        [
+          1091.0,
+          266.0
+        ],
+        [
+          430.0,
+          266.0
+        ]
+      ],
+      "text": "B．报关业务系统VI．0的著作权属于CZB物流公司",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1217.0,
+          155.0
+        ],
+        [
+          1547.0,
+          155.0
+        ],
+        [
+          1547.0,
+          177.0
+        ],
+        [
+          1217.0,
+          177.0
+        ]
+      ],
+      "text": "軟考达人一高效提分的軟考题库",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          429.0,
+          306.0
+        ],
+        [
+          1186.0,
+          306.0
+        ],
+        [
+          1186.0,
+          336.0
+        ],
+        [
+          429.0,
+          336.0
+        ]
+      ],
+      "text": "c，报关业务系统VI，0的著作权属于谭某和czB物流公司",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          430.0,
+          377.0
+        ],
+        [
+          1219.0,
+          377.0
+        ],
+        [
+          1219.0,
+          406.0
+        ],
+        [
+          430.0,
+          406.0
+        ]
+      ],
+      "text": "D，报关业务系统VI.O的著作权不属于谭某和czB物流公司",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          338.0,
+          519.0
+        ],
+        [
+          1515.0,
+          519.0
+        ],
+        [
+          1515.0,
+          549.0
+        ],
+        [
+          338.0,
+          549.0
+        ]
+      ],
+      "text": "．某企业准备将四个工人甲、乙、丙、丁分配在A、B、c、D四个岗位。每个工人由于",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          587.0
+        ],
+        [
+          1515.0,
+          587.0
+        ],
+        [
+          1515.0,
+          617.0
+        ],
+        [
+          272.0,
+          617.0
+        ]
+      ],
+      "text": "技术水平不同，在不同岗位上每天完成任务所需的工时见下表。适当安排岗位，可使四个工",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          658.0
+        ],
+        [
+          913.0,
+          658.0
+        ],
+        [
+          913.0,
+          690.0
+        ],
+        [
+          272.0,
+          690.0
+        ]
+      ],
+      "text": "人以最短的总工时．．．邙9上．全部完成每天的任务。",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1192.0,
+          810.0
+        ],
+        [
+          1202.0,
+          810.0
+        ],
+        [
+          1202.0,
+          832.0
+        ],
+        [
+          1192.0,
+          832.0
+        ]
+      ],
+      "text": "3",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1190.0,
+          859.0
+        ],
+        [
+          1202.0,
+          859.0
+        ],
+        [
+          1202.0,
+          880.0
+        ],
+        [
+          1190.0,
+          880.0
+        ]
+      ],
+      "text": "7",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1052.0,
+          904.0
+        ],
+        [
+          1067.0,
+          904.0
+        ],
+        [
+          1067.0,
+          924.0
+        ],
+        [
+          1052.0,
+          924.0
+        ]
+      ],
+      "text": "7",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1052.0,
+          953.0
+        ],
+        [
+          1063.0,
+          953.0
+        ],
+        [
+          1063.0,
+          972.0
+        ],
+        [
+          1052.0,
+          972.0
+        ]
+      ],
+      "text": "5",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          351.0,
+          1058.0
+        ],
+        [
+          456.0,
+          1058.0
+        ],
+        [
+          456.0,
+          1083.0
+        ],
+        [
+          351.0,
+          1083.0
+        ]
+      ],
+      "text": "（69）A.",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          636.0,
+          797.0
+        ],
+        [
+          658.0,
+          797.0
+        ],
+        [
+          658.0,
+          821.0
+        ],
+        [
+          636.0,
+          821.0
+        ]
+      ],
+      "text": "卑",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          635.0,
+          846.0
+        ],
+        [
+          658.0,
+          846.0
+        ],
+        [
+          658.0,
+          867.0
+        ],
+        [
+          635.0,
+          867.0
+        ]
+      ],
+      "text": "乙",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          634.0,
+          892.0
+        ],
+        [
+          658.0,
+          892.0
+        ],
+        [
+          658.0,
+          917.0
+        ],
+        [
+          634.0,
+          917.0
+        ]
+      ],
+      "text": "丙",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          633.0,
+          940.0
+        ],
+        [
+          657.0,
+          940.0
+        ],
+        [
+          657.0,
+          966.0
+        ],
+        [
+          633.0,
+          966.0
+        ]
+      ],
+      "text": "丁",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          481.0,
+          1062.0
+        ],
+        [
+          509.0,
+          1062.0
+        ],
+        [
+          509.0,
+          1083.0
+        ],
+        [
+          481.0,
+          1083.0
+        ]
+      ],
+      "text": "13",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          777.0,
+          802.0
+        ],
+        [
+          792.0,
+          802.0
+        ],
+        [
+          792.0,
+          823.0
+        ],
+        [
+          777.0,
+          823.0
+        ]
+      ],
+      "text": "7",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          777.0,
+          850.0
+        ],
+        [
+          792.0,
+          850.0
+        ],
+        [
+          792.0,
+          871.0
+        ],
+        [
+          777.0,
+          871.0
+        ]
+      ],
+      "text": "9",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          776.0,
+          899.0
+        ],
+        [
+          790.0,
+          899.0
+        ],
+        [
+          790.0,
+          918.0
+        ],
+        [
+          776.0,
+          918.0
+        ]
+      ],
+      "text": "5",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          775.0,
+          945.0
+        ],
+        [
+          790.0,
+          945.0
+        ],
+        [
+          790.0,
+          966.0
+        ],
+        [
+          775.0,
+          966.0
+        ]
+      ],
+      "text": "4",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          777.0,
+          1062.0
+        ],
+        [
+          831.0,
+          1062.0
+        ],
+        [
+          831.0,
+          1083.0
+        ],
+        [
+          777.0,
+          1083.0
+        ]
+      ],
+      "text": "B，14",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          914.0,
+          853.0
+        ],
+        [
+          929.0,
+          853.0
+        ],
+        [
+          929.0,
+          874.0
+        ],
+        [
+          914.0,
+          874.0
+        ]
+      ],
+      "text": "4",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          913.0,
+          902.0
+        ],
+        [
+          929.0,
+          902.0
+        ],
+        [
+          929.0,
+          920.0
+        ],
+        [
+          913.0,
+          920.0
+        ]
+      ],
+      "text": "4",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          338.0,
+          1197.0
+        ],
+        [
+          694.0,
+          1197.0
+        ],
+        [
+          694.0,
+          1228.0
+        ],
+        [
+          338.0,
+          1228.0
+        ]
+      ],
+      "text": "．在如下线性约束条件下：",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          274.0,
+          1266.0
+        ],
+        [
+          503.0,
+          1266.0
+        ],
+        [
+          503.0,
+          1296.0
+        ],
+        [
+          274.0,
+          1296.0
+        ]
+      ],
+      "text": "的极小值为（）。",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          351.0,
+          1338.0
+        ],
+        [
+          533.0,
+          1338.0
+        ],
+        [
+          533.0,
+          1364.0
+        ],
+        [
+          351.0,
+          1364.0
+        ]
+      ],
+      "text": "（70）A，16，5",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          716.0,
+          1200.0
+        ],
+        [
+          1015.0,
+          1200.0
+        ],
+        [
+          1015.0,
+          1230.0
+        ],
+        [
+          716.0,
+          1230.0
+        ]
+      ],
+      "text": "2x+3y<=30；X+2>」0'：",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          776.0,
+          1342.0
+        ],
+        [
+          863.0,
+          1342.0
+        ],
+        [
+          863.0,
+          1364.0
+        ],
+        [
+          776.0,
+          1364.0
+        ]
+      ],
+      "text": "B.75",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1091.0,
+          1062.0
+        ],
+        [
+          1146.0,
+          1062.0
+        ],
+        [
+          1146.0,
+          1083.0
+        ],
+        [
+          1091.0,
+          1083.0
+        ]
+      ],
+      "text": "C，15",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1091.0,
+          1097.0
+        ],
+        [
+          1105.0,
+          1097.0
+        ],
+        [
+          1105.0,
+          1111.0
+        ],
+        [
+          1091.0,
+          1111.0
+        ]
+      ],
+      "text": "0",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1091.0,
+          1343.0
+        ],
+        [
+          1146.0,
+          1343.0
+        ],
+        [
+          1146.0,
+          1364.0
+        ],
+        [
+          1091.0,
+          1364.0
+        ]
+      ],
+      "text": "C，20",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1408.0,
+          1062.0
+        ],
+        [
+          1463.0,
+          1062.0
+        ],
+        [
+          1463.0,
+          1083.0
+        ],
+        [
+          1408.0,
+          1083.0
+        ]
+      ],
+      "text": "D，16",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1315.0,
+          1198.0
+        ],
+        [
+          1517.0,
+          1198.0
+        ],
+        [
+          1517.0,
+          1230.0
+        ],
+        [
+          1315.0,
+          1230.0
+        ]
+      ],
+      "text": "目标函数2X+3y",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1344.0,
+          1343.0
+        ],
+        [
+          1400.0,
+          1343.0
+        ],
+        [
+          1400.0,
+          1364.0
+        ],
+        [
+          1344.0,
+          1364.0
+        ]
+      ],
+      "text": "D，25",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          338.0,
+          1478.0
+        ],
+        [
+          1516.0,
+          1478.0
+        ],
+        [
+          1516.0,
+          1511.0
+        ],
+        [
+          338.0,
+          1511.0
+        ]
+      ],
+      "text": "．DesigningthedatatOragearchitectureisanimportantactivityinsystemdesign.There",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          586.0,
+          1551.0
+        ],
+        [
+          1517.0,
+          1551.0
+        ],
+        [
+          1517.0,
+          1579.0
+        ],
+        [
+          586.0,
+          1579.0
+        ]
+      ],
+      "text": "at@stOrageformats:filesanddatabases.FilesareelectronicOfdatathat",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          1552.0
+        ],
+        [
+          522.0,
+          1552.0
+        ],
+        [
+          522.0,
+          1579.0
+        ],
+        [
+          272.0,
+          1579.0
+        ]
+      ],
+      "text": "aretWOmaintypes",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          1621.0
+        ],
+        [
+          531.0,
+          1621.0
+        ],
+        [
+          531.0,
+          1649.0
+        ],
+        [
+          272.0,
+          1649.0
+        ]
+      ],
+      "text": "havebeenoptimize",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          603.0,
+          1621.0
+        ],
+        [
+          1516.0,
+          1621.0
+        ],
+        [
+          1516.0,
+          1649.0
+        ],
+        [
+          603.0,
+          1649.0
+        ]
+      ],
+      "text": "performaparticulartransaction.Therearesevera《typesOffilesthat",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          1690.0
+        ],
+        [
+          1516.0,
+          1690.0
+        ],
+        [
+          1516.0,
+          1720.0
+        ],
+        [
+          272.0,
+          1720.0
+        ]
+      ],
+      "text": "differinthewatheyareusedtOsupportanapplication.（71）stOreCOreinformationthatis",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          1762.0
+        ],
+        [
+          1515.0,
+          1762.0
+        ],
+        [
+          1515.0,
+          1790.0
+        ],
+        [
+          272.0,
+          1790.0
+        ]
+      ],
+      "text": "importanttqthebusinessand，morespecifically丿tOtheapplication丿suchasorderinformation",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          722.0,
+          1830.0
+        ],
+        [
+          1516.0,
+          1830.0
+        ],
+        [
+          1516.0,
+          1860.0
+        ],
+        [
+          722.0,
+          1860.0
+        ]
+      ],
+      "text": "（72）COntainstaticvalues，suchasalistOfvalidcodesorthe",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          1833.0
+        ],
+        [
+          676.0,
+          1833.0
+        ],
+        [
+          676.0,
+          1861.0
+        ],
+        [
+          272.0,
+          1861.0
+        ]
+      ],
+      "text": "orcustomermailinginformation",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          1902.0
+        ],
+        [
+          1518.0,
+          1902.0
+        ],
+        [
+          1518.0,
+          1930.0
+        ],
+        [
+          272.0,
+          1930.0
+        ]
+      ],
+      "text": "namesofcities·Typically,thelistisusedforvalidation.AdatabaseisacollectionOfgroupingsof",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          1973.0
+        ],
+        [
+          1518.0,
+          1973.0
+        ],
+        [
+          1518.0,
+          2000.0
+        ],
+        [
+          272.0,
+          2000.0
+        ]
+      ],
+      "text": "informationthatarerelatedtOeachotherinsomeway.TherearemanydifferenttypesOf",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          2041.0
+        ],
+        [
+          1515.0,
+          2041.0
+        ],
+        [
+          1515.0,
+          2072.0
+        ],
+        [
+          272.0,
+          2072.0
+        ]
+      ],
+      "text": "databasesthatexistonthemarkettOday.（73）isgiventOthosedatabaseswhicharebasedon",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          1439.0,
+          2111.0
+        ],
+        [
+          1500.0,
+          2111.0
+        ],
+        [
+          1500.0,
+          2136.0
+        ],
+        [
+          1439.0,
+          2136.0
+        ]
+      ],
+      "text": "（74）",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          2114.0
+        ],
+        [
+          1404.0,
+          2114.0
+        ],
+        [
+          1404.0,
+          2142.0
+        ],
+        [
+          272.0,
+          2142.0
+        ]
+      ],
+      "text": "OldersometimesoutdatedtechnologythatisseldomusedtOdevelopnewapplications．",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          272.0,
+          2183.0
+        ],
+        [
+          1499.0,
+          2183.0
+        ],
+        [
+          1499.0,
+          2211.0
+        ],
+        [
+          272.0,
+          2211.0
+        ]
+      ],
+      "text": "arecollectionsofrecordsthatarerelatedtOeachotherthroughpointerslnrelationaldatabase",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          288.0,
+          2251.0
+        ],
+        [
+          1515.0,
+          2251.0
+        ],
+        [
+          1515.0,
+          2282.0
+        ],
+        [
+          288.0,
+          2282.0
+        ]
+      ],
+      "text": "（75）canbeusedinensuringthatvalueslinkingthetablestogetherthroughtheprimaryand",
+      "confidence": null
+    },
+    {
+      "bbox": [
+        [
+          457.0,
+          2343.0
+        ],
+        [
+          1314.0,
+          2343.0
+        ],
+        [
+          1314.0,
+          2372.0
+        ],
+        [
+          457.0,
+          2372.0
+        ]
+      ],
+      "text": "2018年下半年系统架构设计师上午试卷第11页（共12页）",
+      "confidence": null
+    }
+  ],
+  "plain_text": "／軟考达人\nruankaodaren.com\nB．报关业务系统VI．0的著作权属于CZB物流公司\n軟考达人一高效提分的軟考题库\nc，报关业务系统VI，0的著作权属于谭某和czB物流公司\nD，报关业务系统VI.O的著作权不属于谭某和czB物流公司\n．某企业准备将四个工人甲、乙、丙、丁分配在A、B、c、D四个岗位。每个工人由于\n技术水平不同，在不同岗位上每天完成任务所需的工时见下表。适当安排岗位，可使四个工\n人以最短的总工时．．．邙9上．全部完成每天的任务。\n3\n7\n7\n5\n（69）A.\n卑\n乙\n丙\n丁\n13\n7\n9\n5\n4\nB，14\n4\n4\n．在如下线性约束条件下：\n的极小值为（）。\n（70）A，16，5\n2x+3y<=30；X+2>」0'：\nB.75\nC，15\n0\nC，20\nD，16\n目标函数2X+3y\nD，25\n．DesigningthedatatOragearchitectureisanimportantactivityinsystemdesign.There\nat@stOrageformats:filesanddatabases.FilesareelectronicOfdatathat\naretWOmaintypes\nhavebeenoptimize\nperformaparticulartransaction.Therearesevera《typesOffilesthat\ndifferinthewatheyareusedtOsupportanapplication.（71）stOreCOreinformationthatis\nimportanttqthebusinessand，morespecifically丿tOtheapplication丿suchasorderinformation\n（72）COntainstaticvalues，suchasalistOfvalidcodesorthe\norcustomermailinginformation\nnamesofcities·Typically,thelistisusedforvalidation.AdatabaseisacollectionOfgroupingsof\ninformationthatarerelatedtOeachotherinsomeway.TherearemanydifferenttypesOf\ndatabasesthatexistonthemarkettOday.（73）isgiventOthosedatabaseswhicharebasedon\n（74）\nOldersometimesoutdatedtechnologythatisseldomusedtOdevelopnewapplications．\narecollectionsofrecordsthatarerelatedtOeachotherthroughpointerslnrelationaldatabase\n（75）canbeusedinensuringthatvalueslinkingthetablestogetherthroughtheprimaryand\n2018年下半年系统架构设计师上午试卷第11页（共12页）",
+  "engine_elapsed": [
+    1.124285
+  ]
+}
