@@ -162,7 +162,7 @@ func scanSubjectiveItem(row scanner) (domain.SubjectiveItem, error) {
 	return item, nil
 }
 
-func (s *Store) SaveSubjectiveDraft(ctx context.Context, input domain.SubjectiveDraftInput) (domain.SubjectiveDraft, error) {
+func (s *Store) SaveSubjectiveDraft(ctx context.Context, userID int64, input domain.SubjectiveDraftInput) (domain.SubjectiveDraft, error) {
 	item, err := s.GetSubjectiveItem(ctx, input.ItemID)
 	if err != nil {
 		return domain.SubjectiveDraft{}, err
@@ -174,19 +174,20 @@ func (s *Store) SaveSubjectiveDraft(ctx context.Context, input domain.Subjective
 	if err != nil {
 		return domain.SubjectiveDraft{}, err
 	}
-	if _, err := s.db.ExecContext(ctx, `INSERT INTO rq_subjective_working_drafts (item_id, answer, elapsed_seconds)
-VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE answer=VALUES(answer), elapsed_seconds=VALUES(elapsed_seconds), updated_at=CURRENT_TIMESTAMP`,
-		input.ItemID, payload, input.ElapsedSeconds); err != nil {
+	if _, err := s.db.ExecContext(ctx, `INSERT INTO rq_subjective_working_drafts (user_id, item_id, answer, elapsed_seconds)
+VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE answer=VALUES(answer), elapsed_seconds=VALUES(elapsed_seconds), updated_at=CURRENT_TIMESTAMP`,
+		userID, input.ItemID, payload, input.ElapsedSeconds); err != nil {
 		return domain.SubjectiveDraft{}, err
 	}
-	return s.GetSubjectiveDraft(ctx, input.ItemID)
+	return s.GetSubjectiveDraft(ctx, userID, input.ItemID)
 }
 
-func (s *Store) GetSubjectiveDraft(ctx context.Context, itemID string) (domain.SubjectiveDraft, error) {
+func (s *Store) GetSubjectiveDraft(ctx context.Context, userID int64, itemID string) (domain.SubjectiveDraft, error) {
 	var draft domain.SubjectiveDraft
 	var payload []byte
-	err := s.db.QueryRowContext(ctx, `SELECT item_id, answer, elapsed_seconds, updated_at FROM rq_subjective_working_drafts WHERE item_id=?`, itemID).
-		Scan(&draft.ItemID, &payload, &draft.ElapsedSeconds, &draft.UpdatedAt)
+	err := s.db.QueryRowContext(ctx, `SELECT user_id, item_id, answer, elapsed_seconds, updated_at
+FROM rq_subjective_working_drafts WHERE user_id=? AND item_id=?`, userID, itemID).
+		Scan(&draft.UserID, &draft.ItemID, &payload, &draft.ElapsedSeconds, &draft.UpdatedAt)
 	if errors.Is(err, sql.ErrNoRows) {
 		return domain.SubjectiveDraft{}, domain.ErrNotFound
 	}
@@ -199,7 +200,7 @@ func (s *Store) GetSubjectiveDraft(ctx context.Context, itemID string) (domain.S
 	return draft, nil
 }
 
-func (s *Store) SubmitSubjectiveAttempt(ctx context.Context, input domain.SubjectiveAttemptInput) (domain.SubjectiveAttempt, error) {
+func (s *Store) SubmitSubjectiveAttempt(ctx context.Context, userID int64, input domain.SubjectiveAttemptInput) (domain.SubjectiveAttempt, error) {
 	item, err := s.GetSubjectiveItem(ctx, input.ItemID)
 	if err != nil {
 		return domain.SubjectiveAttempt{}, err
@@ -216,8 +217,8 @@ func (s *Store) SubmitSubjectiveAttempt(ctx context.Context, input domain.Subjec
 		return domain.SubjectiveAttempt{}, err
 	}
 	defer tx.Rollback()
-	result, err := tx.ExecContext(ctx, `INSERT INTO rq_subjective_attempts (item_id, answer, elapsed_seconds, rating) VALUES (?, ?, ?, NULLIF(?, ''))`,
-		input.ItemID, payload, input.ElapsedSeconds, input.Rating)
+	result, err := tx.ExecContext(ctx, `INSERT INTO rq_subjective_attempts (user_id, item_id, answer, elapsed_seconds, rating)
+VALUES (?, ?, ?, ?, NULLIF(?, ''))`, userID, input.ItemID, payload, input.ElapsedSeconds, input.Rating)
 	if err != nil {
 		return domain.SubjectiveAttempt{}, err
 	}
@@ -225,26 +226,26 @@ func (s *Store) SubmitSubjectiveAttempt(ctx context.Context, input domain.Subjec
 	if err != nil {
 		return domain.SubjectiveAttempt{}, err
 	}
-	if _, err := tx.ExecContext(ctx, `DELETE FROM rq_subjective_working_drafts WHERE item_id=?`, input.ItemID); err != nil {
+	if _, err := tx.ExecContext(ctx, `DELETE FROM rq_subjective_working_drafts WHERE user_id=? AND item_id=?`, userID, input.ItemID); err != nil {
 		return domain.SubjectiveAttempt{}, err
 	}
 	if err := tx.Commit(); err != nil {
 		return domain.SubjectiveAttempt{}, err
 	}
 	return domain.SubjectiveAttempt{
-		ID: id, ItemID: item.ID, Answer: input.Answer, ReferenceAnswer: item.ReferenceAnswer,
+		ID: id, UserID: userID, ItemID: item.ID, Answer: input.Answer, ReferenceAnswer: item.ReferenceAnswer,
 		ScoringPoints: item.ScoringPoints, ElapsedSeconds: input.ElapsedSeconds,
 		Rating: input.Rating, SubmittedAt: time.Now(),
 	}, nil
 }
 
-func (s *Store) ListSubjectiveAttempts(ctx context.Context, itemID string) ([]domain.SubjectiveAttempt, error) {
+func (s *Store) ListSubjectiveAttempts(ctx context.Context, userID int64, itemID string) ([]domain.SubjectiveAttempt, error) {
 	item, err := s.GetSubjectiveItem(ctx, itemID)
 	if err != nil {
 		return nil, err
 	}
-	rows, err := s.db.QueryContext(ctx, `SELECT id, item_id, answer, elapsed_seconds, COALESCE(rating, ''), submitted_at
-FROM rq_subjective_attempts WHERE item_id=? ORDER BY submitted_at DESC, id DESC`, itemID)
+	rows, err := s.db.QueryContext(ctx, `SELECT id, user_id, item_id, answer, elapsed_seconds, COALESCE(rating, ''), submitted_at
+FROM rq_subjective_attempts WHERE user_id=? AND item_id=? ORDER BY submitted_at DESC, id DESC`, userID, itemID)
 	if err != nil {
 		return nil, err
 	}
@@ -253,7 +254,7 @@ FROM rq_subjective_attempts WHERE item_id=? ORDER BY submitted_at DESC, id DESC`
 	for rows.Next() {
 		var attempt domain.SubjectiveAttempt
 		var payload []byte
-		if err := rows.Scan(&attempt.ID, &attempt.ItemID, &payload, &attempt.ElapsedSeconds, &attempt.Rating, &attempt.SubmittedAt); err != nil {
+		if err := rows.Scan(&attempt.ID, &attempt.UserID, &attempt.ItemID, &payload, &attempt.ElapsedSeconds, &attempt.Rating, &attempt.SubmittedAt); err != nil {
 			return nil, err
 		}
 		if err := decodeSubjectiveJSON(payload, &attempt.Answer); err != nil {
@@ -266,11 +267,11 @@ FROM rq_subjective_attempts WHERE item_id=? ORDER BY submitted_at DESC, id DESC`
 	return attempts, rows.Err()
 }
 
-func (s *Store) UpdateSubjectiveAttemptRating(ctx context.Context, id int64, rating string) error {
+func (s *Store) UpdateSubjectiveAttemptRating(ctx context.Context, userID, id int64, rating string) error {
 	if !domain.ValidRating(rating, true) {
 		return fmt.Errorf("invalid rating")
 	}
-	result, err := s.db.ExecContext(ctx, `UPDATE rq_subjective_attempts SET rating=? WHERE id=?`, rating, id)
+	result, err := s.db.ExecContext(ctx, `UPDATE rq_subjective_attempts SET rating=? WHERE id=? AND user_id=?`, rating, id, userID)
 	if err != nil {
 		return err
 	}

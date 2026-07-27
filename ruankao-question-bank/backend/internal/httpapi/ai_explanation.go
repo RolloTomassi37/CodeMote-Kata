@@ -10,6 +10,9 @@ import (
 )
 
 func (a *API) aiExplanation(w http.ResponseWriter, r *http.Request) {
+	if _, ok := requireUser(w, r, "请先登录后生成 AI 题目解析"); !ok {
+		return
+	}
 	var input struct {
 		Refresh bool `json:"refresh"`
 	}

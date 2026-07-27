@@ -41,11 +41,15 @@ func (a *API) listSubjectiveItems(w http.ResponseWriter, r *http.Request) {
 }
 
 func (a *API) getSubjectiveDraft(w http.ResponseWriter, r *http.Request) {
+	user, ok := requireUser(w, r, "请先登录后读取个人草稿")
+	if !ok {
+		return
+	}
 	if _, err := a.store.GetSubjectiveItem(r.Context(), r.PathValue("id")); err != nil {
 		a.subjectiveError(w, r, err)
 		return
 	}
-	draft, err := a.store.GetSubjectiveDraft(r.Context(), r.PathValue("id"))
+	draft, err := a.store.GetSubjectiveDraft(r.Context(), user.ID, r.PathValue("id"))
 	if errors.Is(err, domain.ErrNotFound) {
 		writeJSON(w, http.StatusOK, map[string]any{"draft": nil})
 		return
@@ -58,13 +62,17 @@ func (a *API) getSubjectiveDraft(w http.ResponseWriter, r *http.Request) {
 }
 
 func (a *API) saveSubjectiveDraft(w http.ResponseWriter, r *http.Request) {
+	user, ok := requireUser(w, r, "请先登录后保存个人草稿")
+	if !ok {
+		return
+	}
 	var input domain.SubjectiveDraftInput
 	if err := decodeJSON(r, &input); err != nil {
 		writeError(w, http.StatusBadRequest, "请求内容格式不正确")
 		return
 	}
 	input.ItemID = r.PathValue("id")
-	draft, err := a.store.SaveSubjectiveDraft(r.Context(), input)
+	draft, err := a.store.SaveSubjectiveDraft(r.Context(), user.ID, input)
 	if err != nil {
 		a.subjectiveError(w, r, err)
 		return
@@ -73,13 +81,17 @@ func (a *API) saveSubjectiveDraft(w http.ResponseWriter, r *http.Request) {
 }
 
 func (a *API) submitSubjectiveAttempt(w http.ResponseWriter, r *http.Request) {
+	user, ok := requireUser(w, r, "请先登录后提交作答")
+	if !ok {
+		return
+	}
 	var input domain.SubjectiveAttemptInput
 	if err := decodeJSON(r, &input); err != nil {
 		writeError(w, http.StatusBadRequest, "请求内容格式不正确")
 		return
 	}
 	input.ItemID = r.PathValue("id")
-	attempt, err := a.store.SubmitSubjectiveAttempt(r.Context(), input)
+	attempt, err := a.store.SubmitSubjectiveAttempt(r.Context(), user.ID, input)
 	if err != nil {
 		a.subjectiveError(w, r, err)
 		return
@@ -88,7 +100,11 @@ func (a *API) submitSubjectiveAttempt(w http.ResponseWriter, r *http.Request) {
 }
 
 func (a *API) listSubjectiveAttempts(w http.ResponseWriter, r *http.Request) {
-	attempts, err := a.store.ListSubjectiveAttempts(r.Context(), r.PathValue("id"))
+	user, ok := requireUser(w, r, "请先登录后查看作答历史")
+	if !ok {
+		return
+	}
+	attempts, err := a.store.ListSubjectiveAttempts(r.Context(), user.ID, r.PathValue("id"))
 	if err != nil {
 		a.subjectiveError(w, r, err)
 		return
@@ -97,6 +113,10 @@ func (a *API) listSubjectiveAttempts(w http.ResponseWriter, r *http.Request) {
 }
 
 func (a *API) updateSubjectiveAttemptRating(w http.ResponseWriter, r *http.Request) {
+	user, ok := requireUser(w, r, "请先登录后更新学习记录")
+	if !ok {
+		return
+	}
 	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
 	if err != nil || id < 1 {
 		writeError(w, http.StatusBadRequest, "作答记录格式不正确")
@@ -109,7 +129,7 @@ func (a *API) updateSubjectiveAttemptRating(w http.ResponseWriter, r *http.Reque
 		writeError(w, http.StatusBadRequest, "请求内容格式不正确")
 		return
 	}
-	if err := a.store.UpdateSubjectiveAttemptRating(r.Context(), id, input.Rating); err != nil {
+	if err := a.store.UpdateSubjectiveAttemptRating(r.Context(), user.ID, id, input.Rating); err != nil {
 		a.subjectiveError(w, r, err)
 		return
 	}

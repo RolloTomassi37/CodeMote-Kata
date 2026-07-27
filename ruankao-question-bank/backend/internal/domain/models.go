@@ -90,10 +90,12 @@ type AttemptInput struct {
 	QuestionID string `json:"-"`
 	Selected   string `json:"selected"`
 	Rating     string `json:"rating"`
+	SessionID  int64  `json:"sessionId,omitempty"`
 }
 
 type AttemptResult struct {
 	ID          int64     `json:"id"`
+	UserID      int64     `json:"-"`
 	QuestionID  string    `json:"questionId"`
 	Selected    string    `json:"selected"`
 	Correct     bool      `json:"correct"`
@@ -124,10 +126,14 @@ type AppVersion struct {
 type Store interface {
 	ListQuestions(context.Context, QuestionFilter) ([]Question, error)
 	GetQuestion(context.Context, string) (Question, error)
-	SaveAttempt(context.Context, AttemptInput) (AttemptResult, error)
-	UpdateAttemptRating(context.Context, int64, string) error
+	SaveAttempt(context.Context, int64, AttemptInput) (AttemptResult, error)
+	UpdateAttemptRating(context.Context, int64, int64, string) error
 	SetFavorite(context.Context, int64, string, bool) error
 	GetStats(context.Context, int64) (Stats, error)
+	GetPracticeMeta(context.Context, int64) (PracticeMeta, error)
+	GetActivePracticeSession(context.Context, int64) (PracticeSession, error)
+	CreatePracticeSession(context.Context, int64, PracticeCriteria) (PracticeSession, error)
+	UpdatePracticeSessionIndex(context.Context, int64, int64, int) error
 	CreateUser(context.Context, string, string) (User, error)
 	GetUserByUsername(context.Context, string) (UserCredential, error)
 	CreateSession(context.Context, Session) error
@@ -137,11 +143,11 @@ type Store interface {
 	ListSubjectCatalog(context.Context) ([]SubjectCatalogEntry, error)
 	ListSubjectiveItems(context.Context, SubjectiveFilter) ([]PublicSubjectiveItem, error)
 	GetSubjectiveItem(context.Context, string) (SubjectiveItem, error)
-	GetSubjectiveDraft(context.Context, string) (SubjectiveDraft, error)
-	SaveSubjectiveDraft(context.Context, SubjectiveDraftInput) (SubjectiveDraft, error)
-	SubmitSubjectiveAttempt(context.Context, SubjectiveAttemptInput) (SubjectiveAttempt, error)
-	ListSubjectiveAttempts(context.Context, string) ([]SubjectiveAttempt, error)
-	UpdateSubjectiveAttemptRating(context.Context, int64, string) error
+	GetSubjectiveDraft(context.Context, int64, string) (SubjectiveDraft, error)
+	SaveSubjectiveDraft(context.Context, int64, SubjectiveDraftInput) (SubjectiveDraft, error)
+	SubmitSubjectiveAttempt(context.Context, int64, SubjectiveAttemptInput) (SubjectiveAttempt, error)
+	ListSubjectiveAttempts(context.Context, int64, string) ([]SubjectiveAttempt, error)
+	UpdateSubjectiveAttemptRating(context.Context, int64, int64, string) error
 	GetAIExplanation(context.Context, string, string, string, int) (AIExplanation, error)
 	SaveAIExplanation(context.Context, AIExplanation) error
 	Close() error

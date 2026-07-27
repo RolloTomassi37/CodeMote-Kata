@@ -9,6 +9,8 @@ interface Props {
   total: number;
   selected: string | null;
   result: AttemptResult | null;
+  seenBefore: boolean;
+  attemptCount: number;
   loading: boolean;
   saving: boolean;
   onSelect: (key: string) => void;
@@ -26,7 +28,10 @@ const ratings: Array<{ key: Rating; time: string; label: string }> = [
 ];
 
 export function QuestionCard(props: Props) {
-  const { question, index, total, selected, result, loading, saving, onSelect, onSubmit, onRate, onMove, onToggleFavorite } = props;
+  const {
+    question, index, total, selected, result, seenBefore, attemptCount,
+    loading, saving, onSelect, onSubmit, onRate, onMove, onToggleFavorite,
+  } = props;
   const [aiExplanation, setAIExplanation] = useState<AIExplanation | null>(null);
   const [aiLoading, setAILoading] = useState(false);
   const [aiError, setAIError] = useState<string | null>(null);
@@ -61,6 +66,7 @@ export function QuestionCard(props: Props) {
             <span className="chip accent">单项选择</span>
             <span className="chip">{question.isRecall ? "回忆真题" : "历年真题"}</span>
             {question.verified ? <span className="chip success">已校验</span> : <span className="chip warning">待校验</span>}
+            {seenBefore && <span className="chip seen">做过 {attemptCount} 次</span>}
           </div>
           <button className={question.favorite ? "icon-btn is-favorite" : "icon-btn"} type="button" onClick={onToggleFavorite} title="收藏本题" aria-label="收藏本题">
             <Bookmark size={18} fill={question.favorite ? "currentColor" : "none"} />

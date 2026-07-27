@@ -56,6 +56,10 @@ func NewWithOptions(
 	mux.HandleFunc("GET /api/v1/auth/me", api.me)
 	mux.HandleFunc("GET /api/v1/questions", api.listQuestions)
 	mux.HandleFunc("GET /api/v1/meta", api.meta)
+	mux.HandleFunc("GET /api/v1/practice/meta", api.practiceMeta)
+	mux.HandleFunc("GET /api/v1/practice-sessions/active", api.activePracticeSession)
+	mux.HandleFunc("POST /api/v1/practice-sessions", api.createPracticeSession)
+	mux.HandleFunc("PATCH /api/v1/practice-sessions/{id}", api.updatePracticeSession)
 	mux.HandleFunc("POST /api/v1/questions/{id}/attempts", api.saveAttempt)
 	mux.HandleFunc("POST /api/v1/questions/{id}/ai-explanation", api.aiExplanation)
 	mux.HandleFunc("PUT /api/v1/attempts/{id}/rating", api.updateAttemptRating)
@@ -133,6 +137,10 @@ func (a *API) meta(w http.ResponseWriter, r *http.Request) {
 }
 
 func (a *API) saveAttempt(w http.ResponseWriter, r *http.Request) {
+	user, ok := requireUser(w, r, "请先登录后提交作答")
+	if !ok {
+		return
+	}
 	var input domain.AttemptInput
 	if err := decodeJSON(r, &input); err != nil {
 		writeError(w, http.StatusBadRequest, "请求内容格式不正确")
@@ -140,9 +148,9 @@ func (a *API) saveAttempt(w http.ResponseWriter, r *http.Request) {
 	}
 	input.QuestionID = r.PathValue("id")
 	input.Selected = strings.ToUpper(strings.TrimSpace(input.Selected))
-	result, err := a.store.SaveAttempt(r.Context(), input)
+	result, err := a.store.SaveAttempt(r.Context(), user.ID, input)
 	if errors.Is(err, domain.ErrNotFound) {
-		writeError(w, http.StatusNotFound, "题目不存在")
+		writeError(w, http.StatusNotFound, "题目或练习试卷不存在")
 		return
 	}
 	if err != nil {
@@ -181,6 +189,10 @@ func (a *API) setFavorite(w http.ResponseWriter, r *http.Request) {
 }
 
 func (a *API) updateAttemptRating(w http.ResponseWriter, r *http.Request) {
+	user, ok := requireUser(w, r, "请先登录后更新学习记录")
+	if !ok {
+		return
+	}
 	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
 	if err != nil || id < 1 {
 		writeError(w, http.StatusBadRequest, "作答记录格式不正确")
@@ -193,7 +205,7 @@ func (a *API) updateAttemptRating(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "请求内容格式不正确")
 		return
 	}
-	if err := a.store.UpdateAttemptRating(r.Context(), id, input.Rating); err != nil {
+	if err := a.store.UpdateAttemptRating(r.Context(), user.ID, id, input.Rating); err != nil {
 		if errors.Is(err, domain.ErrNotFound) {
 			writeError(w, http.StatusNotFound, "作答记录不存在")
 			return
@@ -233,10 +245,6 @@ func (a *API) versions(w http.ResponseWriter, r *http.Request) {
 func (a *API) middleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		origin := r.Header.Get("Origin")
-		if origin != "" && !a.allowedOrigins[origin] {
-			writeError(w, http.StatusForbidden, "请求来源不受信任")
-			return
-		}
 		if a.allowedOrigins[origin] {
 			w.Header().Set("Access-Control-Allow-Origin", origin)
 			w.Header().Set("Vary", "Origin")
@@ -251,7 +259,23 @@ func (a *API) middleware(next http.Handler) http.Handler {
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Header().Set("Referrer-Policy", "no-referrer")
 		w.Header().Set("X-Frame-Options", "DENY")
-		a.withAuthenticatedUser(next).ServeHTTP(w, r)
+		w.Header().Set("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+		a.withAuthenticatedUser(a.requireAuthenticatedAccess(next)).ServeHTTP(w, r)
+	})
+}
+
+func (a *API) requireAuthenticatedAccess(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/api/v1/health" || strings.HasPrefix(r.URL.Path, "/api/v1/auth/") {
+			next.ServeHTTP(w, r)
+			return
+		}
+		w.Header().Set("Cache-Control", "private, no-store")
+		if _, ok := currentUser(r.Context()); !ok {
+			writeError(w, http.StatusUnauthorized, "请先登录后访问学习工作区")
+			return
+		}
+		next.ServeHTTP(w, r)
 	})
 }
 

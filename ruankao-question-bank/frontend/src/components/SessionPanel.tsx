@@ -6,11 +6,13 @@ interface Props {
   questions: Question[];
   index: number;
   answeredIds: Set<string>;
+  wrongIds: Set<string>;
+  seenIds: Set<string>;
   stats: Stats;
   onMove: (index: number) => void;
 }
 
-export function SessionPanel({ questions, index, answeredIds, stats, onMove }: Props) {
+export function SessionPanel({ questions, index, answeredIds, wrongIds, seenIds, stats, onMove }: Props) {
   const [seconds, setSeconds] = useState(0);
   const [running, setRunning] = useState(true);
   useEffect(() => {
@@ -45,10 +47,14 @@ export function SessionPanel({ questions, index, answeredIds, stats, onMove }: P
         <div className="question-grid" aria-label="题号导航">
           {visibleQuestions.map((question, offset) => {
             const questionIndex = pageStart + offset;
-            return <button key={question.id} className={`q-dot${index === questionIndex ? " current" : ""}${answeredIds.has(question.id) ? " answered" : ""}`} type="button" onClick={() => onMove(questionIndex)} aria-label={`第 ${questionIndex + 1} 题`}>{questionIndex + 1}</button>;
+            const isWrong = wrongIds.has(question.id);
+            const isAnswered = answeredIds.has(question.id);
+            const isCorrect = isAnswered && !isWrong;
+            const answerState = isWrong ? "，答错" : isCorrect ? "，答对" : "";
+            return <button key={question.id} className={`q-dot${index === questionIndex ? " current" : ""}${isAnswered ? " answered" : ""}${isCorrect ? " correct" : ""}${isWrong ? " wrong" : ""}${seenIds.has(question.id) ? " seen" : ""}`} type="button" onClick={() => onMove(questionIndex)} aria-label={`第 ${questionIndex + 1} 题${answerState}`}>{questionIndex + 1}</button>;
           })}
         </div>
-        <div className="legend"><span><i className="done" />已作答</span><span><i className="current" />当前题</span><span><i />未作答</span></div>
+        <div className="legend"><span><i className="correct" />答对</span><span><i className="wrong" />答错</span><span><i className="seen" />历史做过</span><span><i className="current" />当前题</span></div>
       </section>
 
       <section className="side-card stats-card">

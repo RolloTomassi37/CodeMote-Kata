@@ -36,10 +36,10 @@ export function AppSidebar({ view, stats, user, onNavigate }: Props) {
       <div className="sidebar-spacer" />
       <section className="study-summary" aria-label="学习概况">
         <div className="study-summary-title">{user ? user.username : "尚未登录"}</div>
-        <p>{user ? "收藏已按当前账号独立保存。" : "登录后可保存并同步个人收藏。"}</p>
+        <p>{user ? "作答、草稿和收藏已按当前账号保存。" : "登录后可保存个人学习记录。"}</p>
         <div className="study-summary-stats">
-          <span><strong>{stats.correct}</strong>全库答对</span>
-          <span><strong>{accuracy}</strong>全库正确率</span>
+          <span><strong>{stats.correct}</strong>答对</span>
+          <span><strong>{accuracy}</strong>正确率</span>
         </div>
       </section>
     </aside>

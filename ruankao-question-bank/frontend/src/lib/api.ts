@@ -1,6 +1,7 @@
 import type {
   AIExplanation, AppVersion, AttemptResult, ExamSubject, Filters, Meta, Question, Rating, Stats,
-  SubjectCatalogEntry, SubjectiveAnswer, SubjectiveAttempt, SubjectiveDraft, SubjectiveItem, User,
+  PracticeCriteria, PracticeMeta, PracticeSession, SubjectCatalogEntry, SubjectiveAnswer,
+  SubjectiveAttempt, SubjectiveDraft, SubjectiveItem, User,
 } from "../types";
 
 const API_BASE = import.meta.env.VITE_API_BASE ?? "/api/v1";
@@ -22,6 +23,9 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     headers: { "Content-Type": "application/json", ...init?.headers },
   });
   if (!response.ok) {
+    if (response.status === 401 && !path.startsWith("/auth/")) {
+      window.dispatchEvent(new Event("codemote:unauthorized"));
+    }
     const body = await response.json().catch(() => ({ error: "请求失败" }));
     throw new APIError(body.error ?? `请求失败 (${response.status})`, response.status);
   }
@@ -67,10 +71,27 @@ export const getMeta = () => request<Meta>("/meta");
 export const getStats = () => request<Stats>("/stats");
 export const getVersions = () => request<{ items: AppVersion[]; total: number }>("/versions");
 
-export const submitAttempt = (questionId: string, selected: string) =>
+export const submitAttempt = (questionId: string, selected: string, sessionId?: number) =>
   request<AttemptResult>(`/questions/${encodeURIComponent(questionId)}/attempts`, {
     method: "POST",
-    body: JSON.stringify({ selected, rating: "" }),
+    body: JSON.stringify({ selected, rating: "", sessionId }),
+  });
+
+export const getPracticeMeta = () => request<PracticeMeta>("/practice/meta");
+
+export const getActivePracticeSession = () =>
+  request<{ session: PracticeSession | null }>("/practice-sessions/active");
+
+export const createPracticeSession = (criteria: PracticeCriteria) =>
+  request<PracticeSession>("/practice-sessions", {
+    method: "POST",
+    body: JSON.stringify(criteria),
+  });
+
+export const updatePracticeSessionIndex = (sessionId: number, currentIndex: number) =>
+  request<{ currentIndex: number }>(`/practice-sessions/${sessionId}`, {
+    method: "PATCH",
+    body: JSON.stringify({ currentIndex }),
   });
 
 export const getAIExplanation = (questionId: string, refresh = false) =>

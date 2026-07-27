@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"net/http/cookiejar"
 	"net/http/httptest"
+	"strconv"
 	"testing"
 
 	"ruankao-question-bank/backend/internal/domain"
@@ -26,6 +27,18 @@ func TestAccountAuthenticationAndFavoriteIsolation(t *testing.T) {
 	anonymous := &http.Client{}
 	response := doJSON(t, anonymous, http.MethodPut, server.URL+"/api/v1/questions/q1/favorite", map[string]bool{"favorite": true})
 	assertStatus(t, response, http.StatusUnauthorized)
+	response.Body.Close()
+	response = doJSON(t, anonymous, http.MethodPost, server.URL+"/api/v1/questions/q1/attempts", map[string]string{"selected": "A"})
+	assertStatus(t, response, http.StatusUnauthorized)
+	response.Body.Close()
+	for _, path := range []string{"/api/v1/questions", "/api/v1/catalog", "/api/v1/versions", "/api/v1/practice/meta"} {
+		response = doJSON(t, anonymous, http.MethodGet, server.URL+path, nil)
+		assertStatus(t, response, http.StatusUnauthorized)
+		if cacheControl := response.Header.Get("Cache-Control"); cacheControl != "private, no-store" {
+			t.Fatalf("protected response %s has unsafe cache policy %q", path, cacheControl)
+		}
+		response.Body.Close()
+	}
 
 	first := clientWithCookies(t)
 	response = doJSON(t, first, http.MethodPost, server.URL+"/api/v1/auth/register", map[string]string{
@@ -50,6 +63,11 @@ func TestAccountAuthenticationAndFavoriteIsolation(t *testing.T) {
 	response.Body.Close()
 	assertQuestionFavorite(t, first, server.URL, true, 1)
 	assertFavoriteStats(t, first, server.URL, 1)
+	response = doJSON(t, first, http.MethodPost, server.URL+"/api/v1/questions/q1/attempts", map[string]string{"selected": "A"})
+	assertStatus(t, response, http.StatusCreated)
+	var firstAttempt domain.AttemptResult
+	decodeResponse(t, response, &firstAttempt)
+	assertLearningStats(t, first, server.URL, 1, 1)
 
 	second := clientWithCookies(t)
 	response = doJSON(t, second, http.MethodPost, server.URL+"/api/v1/auth/register", map[string]string{
@@ -60,6 +78,10 @@ func TestAccountAuthenticationAndFavoriteIsolation(t *testing.T) {
 	response.Body.Close()
 	assertQuestionFavorite(t, second, server.URL, false, 0)
 	assertFavoriteStats(t, second, server.URL, 0)
+	assertLearningStats(t, second, server.URL, 0, 0)
+	response = doJSON(t, second, http.MethodPut, server.URL+"/api/v1/attempts/"+strconv.FormatInt(firstAttempt.ID, 10)+"/rating", map[string]string{"rating": "easy"})
+	assertStatus(t, response, http.StatusNotFound)
+	response.Body.Close()
 
 	response = doJSON(t, second, http.MethodPost, server.URL+"/api/v1/auth/logout", map[string]any{})
 	assertStatus(t, response, http.StatusOK)
@@ -76,7 +98,7 @@ func TestAccountAuthenticationAndFavoriteIsolation(t *testing.T) {
 	response.Body.Close()
 }
 
-func TestRejectsUntrustedOrigin(t *testing.T) {
+func TestUntrustedOriginDoesNotReceiveCORSPermission(t *testing.T) {
 	store := memory.New(nil)
 	handler := httpapi.New(store, slog.New(slog.NewTextHandler(io.Discard, nil)), "http://localhost:5173")
 	request := httptest.NewRequest(http.MethodPost, "/api/v1/auth/logout", bytes.NewBufferString("{}"))
@@ -84,8 +106,11 @@ func TestRejectsUntrustedOrigin(t *testing.T) {
 	request.Header.Set("Origin", "https://untrusted.example")
 	response := httptest.NewRecorder()
 	handler.ServeHTTP(response, request)
-	if response.Code != http.StatusForbidden {
-		t.Fatalf("expected forbidden origin, got %d", response.Code)
+	if response.Code != http.StatusOK {
+		t.Fatalf("expected request to reach the API, got %d", response.Code)
+	}
+	if origin := response.Header().Get("Access-Control-Allow-Origin"); origin != "" {
+		t.Fatalf("unexpected CORS permission for untrusted origin: %s", origin)
 	}
 }
 
@@ -96,6 +121,18 @@ func clientWithCookies(t *testing.T) *http.Client {
 		t.Fatal(err)
 	}
 	return &http.Client{Jar: jar}
+}
+
+func registerTestUser(t *testing.T, serverURL, username string) *http.Client {
+	t.Helper()
+	client := clientWithCookies(t)
+	response := doJSON(t, client, http.MethodPost, serverURL+"/api/v1/auth/register", map[string]string{
+		"username": username,
+		"password": "test-password-2026",
+	})
+	assertStatus(t, response, http.StatusCreated)
+	response.Body.Close()
+	return client
 }
 
 func doJSON(t *testing.T, client *http.Client, method, url string, body any) *http.Response {
@@ -153,6 +190,17 @@ func assertFavoriteStats(t *testing.T, client *http.Client, serverURL string, ex
 	decodeResponse(t, response, &stats)
 	if stats.Favorites != expected {
 		t.Fatalf("expected %d favorites, got %d", expected, stats.Favorites)
+	}
+}
+
+func assertLearningStats(t *testing.T, client *http.Client, serverURL string, answered, correct int) {
+	t.Helper()
+	response := doJSON(t, client, http.MethodGet, serverURL+"/api/v1/stats", nil)
+	assertStatus(t, response, http.StatusOK)
+	var stats domain.Stats
+	decodeResponse(t, response, &stats)
+	if stats.Answered != answered || stats.Correct != correct {
+		t.Fatalf("expected learning stats answered=%d correct=%d, got %#v", answered, correct, stats)
 	}
 }
 

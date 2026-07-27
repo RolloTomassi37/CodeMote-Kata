@@ -90,11 +90,11 @@ func TestSubjectiveDraftRoundTripAcceptsPartialAnswer(t *testing.T) {
 		ElapsedSeconds: 45,
 	}
 
-	saved, err := store.SaveSubjectiveDraft(context.Background(), input)
+	saved, err := store.SaveSubjectiveDraft(context.Background(), 1, input)
 	if err != nil {
 		t.Fatal(err)
 	}
-	loaded, err := store.GetSubjectiveDraft(context.Background(), "case-1")
+	loaded, err := store.GetSubjectiveDraft(context.Background(), 1, "case-1")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -106,7 +106,7 @@ func TestSubjectiveDraftRoundTripAcceptsPartialAnswer(t *testing.T) {
 func TestSubjectiveSubmissionRequiresEveryCaseResponse(t *testing.T) {
 	papers, items := subjectiveFixture()
 	store := NewWithSubjective(nil, papers, items)
-	_, err := store.SubmitSubjectiveAttempt(context.Background(), domain.SubjectiveAttemptInput{
+	_, err := store.SubmitSubjectiveAttempt(context.Background(), 1, domain.SubjectiveAttemptInput{
 		ItemID: "case-1", Answer: domain.SubjectiveAnswer{Kind: domain.ItemTypeCase, Responses: map[string]string{"q1": "仓库风格"}},
 	})
 	if !errors.Is(err, domain.ErrInvalidAnswer) {
@@ -120,10 +120,10 @@ func TestSubjectiveSubmissionAppendsHistoryAndClearsDraft(t *testing.T) {
 	answer := domain.SubjectiveAnswer{Kind: domain.ItemTypeCase, Responses: map[string]string{
 		"q1": "仓库风格", "q2": "数据集中并便于共享。",
 	}}
-	if _, err := store.SaveSubjectiveDraft(context.Background(), domain.SubjectiveDraftInput{ItemID: "case-1", Answer: answer}); err != nil {
+	if _, err := store.SaveSubjectiveDraft(context.Background(), 1, domain.SubjectiveDraftInput{ItemID: "case-1", Answer: answer}); err != nil {
 		t.Fatal(err)
 	}
-	attempt, err := store.SubmitSubjectiveAttempt(context.Background(), domain.SubjectiveAttemptInput{
+	attempt, err := store.SubmitSubjectiveAttempt(context.Background(), 1, domain.SubjectiveAttemptInput{
 		ItemID: "case-1", Answer: answer, ElapsedSeconds: 120,
 	})
 	if err != nil {
@@ -132,10 +132,10 @@ func TestSubjectiveSubmissionAppendsHistoryAndClearsDraft(t *testing.T) {
 	if attempt.ID == 0 || attempt.ReferenceAnswer.Responses["q1"] != "仓库风格" {
 		t.Fatalf("submission must return reference data: %#v", attempt)
 	}
-	if _, err := store.GetSubjectiveDraft(context.Background(), "case-1"); !errors.Is(err, domain.ErrNotFound) {
+	if _, err := store.GetSubjectiveDraft(context.Background(), 1, "case-1"); !errors.Is(err, domain.ErrNotFound) {
 		t.Fatalf("draft should be cleared, got %v", err)
 	}
-	history, err := store.ListSubjectiveAttempts(context.Background(), "case-1")
+	history, err := store.ListSubjectiveAttempts(context.Background(), 1, "case-1")
 	if err != nil {
 		t.Fatal(err)
 	}

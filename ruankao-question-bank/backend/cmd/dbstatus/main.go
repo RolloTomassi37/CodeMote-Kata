@@ -38,8 +38,10 @@ func main() {
 	counts := result["counts"].(map[string]int)
 	for _, table := range []string{
 		"rq_sources", "rq_question_drafts", "rq_questions", "rq_question_options", "rq_users", "rq_sessions",
-		"rq_attempts", "rq_favorites", "rq_favorites_legacy",
-		"rq_papers", "rq_subjective_items", "rq_subjective_working_drafts", "rq_subjective_attempts", "rq_app_versions",
+		"rq_attempts", "rq_attempts_legacy", "rq_favorites", "rq_favorites_legacy",
+		"rq_practice_sessions", "rq_practice_session_items",
+		"rq_papers", "rq_subjective_items", "rq_subjective_working_drafts", "rq_subjective_working_drafts_legacy",
+		"rq_subjective_attempts", "rq_subjective_attempts_legacy", "rq_app_versions",
 		"rq_ai_explanations", "rq_question_enrichments",
 	} {
 		if !contains(tables, table) {

@@ -6,7 +6,7 @@ import (
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
-	"strings"
+	"strconv"
 	"testing"
 
 	"ruankao-question-bank/backend/internal/domain"
@@ -42,11 +42,9 @@ func newSubjectiveServer(t *testing.T) *httptest.Server {
 func TestSubjectivePracticeFlow(t *testing.T) {
 	server := newSubjectiveServer(t)
 	defer server.Close()
+	client := registerTestUser(t, server.URL, "subjective.flow")
 
-	response, err := http.Get(server.URL + "/api/v1/catalog")
-	if err != nil {
-		t.Fatal(err)
-	}
+	response := doJSON(t, client, http.MethodGet, server.URL+"/api/v1/catalog", nil)
 	defer response.Body.Close()
 	if response.StatusCode != http.StatusOK {
 		t.Fatalf("catalog status = %d, want 200", response.StatusCode)
@@ -61,10 +59,7 @@ func TestSubjectivePracticeFlow(t *testing.T) {
 		t.Fatalf("unexpected catalog: %#v", catalog.Subjects)
 	}
 
-	response, err = http.Get(server.URL + "/api/v1/subjective-items?subject=" + domain.SubjectCase + "&year=2022")
-	if err != nil {
-		t.Fatal(err)
-	}
+	response = doJSON(t, client, http.MethodGet, server.URL+"/api/v1/subjective-items?subject="+domain.SubjectCase+"&year=2022", nil)
 	defer response.Body.Close()
 	var list struct {
 		Items []map[string]any `json:"items"`
@@ -82,10 +77,7 @@ func TestSubjectivePracticeFlow(t *testing.T) {
 		t.Fatal("subjective list exposed scoringPoints")
 	}
 
-	response, err = http.Get(server.URL + "/api/v1/subjective-items/case-1/draft")
-	if err != nil {
-		t.Fatal(err)
-	}
+	response = doJSON(t, client, http.MethodGet, server.URL+"/api/v1/subjective-items/case-1/draft", nil)
 	defer response.Body.Close()
 	var emptyDraft struct {
 		Draft *domain.SubjectiveDraft `json:"draft"`
@@ -97,33 +89,28 @@ func TestSubjectivePracticeFlow(t *testing.T) {
 		t.Fatalf("expected no draft, got %#v", emptyDraft.Draft)
 	}
 
-	request, err := http.NewRequest(http.MethodPut, server.URL+"/api/v1/subjective-items/case-1/draft", strings.NewReader(`{"answer":{"kind":"case","responses":{"q1":"仓库风格"}},"elapsedSeconds":30}`))
-	if err != nil {
-		t.Fatal(err)
-	}
-	request.Header.Set("Content-Type", "application/json")
-	response, err = http.DefaultClient.Do(request)
-	if err != nil {
-		t.Fatal(err)
-	}
+	response = doJSON(t, client, http.MethodPut, server.URL+"/api/v1/subjective-items/case-1/draft", map[string]any{
+		"answer":         domain.SubjectiveAnswer{Kind: domain.ItemTypeCase, Responses: map[string]string{"q1": "仓库风格"}},
+		"elapsedSeconds": 30,
+	})
 	defer response.Body.Close()
 	if response.StatusCode != http.StatusOK {
 		t.Fatalf("draft status = %d, want 200", response.StatusCode)
 	}
 
-	response, err = http.Post(server.URL+"/api/v1/subjective-items/case-1/attempts", "application/json", strings.NewReader(`{"answer":{"kind":"case","responses":{"q1":"仓库风格"}},"elapsedSeconds":40}`))
-	if err != nil {
-		t.Fatal(err)
-	}
+	response = doJSON(t, client, http.MethodPost, server.URL+"/api/v1/subjective-items/case-1/attempts", map[string]any{
+		"answer":         domain.SubjectiveAnswer{Kind: domain.ItemTypeCase, Responses: map[string]string{"q1": "仓库风格"}},
+		"elapsedSeconds": 40,
+	})
 	response.Body.Close()
 	if response.StatusCode != http.StatusBadRequest {
 		t.Fatalf("incomplete submission status = %d, want 400", response.StatusCode)
 	}
 
-	response, err = http.Post(server.URL+"/api/v1/subjective-items/case-1/attempts", "application/json", strings.NewReader(`{"answer":{"kind":"case","responses":{"q1":"仓库风格","q2":"便于共享数据。"}},"elapsedSeconds":120}`))
-	if err != nil {
-		t.Fatal(err)
-	}
+	response = doJSON(t, client, http.MethodPost, server.URL+"/api/v1/subjective-items/case-1/attempts", map[string]any{
+		"answer":         domain.SubjectiveAnswer{Kind: domain.ItemTypeCase, Responses: map[string]string{"q1": "仓库风格", "q2": "便于共享数据。"}},
+		"elapsedSeconds": 120,
+	})
 	defer response.Body.Close()
 	if response.StatusCode != http.StatusCreated {
 		t.Fatalf("submission status = %d, want 201", response.StatusCode)
@@ -136,10 +123,7 @@ func TestSubjectivePracticeFlow(t *testing.T) {
 		t.Fatalf("submission missing comparison data: %#v", attempt)
 	}
 
-	response, err = http.Get(server.URL + "/api/v1/subjective-items/case-1/attempts")
-	if err != nil {
-		t.Fatal(err)
-	}
+	response = doJSON(t, client, http.MethodGet, server.URL+"/api/v1/subjective-items/case-1/attempts", nil)
 	defer response.Body.Close()
 	var history struct {
 		Items []domain.SubjectiveAttempt `json:"items"`
@@ -151,15 +135,7 @@ func TestSubjectivePracticeFlow(t *testing.T) {
 		t.Fatalf("unexpected history: %#v", history.Items)
 	}
 
-	request, err = http.NewRequest(http.MethodPut, server.URL+"/api/v1/subjective-attempts/1/rating", strings.NewReader(`{"rating":"good"}`))
-	if err != nil {
-		t.Fatal(err)
-	}
-	request.Header.Set("Content-Type", "application/json")
-	response, err = http.DefaultClient.Do(request)
-	if err != nil {
-		t.Fatal(err)
-	}
+	response = doJSON(t, client, http.MethodPut, server.URL+"/api/v1/subjective-attempts/1/rating", map[string]string{"rating": "good"})
 	defer response.Body.Close()
 	if response.StatusCode != http.StatusOK {
 		t.Fatalf("rating status = %d, want 200", response.StatusCode)
@@ -169,17 +145,63 @@ func TestSubjectivePracticeFlow(t *testing.T) {
 func TestSubjectiveDraftRejectsUnknownFields(t *testing.T) {
 	server := newSubjectiveServer(t)
 	defer server.Close()
-	request, err := http.NewRequest(http.MethodPut, server.URL+"/api/v1/subjective-items/case-1/draft", strings.NewReader(`{"answer":{"kind":"case"},"unknown":true}`))
-	if err != nil {
-		t.Fatal(err)
-	}
-	request.Header.Set("Content-Type", "application/json")
-	response, err := http.DefaultClient.Do(request)
-	if err != nil {
-		t.Fatal(err)
-	}
+	client := registerTestUser(t, server.URL, "subjective.strict")
+	response := doJSON(t, client, http.MethodPut, server.URL+"/api/v1/subjective-items/case-1/draft", map[string]any{
+		"answer":  domain.SubjectiveAnswer{Kind: domain.ItemTypeCase},
+		"unknown": true,
+	})
 	defer response.Body.Close()
 	if response.StatusCode != http.StatusBadRequest {
 		t.Fatalf("status = %d, want 400", response.StatusCode)
 	}
+}
+
+func TestSubjectiveLearningRecordsAreAccountIsolated(t *testing.T) {
+	server := newSubjectiveServer(t)
+	defer server.Close()
+	first := registerTestUser(t, server.URL, "subjective.first")
+	second := registerTestUser(t, server.URL, "subjective.second")
+
+	firstDraft := map[string]any{
+		"answer":         domain.SubjectiveAnswer{Kind: domain.ItemTypeCase, Responses: map[string]string{"q1": "第一个账号的草稿"}},
+		"elapsedSeconds": 25,
+	}
+	response := doJSON(t, first, http.MethodPut, server.URL+"/api/v1/subjective-items/case-1/draft", firstDraft)
+	assertStatus(t, response, http.StatusOK)
+	response.Body.Close()
+
+	response = doJSON(t, second, http.MethodGet, server.URL+"/api/v1/subjective-items/case-1/draft", nil)
+	assertStatus(t, response, http.StatusOK)
+	var draft struct {
+		Draft *domain.SubjectiveDraft `json:"draft"`
+	}
+	decodeResponse(t, response, &draft)
+	if draft.Draft != nil {
+		t.Fatalf("second account can see first account draft: %#v", draft.Draft)
+	}
+
+	response = doJSON(t, first, http.MethodPost, server.URL+"/api/v1/subjective-items/case-1/attempts", map[string]any{
+		"answer": domain.SubjectiveAnswer{Kind: domain.ItemTypeCase, Responses: map[string]string{
+			"q1": "仓库风格",
+			"q2": "便于共享数据。",
+		}},
+		"elapsedSeconds": 120,
+	})
+	assertStatus(t, response, http.StatusCreated)
+	var attempt domain.SubjectiveAttempt
+	decodeResponse(t, response, &attempt)
+
+	response = doJSON(t, second, http.MethodGet, server.URL+"/api/v1/subjective-items/case-1/attempts", nil)
+	assertStatus(t, response, http.StatusOK)
+	var history struct {
+		Items []domain.SubjectiveAttempt `json:"items"`
+	}
+	decodeResponse(t, response, &history)
+	if len(history.Items) != 0 {
+		t.Fatalf("second account can see first account history: %#v", history.Items)
+	}
+
+	response = doJSON(t, second, http.MethodPut, server.URL+"/api/v1/subjective-attempts/"+strconv.FormatInt(attempt.ID, 10)+"/rating", map[string]string{"rating": "easy"})
+	assertStatus(t, response, http.StatusNotFound)
+	response.Body.Close()
 }

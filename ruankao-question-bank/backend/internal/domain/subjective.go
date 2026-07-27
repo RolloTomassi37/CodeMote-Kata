@@ -118,6 +118,7 @@ type SubjectiveDraftInput struct {
 
 type SubjectiveDraft struct {
 	ItemID         string           `json:"itemId"`
+	UserID         int64            `json:"-"`
 	Answer         SubjectiveAnswer `json:"answer"`
 	ElapsedSeconds int              `json:"elapsedSeconds"`
 	UpdatedAt      time.Time        `json:"updatedAt"`
@@ -132,6 +133,7 @@ type SubjectiveAttemptInput struct {
 
 type SubjectiveAttempt struct {
 	ID              int64            `json:"id"`
+	UserID          int64            `json:"-"`
 	ItemID          string           `json:"itemId"`
 	Answer          SubjectiveAnswer `json:"answer"`
 	ReferenceAnswer SubjectiveAnswer `json:"referenceAnswer,omitempty"`

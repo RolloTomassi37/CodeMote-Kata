@@ -40,6 +40,14 @@ func currentUser(ctx context.Context) (domain.User, bool) {
 	return user, ok
 }
 
+func requireUser(w http.ResponseWriter, r *http.Request, message string) (domain.User, bool) {
+	user, ok := currentUser(r.Context())
+	if !ok {
+		writeError(w, http.StatusUnauthorized, message)
+	}
+	return user, ok
+}
+
 func (a *API) register(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "no-store")
 	username, password, ok := decodeCredentials(w, r)

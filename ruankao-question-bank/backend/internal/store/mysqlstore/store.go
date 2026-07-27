@@ -136,7 +136,7 @@ WHERE question_id IN (`+strings.Join(placeholders, ",")+`) ORDER BY display_orde
 	return rows.Err()
 }
 
-func (s *Store) SaveAttempt(ctx context.Context, input domain.AttemptInput) (domain.AttemptResult, error) {
+func (s *Store) SaveAttempt(ctx context.Context, userID int64, input domain.AttemptInput) (domain.AttemptResult, error) {
 	question, err := s.GetQuestion(ctx, input.QuestionID)
 	if err != nil {
 		return domain.AttemptResult{}, err
@@ -148,29 +148,79 @@ func (s *Store) SaveAttempt(ctx context.Context, input domain.AttemptInput) (dom
 		return domain.AttemptResult{}, fmt.Errorf("invalid rating")
 	}
 	answeredAt := time.Now()
-	dbResult, err := s.db.ExecContext(ctx, `INSERT INTO rq_attempts
-(question_id, selected_answer, is_correct, rating, answered_at) VALUES (?, ?, ?, NULLIF(?, ''), ?)`,
-		question.ID, input.Selected, input.Selected == question.Answer, input.Rating, answeredAt)
-	if err != nil {
-		return domain.AttemptResult{}, err
+	insertSQL := `INSERT INTO rq_attempts
+(user_id, question_id, selected_answer, is_correct, rating, answered_at) VALUES (?, ?, ?, ?, NULLIF(?, ''), ?)`
+	insertArgs := []any{userID, question.ID, input.Selected, input.Selected == question.Answer, input.Rating, answeredAt}
+	var dbResult sql.Result
+	if input.SessionID > 0 {
+		tx, err := s.db.BeginTx(ctx, nil)
+		if err != nil {
+			return domain.AttemptResult{}, err
+		}
+		defer tx.Rollback()
+		var existingAttempt sql.NullInt64
+		err = tx.QueryRowContext(ctx, `SELECT items.attempt_id
+FROM rq_practice_session_items items
+JOIN rq_practice_sessions sessions ON sessions.id=items.session_id
+WHERE sessions.id=? AND sessions.user_id=? AND sessions.status='active' AND items.question_id=?
+FOR UPDATE`, input.SessionID, userID, question.ID).Scan(&existingAttempt)
+		if errors.Is(err, sql.ErrNoRows) {
+			return domain.AttemptResult{}, domain.ErrNotFound
+		}
+		if err != nil {
+			return domain.AttemptResult{}, err
+		}
+		if existingAttempt.Valid {
+			_ = tx.Rollback()
+			session, err := s.getPracticeSession(ctx, userID, input.SessionID)
+			if err != nil {
+				return domain.AttemptResult{}, err
+			}
+			for _, item := range session.Items {
+				if item.Question.ID == question.ID && item.SessionAttempt != nil {
+					return *item.SessionAttempt, nil
+				}
+			}
+			return domain.AttemptResult{}, domain.ErrNotFound
+		}
+		dbResult, err = tx.ExecContext(ctx, insertSQL, insertArgs...)
+		if err != nil {
+			return domain.AttemptResult{}, err
+		}
+		attemptID, err := dbResult.LastInsertId()
+		if err != nil {
+			return domain.AttemptResult{}, err
+		}
+		if _, err := tx.ExecContext(ctx, `UPDATE rq_practice_session_items SET attempt_id=?
+WHERE session_id=? AND question_id=?`, attemptID, input.SessionID, question.ID); err != nil {
+			return domain.AttemptResult{}, err
+		}
+		if err := tx.Commit(); err != nil {
+			return domain.AttemptResult{}, err
+		}
+	} else {
+		dbResult, err = s.db.ExecContext(ctx, insertSQL, insertArgs...)
+		if err != nil {
+			return domain.AttemptResult{}, err
+		}
 	}
 	attemptID, err := dbResult.LastInsertId()
 	if err != nil {
 		return domain.AttemptResult{}, err
 	}
 	return domain.AttemptResult{
-		ID: attemptID, QuestionID: question.ID, Selected: input.Selected, Correct: input.Selected == question.Answer,
+		ID: attemptID, UserID: userID, QuestionID: question.ID, Selected: input.Selected, Correct: input.Selected == question.Answer,
 		Answer: question.Answer, Analysis: question.Analysis, KnowledgeZh: question.KnowledgeZh,
 		KnowledgeEn: question.KnowledgeEn, Source: question.Source,
 		Rating: input.Rating, AnsweredAt: answeredAt,
 	}, nil
 }
 
-func (s *Store) UpdateAttemptRating(ctx context.Context, id int64, rating string) error {
+func (s *Store) UpdateAttemptRating(ctx context.Context, userID, id int64, rating string) error {
 	if rating != "again" && rating != "hard" && rating != "good" && rating != "easy" {
 		return fmt.Errorf("invalid rating")
 	}
-	result, err := s.db.ExecContext(ctx, "UPDATE rq_attempts SET rating=? WHERE id=?", rating, id)
+	result, err := s.db.ExecContext(ctx, "UPDATE rq_attempts SET rating=? WHERE id=? AND user_id=?", rating, id, userID)
 	if err != nil {
 		return err
 	}
@@ -204,7 +254,8 @@ ON DUPLICATE KEY UPDATE created_at=created_at`, userID, id)
 
 func (s *Store) GetStats(ctx context.Context, userID int64) (domain.Stats, error) {
 	var stats domain.Stats
-	err := s.db.QueryRowContext(ctx, `SELECT COUNT(*), COALESCE(SUM(is_correct), 0) FROM rq_attempts`).Scan(&stats.Answered, &stats.Correct)
+	err := s.db.QueryRowContext(ctx, `SELECT COUNT(*), COALESCE(SUM(is_correct), 0) FROM rq_attempts WHERE user_id=?`, userID).
+		Scan(&stats.Answered, &stats.Correct)
 	if err != nil {
 		return stats, err
 	}

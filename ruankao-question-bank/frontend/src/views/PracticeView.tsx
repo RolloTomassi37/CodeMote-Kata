@@ -1,4 +1,4 @@
-import { BookOpenCheck, FileSearch, PenLine } from "lucide-react";
+import { BookOpenCheck, FileSearch, LogIn, PenLine } from "lucide-react";
 import { useEffect, useState } from "react";
 import { FiltersPanel } from "../components/FiltersPanel";
 import { QuestionCard } from "../components/QuestionCard";
@@ -41,6 +41,10 @@ export function PracticeView({ user, onRequireAuth, onStatsChange }: Props) {
     document.addEventListener("keydown", handleKey);
     return () => document.removeEventListener("keydown", handleKey);
   }, [activeSubject, bank]);
+  const generatePaper = () => {
+    if (bank.answeredIds.size > 0 && !window.confirm("当前试卷已有作答记录，确认生成一套新试卷吗？")) return;
+    void bank.generate();
+  };
 
   return (
     <div className="practice-page">
@@ -57,21 +61,22 @@ export function PracticeView({ user, onRequireAuth, onStatsChange }: Props) {
         })}
       </div>
 
-      {activeSubject === "综合知识" ? (
+      {activeSubject === "综合知识" && user ? (
         <>
           <FiltersPanel
-            filters={bank.filters}
+            criteria={bank.criteria}
             meta={bank.meta}
-            authenticated={Boolean(user)}
-            onRequireAuth={onRequireAuth}
-            onChange={bank.setFilters}
+            session={bank.session}
+            saving={bank.saving}
+            onChange={bank.setCriteria}
+            onGenerate={generatePaper}
           />
           <div className="practice-grid">
             <main className="main-column">
               <header className="session-head">
                 <div>
-                  <h1>系统架构真题训练</h1>
-                  <p>{bank.current ? `${bank.current.year} ${bank.current.season} · ${bank.current.subject}` : "正在准备题目"} · 共 {bank.questions.length} 题</p>
+                  <h1>综合知识 · 50 题随机卷</h1>
+                  <p>{bank.current ? `${bank.current.year} ${bank.current.season} · ${bank.current.topic}` : "正在生成试卷"} · 共 {bank.questions.length} 题</p>
                 </div>
                 <div className="session-progress">
                   <strong>{bank.questions.length ? bank.index + 1 : 0} / {bank.questions.length}</strong>
@@ -79,12 +84,40 @@ export function PracticeView({ user, onRequireAuth, onStatsChange }: Props) {
                 </div>
               </header>
               {bank.error && <div className="error-banner" role="alert"><span>{bank.error}</span><button type="button" onClick={() => bank.setError(null)}>关闭</button></div>}
-              <QuestionCard question={bank.current} index={bank.index} total={bank.questions.length} selected={bank.selected} result={bank.result} loading={bank.loading} saving={bank.saving} onSelect={bank.setSelected} onSubmit={() => void bank.submit()} onRate={(rating) => void bank.rate(rating)} onMove={bank.moveTo} onToggleFavorite={() => void bank.toggleFavorite()} />
+              <QuestionCard
+                question={bank.current}
+                index={bank.index}
+                total={bank.questions.length}
+                selected={bank.selected}
+                result={bank.result}
+                seenBefore={bank.currentItem?.seenBefore ?? false}
+                attemptCount={bank.currentItem?.attemptCount ?? 0}
+                loading={bank.loading}
+                saving={bank.saving}
+                onSelect={bank.setSelected}
+                onSubmit={() => void bank.submit()}
+                onRate={(rating) => void bank.rate(rating)}
+                onMove={bank.moveTo}
+                onToggleFavorite={() => void bank.toggleFavorite()}
+              />
             </main>
-            <SessionPanel questions={bank.questions} index={bank.index} answeredIds={bank.answeredIds} stats={bank.stats} onMove={bank.moveTo} />
+            <SessionPanel questions={bank.questions} index={bank.index} answeredIds={bank.answeredIds} wrongIds={bank.wrongIds} seenIds={bank.seenIds} stats={bank.stats} onMove={bank.moveTo} />
           </div>
         </>
-      ) : <SubjectivePractice subject={activeSubject} catalog={catalog.find((item) => item.subject === activeSubject)} />}
+      ) : activeSubject !== "综合知识" && user ? (
+        <SubjectivePractice subject={activeSubject} catalog={catalog.find((item) => item.subject === activeSubject)} />
+      ) : (
+        <section className="account-required" aria-labelledby="account-required-title">
+          <div>
+            <LogIn size={24} aria-hidden="true" />
+            <h2 id="account-required-title">登录后开始{activeSubject}</h2>
+            <p>{activeSubject === "综合知识" ? "随机试卷、当前进度和已刷记录都会独立保存在你的账号下。" : "草稿、提交历史、学习时长和自评都会独立保存在你的账号下。"}</p>
+            <button className="primary-button" type="button" onClick={onRequireAuth}>
+              <LogIn size={16} />登录学习账号
+            </button>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

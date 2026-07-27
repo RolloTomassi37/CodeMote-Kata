@@ -7,7 +7,6 @@ import (
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
-	"strings"
 	"testing"
 
 	"ruankao-question-bank/backend/internal/domain"
@@ -35,16 +34,17 @@ func TestAIExplanationCachesAndSupportsRefresh(t *testing.T) {
 		store, explainer, slog.New(slog.NewTextHandler(io.Discard, nil)), "",
 	))
 	defer server.Close()
+	client := registerTestUser(t, server.URL, "ai.explanation")
 
-	first := requestAIExplanation(t, server.URL, false)
+	first := requestAIExplanation(t, client, server.URL, false)
 	if first.Content != "AI 解析：CBAM 主要关注什么？" || first.Cached {
 		t.Fatalf("first response = %#v", first)
 	}
-	second := requestAIExplanation(t, server.URL, false)
+	second := requestAIExplanation(t, client, server.URL, false)
 	if !second.Cached || explainer.calls != 1 {
 		t.Fatalf("cached response = %#v, calls = %d", second, explainer.calls)
 	}
-	refreshed := requestAIExplanation(t, server.URL, true)
+	refreshed := requestAIExplanation(t, client, server.URL, true)
 	if refreshed.Cached || explainer.calls != 2 {
 		t.Fatalf("refreshed response = %#v, calls = %d", refreshed, explainer.calls)
 	}
@@ -58,35 +58,21 @@ func TestAIExplanationReturnsServiceUnavailableWhenNotConfigured(t *testing.T) {
 		store, nil, slog.New(slog.NewTextHandler(io.Discard, nil)), "",
 	))
 	defer server.Close()
+	anonymous := doJSON(t, http.DefaultClient, http.MethodPost, server.URL+"/api/v1/questions/q1/ai-explanation", map[string]bool{"refresh": false})
+	assertStatus(t, anonymous, http.StatusUnauthorized)
+	anonymous.Body.Close()
+	client := registerTestUser(t, server.URL, "ai.unavailable")
 
-	response, err := http.Post(
-		server.URL+"/api/v1/questions/q1/ai-explanation",
-		"application/json",
-		strings.NewReader(`{"refresh":false}`),
-	)
-	if err != nil {
-		t.Fatal(err)
-	}
+	response := doJSON(t, client, http.MethodPost, server.URL+"/api/v1/questions/q1/ai-explanation", map[string]bool{"refresh": false})
 	defer response.Body.Close()
 	if response.StatusCode != http.StatusServiceUnavailable {
 		t.Fatalf("status = %d", response.StatusCode)
 	}
 }
 
-func requestAIExplanation(t *testing.T, baseURL string, refresh bool) domain.AIExplanation {
+func requestAIExplanation(t *testing.T, client *http.Client, baseURL string, refresh bool) domain.AIExplanation {
 	t.Helper()
-	body := `{"refresh":false}`
-	if refresh {
-		body = `{"refresh":true}`
-	}
-	response, err := http.Post(
-		baseURL+"/api/v1/questions/q1/ai-explanation",
-		"application/json",
-		strings.NewReader(body),
-	)
-	if err != nil {
-		t.Fatal(err)
-	}
+	response := doJSON(t, client, http.MethodPost, baseURL+"/api/v1/questions/q1/ai-explanation", map[string]bool{"refresh": refresh})
 	defer response.Body.Close()
 	if response.StatusCode != http.StatusOK {
 		t.Fatalf("status = %d", response.StatusCode)

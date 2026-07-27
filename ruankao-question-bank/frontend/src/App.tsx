@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
-import { AuthDialog } from "./components/AuthDialog";
 import { AppHeader } from "./components/AppHeader";
 import { AppSidebar } from "./components/AppSidebar";
 import { getCurrentUser, logout } from "./lib/api";
+import { AuthPage } from "./views/AuthPage";
 import { PracticeView } from "./views/PracticeView";
 import { VersionsView } from "./views/VersionsView";
 import type { Stats, User, ViewName } from "./types";
@@ -16,7 +16,6 @@ export default function App() {
   const [stats, setStats] = useState<Stats>(emptyStats);
   const [user, setUser] = useState<User | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
-  const [authOpen, setAuthOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">(() => localStorage.getItem("ruankao-theme") === "dark" ? "dark" : "light");
   useEffect(() => {
     const handleHash = () => setView(viewFromHash());
@@ -25,22 +24,58 @@ export default function App() {
   }, []);
   useEffect(() => {
     getCurrentUser()
-      .then(setUser)
+      .then((currentUser) => {
+        setUser(currentUser);
+        if (!currentUser) window.location.hash = "/login";
+        if (currentUser && window.location.hash === "#/login") window.location.hash = "/";
+      })
       .catch((reason) => console.error("load current user", reason))
       .finally(() => setAuthLoading(false));
+  }, []);
+  useEffect(() => {
+    const handleUnauthorized = () => {
+      setUser(null);
+      setStats(emptyStats);
+      window.location.hash = "/login";
+    };
+    window.addEventListener("codemote:unauthorized", handleUnauthorized);
+    return () => window.removeEventListener("codemote:unauthorized", handleUnauthorized);
   }, []);
   useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem("ruankao-theme", theme); }, [theme]);
   const navigate = useCallback((next: ViewName) => { window.location.hash = next === "versions" ? "/versions" : "/"; }, []);
   const updateStats = useCallback((next: Stats) => setStats(next), []);
-  const openAuth = useCallback(() => setAuthOpen(true), []);
+  const showLogin = useCallback(() => {
+    setUser(null);
+    setStats(emptyStats);
+    window.location.hash = "/login";
+  }, []);
   const handleLogout = useCallback(async () => {
     try {
       await logout();
-      setUser(null);
     } catch (reason) {
       console.error("logout", reason);
+    } finally {
+      showLogin();
     }
-  }, []);
+  }, [showLogin]);
+  const toggleTheme = useCallback(() => setTheme((value) => value === "dark" ? "light" : "dark"), []);
+
+  if (authLoading) {
+    return (
+      <div className="auth-loading-page" role="status">
+        <span className="auth-mark"><img src="/codemote-kata-logo.png" alt="" /></span>
+        <strong>正在验证会话</strong>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <AuthPage theme={theme} onToggleTheme={toggleTheme} onAuthenticated={(nextUser) => {
+      setUser(nextUser);
+      window.location.hash = "/";
+    }} />;
+  }
+
   return (
     <div className="workspace-shell">
       <AppSidebar view={view} stats={stats} user={user} onNavigate={navigate} />
@@ -49,20 +84,14 @@ export default function App() {
           view={view}
           theme={theme}
           user={user}
-          authLoading={authLoading}
           onNavigate={navigate}
-          onToggleTheme={() => setTheme((value) => value === "dark" ? "light" : "dark")}
-          onOpenAuth={openAuth}
+          onToggleTheme={toggleTheme}
           onLogout={handleLogout}
         />
         {view === "practice" ? (
-          <PracticeView user={user} onRequireAuth={openAuth} onStatsChange={updateStats} />
+          <PracticeView key={user.id} user={user} onRequireAuth={showLogin} onStatsChange={updateStats} />
         ) : <VersionsView />}
       </div>
-      <AuthDialog open={authOpen} onClose={() => setAuthOpen(false)} onAuthenticated={(nextUser) => {
-        setUser(nextUser);
-        setAuthOpen(false);
-      }} />
     </div>
   );
 }

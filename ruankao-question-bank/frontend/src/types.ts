@@ -2,6 +2,8 @@ export type ViewName = "practice" | "versions";
 export type Rating = "again" | "hard" | "good" | "easy";
 export type ExamSubject = "综合知识" | "案例分析" | "论文";
 export type SubjectiveKind = "case" | "essay";
+export type PracticeMode = "default" | "topic" | "year" | "custom";
+export type PracticeProfile = "balanced" | "unseen" | "review" | "random";
 
 export interface User {
   id: number;
@@ -74,6 +76,47 @@ export interface Filters {
   recallOnly: boolean;
   favoriteOnly: boolean;
   search: string;
+}
+
+export interface PracticeCriteria {
+  mode: PracticeMode;
+  profile: PracticeProfile;
+  year?: number;
+  topic?: string;
+  recallOnly: boolean;
+  favoriteOnly: boolean;
+}
+
+export interface PracticeTopic {
+  name: string;
+  count: number;
+}
+
+export interface PracticeMeta {
+  years: number[];
+  topics: PracticeTopic[];
+  profiles: PracticeProfile[];
+  questionCount: number;
+}
+
+export interface PracticeSessionItem {
+  position: number;
+  question: Question;
+  seenBefore: boolean;
+  attemptCount: number;
+  sessionAttempt?: AttemptResult;
+}
+
+export interface PracticeSession {
+  id: number;
+  criteria: PracticeCriteria;
+  randomSeed: number;
+  questionCount: number;
+  fallbackCount: number;
+  currentIndex: number;
+  items: PracticeSessionItem[];
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface SubjectCatalogEntry {
