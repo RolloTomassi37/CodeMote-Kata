@@ -1,0 +1,14 @@
+private/
+previews/
+public/sky.jpg
+__pycache__/
+*.sqlite*
+*.db
+*.pem
+*.key
+*.log
+.venv/
+.env*
+*.tar.gz
+*.zip
+node_modules/

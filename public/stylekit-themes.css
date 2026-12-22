@@ -1,0 +1,467 @@
+/* Inter Variable · @fontsource-variable/inter · SIL OFL 1.1
+Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) Inter-Italic[opsz,wght].ttf: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+@font-face {font-family:'Inter';font-weight:100 900;font-display:swap;src:url("./inter-latin.woff2?v=8") format('woff2')}
+/* 架构自习室 · 企业简洁风 / macOS 毛玻璃。接在原版 style.css 后。
+   mono 与 atom 沿用自习室的日间和夜间开关。 */
+:root[data-theme=mono] {
+  --font: 'Inter', 'PingFang SC','Microsoft YaHei UI',system-ui,sans-serif;
+  --display: var(--font);
+  --bg:#f8fafc; --panel:white; --canvas:#fff; --rail:#fff; --ghost:#f1f5f9; --track:#e5ebf4;
+  --ink:#0f172a; --inverse:#fff; --muted:#586982; --machine:#64748b; --copy:#334155;
+  --brand:#1e40af; --focus:#3b82f6; --link:#1e40af; --hot:#193994; --chosen:#eaf2ff;
+  --line:#e2e8f0; --rim:#cad4e0; --float:#fff; --field:#cdd5e0;
+  --good:#047651; --good-edge:#10a77a; --good-tint:#ecfdf5;
+  --bad:#b42335; --bad-edge:#dc5265; --bad-tint:#fff1f2;
+  --warn:#975600; --warn-tint:#fff6dd; --hover:#f1f6fd;
+  --radius:8px; --card:12px; --surface-shadow:0 1px 2px rgba(15,23,42,.06);
+  --popup-shadow:0 14px 42px #0f172a1f,0 2px 8px #0f172a0d;
+}
+:root[data-theme=atom] {
+  --font:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI','PingFang SC','Microsoft YaHei UI',system-ui,sans-serif;
+  --display:var(--font); --serif:Georgia,'New York','Times New Roman',serif;
+  --code:'SF Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+  background-color:#000000; --bg:#000000; --panel:#2c2c2e; --canvas:#202125; --rail:#3a3a3c; --ghost:#ffffff10; --track:#ffffff26;
+  --ink:#fafafc; --inverse:#fff; --muted:#c2c5ce; --machine:#b8bdc8; --copy:#e0e3ea;
+  --brand:#0a84ff; --focus:#63b2ff; --link:#89c6ff; --hot:#198fff; --chosen:#0a84ff32;
+  --line:#ffffff1f; --rim:#ffffff38; --float:#3a3a3c; --field:#ffffff38;
+  --good:#81ec9d; --good-edge:#30d158; --good-tint:#1e392f;
+  --bad:#ffaaa3; --bad-edge:#ff695e; --bad-tint:#482d32;
+  --warn:#ffbc58; --warn-tint:#482f1a; --hover:#ffffff12;
+  --radius:6px; --card:14px; --surface-shadow:none; --popup-shadow:0 12px 40px #06091340;
+}
+/* 一套题目和操作，两种表面 */
+:root[data-theme] body {font-family:var(--font); background-color:var(--bg); color:var(--ink)}
+:root[data-theme] ::selection {color:white;background-color:#175eb7}
+:root[data-theme] :focus-visible {outline:2px solid var(--focus);outline-offset:3px}
+:root[data-theme] :is(.prefs,.remember) input {accent-color:var(--brand)}
+[data-theme] :is(input,textarea) {caret-color:var(--link)}
+:root[data-theme] :is(.input,.field,.secure .input):focus-within {border-color:var(--focus);outline:2px solid var(--focus);outline-offset:2px}
+:root[data-theme] :is(.input,.field) input {outline:0}
+[data-theme] :is(h1,h2,h3) {letter-spacing:-.02em}
+[data-theme] h2 {font-size:20px;font-weight:650}
+[data-theme] h3 {font-size:17px;font-weight:620}
+[data-theme] :is(.edition strong,.mast h1,.brand) {-webkit-text-stroke:0}
+[data-theme] header {background:var(--panel);border-bottom:1px solid var(--line)}
+[data-theme] .top {height:64px;border:0}
+[data-theme] .brand {font-size:18px;font-weight:700;letter-spacing:-.02em;gap:8px}
+[data-theme] .brand svg {width:28px;height:30px;color:var(--brand)}
+[data-theme] .tools {gap:9px}
+[data-theme] :is(.deskNav button,.unit,.cta,.soft,.primary,.link) {font-weight:550}
+[data-theme] .deskNav .on {font-weight:650;color:var(--link)}
+[data-theme] .deskNav .on:after {background:var(--brand);bottom:-8px}
+:root[data-theme] .appearance {height:34px;background:var(--ghost);border:1px solid var(--line);border-radius:calc(var(--radius) + 2px)}
+:root[data-theme] .appearance button {width:34px;height:28px;color:var(--muted);border-radius:var(--radius)}
+[data-theme] .appearance span {display:none}
+:root[data-theme] .appearance:before {background:var(--float);border-radius:var(--radius);box-shadow:0 1px 3px #0001}
+:root[data-theme] .appearance [aria-pressed=true] {color:var(--link)}
+:root[data-theme] :is(.tools .circle,.searchButton) {height:36px;color:var(--muted);background:var(--ghost);border-radius:var(--radius)}
+[data-theme] .tools .circle {width:36px}
+[data-theme] .searchButton {padding-inline:11px}
+[data-theme] .searchButton kbd {background:var(--panel);border-color:var(--line);border-radius:4px}
+:root[data-theme] :is(.corner,.circle,.soft,.primary,.link,.chips button,.badge,.opt,.control .sheetBtn,.coachBtn,.conf button,.cta,.seg,.input,select,textarea,.grade input,.field,.numbers button,.segments,.segments i,.divider svg) {border-radius:var(--radius)}
+[data-theme] .input, [data-theme] select, [data-theme] textarea, [data-theme] .grade input {border-color:var(--field)}
+[data-theme] .cta,[data-theme] .control .cta {gap:12px;min-height:44px;padding:0 17px;font-size:14px}
+:root[data-theme] .cta i {width:auto;height:auto;color:currentColor;background:none;box-shadow:none}
+[data-theme] .cta i svg {width:18px;height:18px}
+:root[data-theme] :is(.cta,.primary,.dock button.orb,.stepHead .sun),[data-theme] #ask button {background:var(--brand);color:white}
+:root[data-theme] #ask button {border-radius:var(--radius)}
+:root[data-theme] :is(.soft,.sheetBtn,.chips button) {background:var(--ghost);color:var(--copy)}
+:root[data-theme] .soft svg {color:inherit}
+:root[data-theme] :is(.tutor .guide .soft,.coachBtn,.conf .self,.hilite,.me) {background:var(--chosen);color:var(--link)}
+[data-theme] .hilite .rowmain small {color:var(--link)}
+:root[data-theme] :is(.dock button.on,.link,.inklink,.modelLine b svg,.row .badge,.unit svg:first-child,.count svg:first-child) {color:var(--link)}
+[data-theme] .inklink {border-color:transparent}
+[data-theme] :is(.cta,.primary,.soft,.inklink,.corner,.circle,.row,.opt,.deskNav button) {touch-action:manipulation}
+:root[data-theme] .cta:disabled {cursor:default}
+:root[data-theme] .numbers button.on {color:white}
+:root[data-theme] .field:focus-within {border-color:var(--focus)}
+[data-theme] :is(.control,.dock) {transition-property:background-color,border-color;transition-duration:150ms}
+[data-theme] .dock button.on::after {background-color:var(--brand)}
+:root[data-theme] :is(.tile,.glass:not(.seg),.deck,dialog,.control,.dock) {border-radius:var(--card);box-shadow:var(--surface-shadow)}
+:root[data-theme] :is(dialog,.dock,.control) {box-shadow:var(--popup-shadow)}
+[data-theme] :is(.meter b,.label .num,.detail b,mark,footer b,.count b) {font-family:var(--font);font-weight:650;font-variant-numeric:tabular-nums}
+[data-theme] .meter b {font-size:clamp(44px,4vw,58px);letter-spacing:-.05em}
+[data-theme] .meter span {font:500 16px var(--font)}
+:root[data-theme] .meter em {font-size:13px;font-weight:600;padding:4px 9px;background-color:var(--chosen);color:var(--link)}
+[data-theme] .progress {height:7px}
+[data-theme] :is(.progress i,.blocks .filled),[data-theme] .steps .live::after {background:var(--brand)}
+[data-theme] .security progress::-webkit-progress-value {background:var(--brand)}
+[data-theme] .security progress::-moz-progress-bar {background:var(--brand)}
+[data-theme] .label {gap:11px}
+[data-theme] .label .num {color:var(--link);width:38px;height:38px;border-radius:var(--radius);display:grid;place-items:center;border:0;font-size:15px;padding:0;background:var(--chosen)}
+[data-theme] .label h2 {font-size:18px;font-weight:650}
+[data-theme] .corner {background:transparent;color:var(--muted)}
+[data-theme] .seal {width:18%;right:5%}
+[data-theme] .seal svg {color:var(--brand)}
+[data-theme] .seal b {background:var(--brand);color:white;font-size:21px}
+[data-theme] .micro {font-family:var(--font);font-size:11px;font-weight:600;letter-spacing:.14em}
+[data-theme] .mast h1 {font-family:var(--font);font-weight:720;line-height:.93;transform:none;letter-spacing:-.055em;margin-left:-.045em}
+[data-theme] .mast h1 i {width:.16em;height:.16em;margin-left:.045em;background:var(--brand)}
+[data-theme] .edition {font-size:clamp(23px,2.2vw,32px);gap:14px}
+[data-theme] .edition strong {font-weight:650}
+[data-theme] mark {color:var(--link);background:var(--chosen);padding:.18em .3em .2em;border-radius:var(--radius);font-size:.86em;letter-spacing:-.03em}
+[data-theme] .qtag mark {font-size:21px}
+[data-theme] .studyTitle h1 i {background:var(--brand)}
+[data-theme] .heading h1,[data-theme] .studyTitle h1 {font-size:28px;font-weight:660}
+[data-theme] .mast {gap:18px}
+[data-theme] .cover {margin:32px 0 24px}
+[data-theme] .tiles {gap:20px}
+[data-theme] .tiles>.tile {min-height:238px}
+[data-theme] .unit {height:46px;font-size:14px}
+[data-theme] .deck .tag {font-size:12px}
+[data-theme] .deck .tag i {background:var(--brand);width:7px;height:7px}
+[data-theme] .sky::after {background:linear-gradient(28deg,#041636df,transparent 60%)}
+[data-theme] .deck .caption {color:white}
+[data-theme] .caption h2 {font-size:30px;font-weight:700}
+[data-theme] .seg {background:var(--ghost)}
+[data-theme] .seg button {height:34px;font-size:13px;font-weight:550;border-radius:var(--radius)}
+:root[data-theme] .segments {background:var(--ghost);box-shadow:none}
+:root[data-theme] .segments i {background:var(--float);box-shadow:0 1px 4px #0002}
+:root[data-theme] .segments .picked, :root[data-theme] .seg button.on {color:var(--link)}
+:root[data-theme] .seg button.on {background:var(--float);box-shadow:var(--surface-shadow);border-radius:calc(var(--radius) - 2px)}
+:root[data-theme] :is(.numbers,.chips) button.on {color:white;background:var(--brand);border-radius:var(--radius)}
+[data-theme] .numbers button.draft:not(.on) {color:var(--warn)}
+[data-theme] .row.item .grow + svg {color:var(--warn)}
+:root[data-theme] .qtools .marked {color:var(--warn);background:var(--warn-tint)}
+:root[data-theme] :is(.question,.prose,.opt,.result,.feedback,.answer,.reply) {color:var(--ink)}
+:root[data-theme] :is(.tip p,.note p,.summary p,.copy p) {color:var(--copy)}
+[data-theme] .opt {border-color:var(--field);background:var(--canvas)}
+[data-theme] .opt b {color:var(--copy);border-radius:var(--radius);font-family:var(--font)}
+[data-theme] .opt.selected {--edge:var(--brand);--label:var(--link);--tint:var(--chosen)}
+[data-theme] .opt.correct {--edge:var(--good-edge);--label:var(--good);--tint:var(--good-tint)}
+[data-theme] .opt.wrong {--edge:var(--bad-edge);--label:var(--bad);--tint:var(--bad-tint)}
+:root[data-theme] .opt:is(.correct,.wrong,.selected) {background:var(--tint);color:var(--ink);border-color:var(--edge)}
+[data-theme] .opt:is(.correct,.selected) {box-shadow:inset 0 0 0 .7px var(--edge)}
+[data-theme] .opt:is(.correct,.wrong,.selected) b {box-shadow:none;color:var(--tint);background:var(--label)}
+[data-theme] .opt:is(.correct,.wrong) svg {color:var(--label)}
+[data-theme] :is(.prompt,.feedback,.result) {border-left-color:var(--brand)}
+[data-theme] .paper:has(.correct) .feedback {border-left-color:var(--good-edge)}
+[data-theme] .paper:has(.wrong) .feedback {border-left-color:var(--bad-edge)}
+:root[data-theme] :is(.secure .error:not(:empty),.mini.bad) {border-color:var(--bad-edge);color:var(--bad);background:var(--bad-tint)}
+[data-theme] .warning {background:var(--warn-tint);border-color:var(--warn);color:var(--warn)}
+:root[data-theme] #toast {color:var(--inverse);background:#1c2534}
+[data-theme] .badge {color:var(--link);background:var(--chosen)}
+:root[data-theme] dialog.photo {background:transparent;box-shadow:none}
+@media(hover:hover) {
+  :root[data-theme] :is(.circle,.corner,.tools .circle,.searchButton,.sheetBtn,.chips .soft,.soft,.tutor .guide .soft,.coachBtn,.conf button:not(.self)):hover {color:var(--link);background:var(--hover)}
+  :root[data-theme] .opt:not(.correct,.wrong,.selected):not(:disabled):hover {border-color:var(--focus);background:var(--hover)}
+  :root[data-theme] :is(.unit,.row):hover {color:var(--link)}
+  :root[data-theme] :is(.inklink,.link):hover {text-decoration:underline}
+  :root[data-theme] :is(.cta,.primary):not(:disabled):hover {background:var(--hot);color:white}
+}
+/* Corporate Clean · 白卡与低对比灰蓝画布 */
+[data-theme=mono] .wrap {max-width:1160px}
+[data-theme=mono] .mast h1 {font-size:min(9.65vw,128px)}
+[data-theme=mono] .mast h1 span+span {color:var(--brand)}
+[data-theme=mono] .brand svg {color:#1e40af}
+[data-theme=mono] .deck {min-height:min(28vw,356px)}
+[data-theme=mono] .deck :is(.tag,.swipe button) {background:#fff;color:#1e3a72;border-color:#ffffffb3}
+[data-theme=mono] .deck .tag {color:#1e40af}
+[data-theme=mono] .deck .cta {box-shadow:0 1px 3px #030a233b,inset 0 0 0 1px #ffffff36}
+[data-theme=mono] .deck .swipe button:hover {background:var(--chosen)}
+[data-theme=mono] .deskNav {gap:24px}
+[data-theme=mono] :is(.tile,.glass:not(.seg)) {border-color:#e2e8f0}
+[data-theme=mono] :is(.tile,.glass:not(.seg):not(button)):not(.sheet) {padding:24px}
+[data-theme=mono] .tiles {gap:24px}
+[data-theme=mono] .opt.selected b {background-color:var(--brand);color:white}
+[data-theme=mono] .seg button.on {background:white}
+[data-theme=mono] .progress i {background-color:#3b82f6}
+[data-theme=mono] .tag,[data-theme=mono] .mini {border-radius:20px}
+[data-theme=mono] :is(.label small,.studyTitle small,footer) {font-family:var(--font)}
+:root[data-theme=mono] .divider svg {background:#fff;color:#64748b}
+[data-theme=mono] .cta,[data-theme=mono] .primary {box-shadow:0 1px 2px #0f172a19}
+[data-theme=mono] dialog::backdrop {background:#0f172a5c;backdrop-filter:blur(3px)}
+[data-theme=mono] .tile .seal svg {color:var(--brand)}
+@media(prefers-reduced-motion:no-preference) {
+  :root[data-theme=mono] :is(.tile,button,.glass,.cover,.tip,.in,.sky,.appearance::before) {
+    transition-duration:150ms;transition-timing-function:ease-out;animation-duration:180ms
+  }
+  [data-theme=mono] button:active:not(:disabled) {transform:scale(.98)}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  :root[data-theme=mono] :is(.tiles>.tile,.cta,.primary,.glass.count):not(:disabled):hover {
+    box-shadow:0 4px 12px #0f172a14;transform:translateY(-2px)
+  }
+  [data-theme=mono] .mentor:hover .sun,[data-theme=mono] .deck:hover .sky,[data-theme=mono] .cta:hover i {transform:none}
+}
+/* macOS Vibrancy · 材质主要用于悬浮窗、导航和辅助面板 */
+[data-theme=atom] .mast h1 {font-family:var(--serif);font-weight:400;letter-spacing:-.012em;
+  font-size:min(10.4vw,135px);text-transform:capitalize;line-height:.97}
+[data-theme=atom] .mast h1 i {width:.095em;height:.095em;margin-left:.055em;background:#caddf7}
+[data-theme=atom] :is(.heading h1,.studyTitle h1,.entry h1) {font-family:var(--serif),'Songti SC','SimSun',serif;font-weight:bold}
+[data-theme=atom] :is(.micro,.label small,.studyTitle small,.label .num,.overline,.meter em,footer,.clock) {font-family:var(--code);letter-spacing:.035em}
+[data-theme=atom] .label .num {font-weight:500}
+[data-theme=atom] .mast .micro {color:#e0e4eb;letter-spacing:.09em}
+[data-theme=atom] .mast .micro span {background:#ffffff55}
+[data-theme=atom] .mast .edition mark {background:#ffffff1c;color:#fff}
+[data-theme=atom] .edition {font-size:clamp(22px,2.1vw,30px)}
+[data-theme=atom] .deck {min-height:min(28vw,366px)}
+[data-theme=atom] .deck .sky::after {background:linear-gradient(35deg,#051429dd,#0c18343a 56%,#13284d30)}
+[data-theme=atom] .deck :is(.tag,.swipe button) {color:#f9f9ff;background:#1c1c1ecd;border-color:#ffffff22;backdrop-filter:blur(24px)}
+[data-theme=atom] .deck .tag {border-radius:7px}
+[data-theme=atom] .deck .tag i {background:#65b5ff}
+[data-theme=atom] .deskNav {gap:5px}
+[data-theme=atom] .deskNav button {height:34px;padding:0 14px;font-size:14px;border-radius:6px;color:#dadce3}
+[data-theme=atom] .deskNav .on {background:var(--chosen);color:#a3d1ff}
+[data-theme=atom] .deskNav .on:after {content:none}
+[data-theme=atom] .brand svg {color:#f3f7ff}
+[data-theme=atom] .appearance:before {background:#ffffff26}
+[data-theme=atom] :is(.tools .circle,.tools .searchButton) {background:#ffffff12}
+[data-theme=atom] .glass:not(.seg):not(button),[data-theme=atom] .tiles .tile,[data-theme=atom] .schedule {padding:20px}
+[data-theme=atom] .tiles {gap:16px}
+[data-theme=atom] .tiles>.tile {min-height:222px}
+[data-theme=atom] .cover {margin:28px 0 18px}
+[data-theme=atom] .schedule {margin-top:16px}
+[data-theme=atom] .unit {height:44px}
+[data-theme=atom] .seal svg {color:#9acbff}
+[data-theme=atom] .seal b {background-color:#9acbff;color:#1c2a3b}
+[data-theme=atom] .brand {letter-spacing:-.01em}
+[data-theme=atom] :is(.number,.num,.count b,.detail b,.meter b,.meter em) {font-variant-numeric:tabular-nums}
+[data-theme=atom] :is(.sheet .opt,.tutor .guide .soft) {border-radius:8px}
+[data-theme=atom] .opt:not(.wrong,.correct,.selected) {background-color:#ffffff08}
+[data-theme=atom] .opt.selected {--edge:#50a6ff}
+[data-theme=atom] .opt:is(.correct,.wrong,.selected) b {color:#122034}
+:root[data-theme=atom] .seg button.on {background-color:#ffffff24}
+:root[data-theme=atom] :is(.seg button.on,.segments .picked) {color:#fff}
+[data-theme=atom] .badge {background:#ffffff0d}
+:root[data-theme=atom] .studyTitle .segments {background-color:rgba(28,28,30,.65);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px)}
+:root[data-theme=atom] .studyTitle .segments i {background-color:#ffffff24}
+[data-theme=atom] .segments button:not(.picked),[data-theme=atom] .studyTitle small {color:#d2d9e4}
+[data-theme=atom] .heading span,[data-theme=atom] .mast .micro, [data-theme=atom] footer {color:#e9ebf1}
+[data-theme=atom] .dock button.orb {border-radius:12px}
+:root[data-theme=atom] :is(.cta,.primary,.numbers button.on,.chips button.on) {background-color:#006dd6;font-weight:600}
+:root[data-theme=atom] :is(.cta,.primary):not(:disabled):hover {background-color:#0871d7}
+[data-theme=atom] .dock button.orb {background-color:#0a84ff}
+[data-theme=atom] body {background-color:var(--bg)}
+[data-theme=atom] .tile,[data-theme=atom] .glass:not(.seg),[data-theme=atom] .dock,[data-theme=atom] .control {background-color:var(--panel)}
+[data-theme=atom] :is(.unit,.row.item,.count) {border-radius:6px}
+[data-theme=atom] ::placeholder {color:#b6bbc5}
+[data-theme=atom] dialog::backdrop {background:#08090c69;backdrop-filter:blur(8px)}
+[data-theme=atom] .deskNav button:hover {background:#ffffff14;color:#fff}
+[data-theme=atom] .deskNav .on:hover {background-color:#0a84ff47;color:#fff}
+[data-theme=atom] :is(.unit,.row.item,.count):hover {background-color:var(--hover)}
+[data-theme=atom] .cover .deck .swipe button:hover {background:#3a3a3c;color:#fff}
+:root[data-theme=atom] :is(.cta,.primary):not(:disabled):active {background:#005cba}
+:root[data-theme=atom] :is(.cta,.primary):disabled {background:#ffffff1f;color:#ffffff80;opacity:1}
+:root[data-theme=atom] :is(.tiles .tile,.cover .sky,.seal .sun,.unit,.cta i,.cta,.primary,.soft,.count,button):hover,
+:root[data-theme=atom] button:active:not(:disabled) {transform:none}
+:root[data-theme=atom] :is(button,.tile,.glass,.sky,.seal svg,.cta i,.cover,.in,.tip,.segments i,.appearance::before,.steps button,dialog,#toast) {
+  animation:none;transition:background-color .2s ease-out,color .2s ease-out,border-color .2s ease-out;
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  [data-theme=atom] :is(header,.tile,.glass:not(.seg),.dock,.control,dialog:not(.photo)) {
+    -webkit-backdrop-filter:blur(40px) saturate(125%);backdrop-filter:blur(40px) saturate(125%)
+  }
+  [data-theme=atom] header {background-color:rgba(28,28,30,.80)}
+  [data-theme=atom] .tile,[data-theme=atom] .glass:not(.seg) {background-color:rgba(30,32,37,.62)}
+  [data-theme=atom] .tile.sheet,[data-theme=atom] .panel.glass {background-color:rgba(37,39,44,.82)}
+  [data-theme=atom] dialog:not(.photo) {background-color:rgba(48,49,53,.82)}
+  [data-theme=atom] :is(.dock,.control) {background-color:rgba(43,44,48,.93)}
+  [data-theme=atom] :is(.tutor .input,textarea,.grade input,select,.input.search) {background-color:#1c1c1ea6}
+  [data-theme=atom] select option {background:#2c2c2e;color:#fff}
+  @media(max-width:850px) {
+    [data-theme=atom] .tile.sheet {backdrop-filter:none;-webkit-backdrop-filter:none;background-color:rgba(41,42,45,.94)}
+  }
+  @media(prefers-reduced-transparency:reduce) {
+    [data-theme=atom] :is(header,.tile,.tile.sheet,.panel.glass,.glass:not(.seg),.dock,.control,dialog:not(.photo)) {
+      background-color:var(--panel);backdrop-filter:none;-webkit-backdrop-filter:none
+    }
+  }
+}
+/* 小屏沿用原应用的单栏、底栏和答题控件 */
+[data-theme=mono] .mast h1 {text-transform:uppercase}
+@media(max-width:1190px) {
+  [data-theme] .deskNav {gap:15px}
+  [data-theme=atom] .deskNav {gap:2px}
+  [data-theme=atom] .deskNav button {padding-inline:9px}
+  [data-theme] .tools kbd {display:none}
+  [data-theme] .tiles {gap:14px}
+  [data-theme] .tools .searchButton {padding-inline:6px}
+  :root[data-theme] .tiles>.tile {padding:18px}
+  [data-theme] .label {gap:8px}
+}
+@media(max-width:1020px) {
+  [data-theme] .tools {gap:6px}
+  [data-theme] .tools .searchButton {width:34px;padding:0}
+  [data-theme] .deskNav {left:48%}
+  [data-theme] .deskNav button {font-size:13px}
+  [data-theme] .label h2 {font-size:16px}
+  [data-theme] .label .num {height:32px;width:32px;font-size:14px}
+  [data-theme] .corner {width:30px;height:30px}
+  [data-theme] .caption h2 {font-size:24px}
+}
+@media(min-width:851px) and (max-width:955px) {
+  [data-theme] .mentor .seal {top:25%;right:6%;width:36px}
+  [data-theme] .mentor .seal b {font-size:13px}
+  [data-theme] .mentor .copy {width:100%}
+  [data-theme] .copy h3 {font-size:16px}
+  [data-theme] .tiles>.tile .label small {letter-spacing:.04em}
+  [data-theme] .meter span {font-size:14px}
+  [data-theme] .meter {gap:6px}
+  [data-theme] .tools {gap:4px}
+  [data-theme] .brand {font-size:16px}
+  [data-theme=atom] .deskNav button {padding-inline:7px}
+}
+@media(max-width:850px) {
+  :root[data-theme] .cover {margin:21px 0 16px}
+  :root[data-theme] .mast h1 {flex-direction:row;gap:.21em;font-size:min(11vw,86px);line-height:1}
+  :root[data-theme=atom] .mast h1 {font-size:min(13.5vw,94px)}
+  :root[data-theme] .mast {gap:12px}
+  [data-theme] .edition {font-size:24px;gap:10px}
+  [data-theme] .caption h2 {font-size:24px}
+  :root[data-theme] .tiles {gap:14px}
+  :root[data-theme] .tiles>.tile {min-height:214px}
+  :root[data-theme] .tiles>.mentor {min-height:0}
+  [data-theme] .mentor .seal {width:74px;right:6%;top:28%}
+  [data-theme] .mentor .copy {width:73%}
+  :root[data-theme] :is(.control,.dock) {padding:7px;border-radius:16px}
+  [data-theme] .control {margin:0}
+  [data-theme] .control .cta {min-height:46px;justify-content:space-between;padding:0 13px}
+  [data-theme] .dock .orb {border-radius:11px}
+  [data-theme] .deskNav {display:none}
+}
+@media(min-width:641px) and (max-width:850px) {
+  [data-theme] .cover {grid-template-columns:40% 57%}
+  :root[data-theme] .mast h1 {flex-direction:column;font-size:9.6vw;gap:0}
+  :root[data-theme] .deck {min-height:265px}
+}
+@media(max-width:640px) {
+  [data-theme] .wrap {width:calc(100% - 32px)}
+  [data-theme] .top {height:60px}
+  [data-theme] .brand {font-size:17px;gap:5px}
+  [data-theme] .brand svg {width:24px}
+  :root[data-theme] .appearance button {width:31px;height:26px}
+  [data-theme] .cover {gap:17px}
+  :root[data-theme] .deck {min-height:0;height:min(60vw,330px);padding:14px 15px}
+  [data-theme] .caption h2 {font-size:23px}
+  [data-theme] .micro {font-size:10px;letter-spacing:.07em}
+  [data-theme] .edition {font-size:21px}
+  :root[data-theme] .cta {min-height:43px;font-size:14px;padding:0 14px}
+  [data-theme] .heading h1,[data-theme] .studyTitle h1 {font-size:23px}
+  :root[data-theme] .tiles>.tile {min-height:0;padding:17px}
+  [data-theme] .meter {margin-top:3px}
+  [data-theme] .mentor .seal {width:60px;top:34%}
+  [data-theme] .mentor .seal b {font-size:18px}
+  [data-theme] .label .num {width:34px;height:34px}
+  [data-theme] .tiles .label {margin-bottom:15px}
+  [data-theme] .tile.schedule,[data-theme] .glass:not(.seg):not(button):not(.sheet),
+  [data-theme=mono] .tile.schedule:not(.sheet),:root[data-theme=atom] .glass:not(.seg):not(button) {padding:15px}
+  [data-theme] .sheet {padding:15px}
+  [data-theme] .seg button {height:36px;padding-inline:8px}
+  [data-theme] .control .cta {gap:6px;padding:0 12px}
+  [data-theme] .cta i svg {width:17px}
+  [data-theme] .dock,[data-theme] .control {bottom:calc(10px + env(safe-area-inset-bottom))}
+  [data-theme] .dock button.orb {height:44px;width:46px;border-radius:11px}
+  [data-theme] .qtag mark {font-size:18px}
+  [data-theme] .qtag {font-size:12px;gap:7px}
+  [data-theme] .clock {font-size:12px}
+  [data-theme] .soft {font-size:13px}
+  [data-theme] .control button {font-size:13px}
+  [data-theme] .control .cta {min-height:46px}
+  [data-theme] .tag {padding:6px 10px}
+}
+@media(max-width:389px) {
+  [data-theme] .tools {gap:3px}
+  [data-theme] .brand {font-size:16px}
+  [data-theme] .tools .searchButton,[data-theme] .tools .circle {width:30px}
+  [data-theme] .wrap {width:calc(100% - 24px)}
+  [data-theme] .seg button {padding-inline:6px;font-size:12px}
+  [data-theme] .clock {font-size:11px}
+  :root[data-theme] .control button {font-size:12px;padding-inline:9px}
+}
+@media(prefers-reduced-motion:reduce) {
+  :root[data-theme] *, :root[data-theme] *::before, :root[data-theme] *::after {animation:none!important;transition:none!important}
+}

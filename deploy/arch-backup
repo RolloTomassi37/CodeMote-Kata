@@ -1,0 +1,1 @@
+18 4 * * * archstudy /usr/bin/python3 /opt/arch-studio/current/deploy/backup.py
