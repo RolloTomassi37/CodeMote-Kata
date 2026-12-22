@@ -183,6 +183,7 @@ function review(){
 }
 function coach(){
  return `<div class="heading"><h1>学习私教</h1><span class="modelName">${coachLabel()}</span></div>
+ ${new URLSearchParams(location.search).get('companion')==='1'?'<div class="line row">'+btn('companion',icon('sparkles',18)+' 对话陪练','primary')+'<small>实验模式 · 不记分，不消耗 AI 额度</small></div>':''}
  <div class="duo"><article class="glass"><div class="line"><h2>学习建议</h2>${timeControl()}</div><p>${esc(S.plan.message)}</p>${tasks()}
  <h2 class="spaced">三科诊断</h2>${S.plan.subjects.map(s=>`<div class="row">${badge(s.kind)}<div class="grow"><strong>${kind[s.kind]} · ${s.skill}</strong><small>${esc(s.advice)}</small></div><b>${percent(s.accuracy)}</b></div>`).join('')}
  ${S.plan.weak.length?'<h2 class="spaced">需要巩固</h2>'+S.plan.weak.slice(0,4).map((w,i)=>btn('weak:'+i,`<span>${esc(w.module)} · ${kind[w.kind]}</span><b>${percent(w.accuracy)}</b>`,'line row')).join(''):''}</article>
@@ -415,6 +416,18 @@ async function back(){
  await flush();await sync();page=session.page;const y=session.scroll;session=q=null;chatQ='';paint();window.scrollTo(0,y)
 }
 async function action(a,b){
+ if(a==='companion' && page==='coach' && S && !q){
+  const current=S
+  await Promise.all([import('./companion/dialogue.js'),import('./companion/portrait.js'),import('./companion/room.js')])
+  if(S!==current || page!=='coach')return
+  const room=document.createElement('study-companion')
+  const ids=[...new Set([...S.plan.due,...S.plan.tasks.flatMap(t=>t.ids),...all().map(i=>i.id)])]
+    .filter(id=>Q[id]?.kind==='choice'&&!Q[id].blocked)
+  room.bank={ids,read:id=>api('question/'+encodeURIComponent(id))}
+  room.toggleAttribute('night',document.documentElement.dataset.theme==='atom')
+  root.append(room)
+  return
+ }
  if(a==='close')return sheet.close()
  if(a==='retry')return boot()
  if(a==='showpass'){const reveal=$('#pass').type==='password';$('#pass').type=reveal?'text':'password';$('[data-do="showpass"]').outerHTML=round('showpass',reveal?'eye-off':'eye',reveal?'隐藏密码':'显示密码');return}

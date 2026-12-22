@@ -1,0 +1,3 @@
+body { margin:0; background:#14222f; color:#fff }
+study-companion:not(:defined){display:grid;place-items:center;min-height:100dvh}
+study-companion:not(:defined)::before{content:'正在打开音乐教室…'}
