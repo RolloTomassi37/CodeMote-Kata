@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#112134">
+<title>Arch-chan · 架构自习室</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="M12 2 1.5 7.5 12 13l10.5-5.5L12 2ZM2 12l10 5.5L22 12M2 16.5 12 22l10-5.5"/></svg>架构自习室<span>对话陪练</span></div>
+    <nav>
+      <button id="view" aria-pressed="false" aria-label="全身视角" title="全身视角"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+      <button id="pause" aria-pressed="false" aria-label="暂停动作" title="暂停动作"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg></button>
+      <button id="info" title="模型与操作" aria-label="模型与操作"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg></button>
+    </nav>
+  </header>
+  <section class="stage">
+    <div class="portrait">
+      <button id="touch" aria-label="轻触 Arch-chan 打招呼" disabled><canvas id="live2d"></canvas></button>
+      <div class="bubble" role="status" hidden></div>
+      <div id="waiting" role="status"><span>正在加载 Arch-chan…</span><button id="retry" hidden>重新加载</button></div>
+    </div>
+    <div class="dialogue">
+      <div class="meta"><span class="lesson"></span><div class="progress" aria-hidden="true"><i></i><i></i><i></i></div></div>
+      <article aria-live="polite" aria-atomic="true" tabindex="-1">
+        <div class="speaker">Arch-chan</div>
+        <p id="speech"></p>
+      </article>
+      <div class="choices"></div>
+      <button id="hint"><svg viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9Zm1 4h4"/></svg>给我一点提示</button>
+    </div>
+  </section>
+</main>
+<dialog aria-label="模型与操作">
+  <h2>Arch-chan</h2>
+  <p>移动鼠标，或在角色上滑动手指，让她看向你。轻点她打个招呼，右上角可切换全身和半身视角。</p>
+  <p>按数字键选择对白。三道自习题只在本页运行，不记录成绩、不调用 AI。开启系统的减少动态效果后，默认暂停。</p>
+  <p class="sources">模型来自 <a href="https://github.com/Speykious/arch-chan" target="_blank" rel="noopener noreferrer">Arch-chan · CC0</a>，作者 RavioliMavioli。渲染使用 <a href="https://github.com/stevenjoezhang/live2d-widget" target="_blank" rel="noopener noreferrer">Live2D Widget</a> 和 Live2D Cubism Core。独立预览需联网加载官方运行库。</p>
+  <form method="dialog"><button>返回练习</button></form>
+</dialog>
+<script src="../companion/dialogue.js"></script>
+<script type="module" src="study.js"></script>
+</body></html>

@@ -12,3 +12,4 @@ __pycache__/
 *.tar.gz
 *.zip
 node_modules/
+public/live2d/vendor/

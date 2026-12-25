@@ -1,0 +1,11 @@
+{
+  "name": "arch-live2d-preview",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "live2d-widgets": "1.0.1"
+  }
+}
