@@ -463,6 +463,10 @@ def coach_endpoint():
     result = manual_coaching(message, q, data)
     if notice:
         result = notice + "以下为本地学习建议。\n\n" + result
+    if app.config.get("NOAH_PREVIEW") and q and message.startswith("只给提示，不要直接给出答案。"):
+        # A previous attempt or the literal word 答案 in the hint prefix must
+        # never cause the fallback to reveal the answer before submission.
+        result = (notice or "") + manual_coaching("给我一点提示", q, {**data, "attempts": []})
     return jsonify(reply=result, mode="local")
 
 

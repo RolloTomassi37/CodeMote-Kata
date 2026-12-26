@@ -181,8 +181,15 @@ function review(){
  <div class="courses">${[['due','到期复习',S.plan.due.length,'clock-3'],['wrong','错题本',arr.filter(i=>wrong(i.id)).length,'notebook-pen'],['fav','我的收藏',S.favorites.length,'bookmark']].map(([k,l,n,g])=>btn('status:'+k,`${icon(g)}${l}<b>${n}</b>${icon('chevron-right',16)}`,'glass line count')).join('')}</div>
  <article class="glass panel"><div class="line"><h2>最近练习</h2>${btn('status:draft','我的草稿 · '+Object.keys(S.drafts).length,'link')}</div><p>${esc(r.advice)}</p>${arr.length?arr.slice(0,limit).map(i=>qrow(i,'history:')).join('')+(arr.length>limit?btn('more','加载更多','wide soft'):''):'<div class="empty">完成第一次练习后，这里会显示答题记录和复习建议。<br>'+btn('bank','去选题','soft')+'</div>'}</article>`
 }
+const noahLocal=location.hostname==='127.0.0.1'&&new URLSearchParams(location.search).get('noah')==='1'
+function noahLink(current){
+ if(!noahLocal||current?.blocked)return ''
+ const url='./noah/'+(current?'?qid='+encodeURIComponent(current.id):'')
+ return '<div class="line row"><a class="primary" style="display:inline-flex;align-items:center;text-decoration:none" href="'+url+'" target="_blank" rel="noopener noreferrer">'+icon('sparkles',18)+(current?' 用 2006 辅导本题':' 2006 · Live2D 真题陪练')+'</a><small>本机体验 · 进度单独保存</small></div>'
+}
 function coach(){
  return `<div class="heading"><h1>学习私教</h1><span class="modelName">${coachLabel()}</span></div>
+ ${noahLink()}
  ${new URLSearchParams(location.search).get('live2d')==='1'?'<div class="line row"><a class="primary" style="display:inline-flex;align-items:center;text-decoration:none" href="./live2d/index.html" target="_blank" rel="noopener noreferrer">'+icon('sparkles',18)+' Live2D 陪练</a><small>三道示例题 · 不记分</small></div>':''}
  ${new URLSearchParams(location.search).get('companion')==='1'?'<div class="line row">'+btn('companion',icon('sparkles',18)+' 对话陪练','primary')+'<small>实验模式 · 不记分，不消耗 AI 额度</small></div>':''}
  <div class="duo"><article class="glass"><div class="line"><h2>学习建议</h2>${timeControl()}</div><p>${esc(S.plan.message)}</p>${tasks()}
@@ -194,6 +201,7 @@ const modelName=()=>S.aiModel==='gpt-6.3-astra'?'6.3 Astra':S.aiModel||'AI 私�
 const coachLabel=()=>S.aiEnabled?esc(modelName()):'本地私教'
 const stamp=t=>new Date(t*1000).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})
 function privateRow(){
+ if(noahLocal)return btn('security','本机演示 · AI 用量与暂停','row wide')
  return `<button class="row" type="button" data-do="security">${icon('lock-keyhole')}<span class="grow"><strong>安全管理</strong><small>两步验证 · 登录设备 · AI 用量</small></span>${icon('chevron-right',17)}</button>`
 }
 async function securityPanel(){
@@ -203,6 +211,7 @@ async function securityPanel(){
  if($('#ask input'))$('#ask input').placeholder=S.aiEnabled?'问 '+modelName()+'…':'输入学习问题…'
  if($('#sharing'))$('#sharing').textContent=sharingText()
  const meter=(label,used,max)=>`<div class="line"><span>${label}</span><b>${used} / ${max} 次</b></div><progress value="${used}" max="${Math.max(max,1)}" aria-label="${label}"></progress>`
+ if(noahLocal)return dialog('本机 AI 用量',`<div class="security"><p>仅统计这份本地演示。每分钟最多 ${u.rpm} 次，与线上分开计数。</p>${meter('今日',u.day,u.daily)}${meter('本月',u.month,u.monthly)}${btn('localbudget',u.paused?'恢复本机 AI':'暂停本机 AI','soft')}</div>`)
  dialog('安全管理',`<div class="security">
  <div class="row">${icon('sparkles')}<div class="grow"><strong>${esc(modelName())} · ${u.paused?'已暂停':S.aiEnabled?'已开启':'未配置'}</strong><small>全设备共享 · 每分钟 ${u.rpm} 次</small></div>${btn(u.paused?'guard:resume':'pause',u.paused?'恢复 AI':'暂停 AI','soft')}</div>
  ${meter('今日用量',u.day,u.daily)}${meter('本月用量',u.month,u.monthly)}
@@ -262,6 +271,7 @@ function dialog(title,body){
  if(!sheet.open)sheet.showModal()
 }
 function settings(){
+ if(noahLocal)return dialog('本机演示',`${privateRow()}<p>此处作答、草稿、收藏仅保存在本机，不与线上账户同步。</p>${btn('status:blocked','待核对的资料 · '+all().filter(i=>i.blocked).length,'row wide')}${btn('logout','退出本机会话','soft wide')}`)
  dialog('自习室设置',`${privateRow()}<div class="row">${icon('cloud-check')}<div><strong>已连接私人服务器</strong><small>题库、收藏、草稿和练习记录在登录后同步。答题需要网络。</small></div></div>
  <div class="row">${icon('smartphone')}<div><strong>添加到主屏幕</strong><small>iPhone 和 iPad 请在 Safari 点击分享，选择“添加到主屏幕”。Chrome 可通过地址栏安装。</small></div></div>
  <div class="line row"><strong>阅读字号</strong><div class="seg">${[16,18,20].map(n=>btn('size:'+n,n,(localStorage.archSize||'18')==n?'on':'')).join('')}</div></div>
@@ -308,7 +318,7 @@ function guide(){
  `
 }
 function tutoring(inSheet=false){return `<div class="tutor"><div class="spread">${head(at+1,'本题私教','AI TUTOR')}${inSheet?round('close','x','关闭'):round('fold','panel-right-close','收起私教','fold')}</div>
- <div class="guide">${guide()}</div><div class="follow"><small>继续追问</small>${chatPanel()}</div></div>`}
+ ${noahLink(q)}<div class="guide">${guide()}</div><div class="follow"><small>继续追问</small>${chatPanel()}</div></div>`}
 function showSheet(){
  const left=sheetPage*60, ids=session.ids.slice(left,left+60)
  dialog('答题卡 · '+session.ids.length+' 题',`<p class="fine">带勾的题目已提交，数字下划线表示有草稿。</p><div class="numbers">${ids.map((id,j)=>btn('jump:'+(j+left),String(left+j+1)+(session.done[id]?' ✓':''),(at===left+j?'on ':'')+(S.drafts[id]?'draft':''))).join('')}</div><div class="line">${left?btn('sheetpage:'+(sheetPage-1),'上一页','link'):'<span></span>'}${left+60<session.ids.length?btn('sheetpage:'+(sheetPage+1),'下一页','link'):''}</div>`)
@@ -464,6 +474,7 @@ async function action(a,b){
   if(a==='saved'){a='status';b='fav'}
  }
  if(a==='settings')return settings()
+ if(a==='localbudget'&&noahLocal){await api('noah-budget',{op:S.usage.paused?'resume':'pause'});return securityPanel()}
  if(a==='size'){localStorage.archSize=b;size();return settings()}
  if(a==='logout'){await flush();await api('logout',{});auth();return}
  if(a==='restart')return auth()
@@ -556,7 +567,7 @@ if(location.hash.startsWith('#tutor='))history.replaceState(null,'',location.pat
 async function boot(){
  try{
   await sync(true)
-  page='home'
+  page=noahLocal?'coach':'home'
   paint()
   if(unsaved){
    dialog('找回未同步的草稿','<p>登录过期时还有内容未保存。请复制后核对，服务器上的草稿没有被覆盖。</p><textarea readonly></textarea>')
@@ -565,5 +576,5 @@ async function boot(){
  }
  catch(err){if(err.message==='请先登录')auth();else root.innerHTML='<div class="welcome"><article class="glass entry"><h2>暂时无法连接自习室</h2><p>'+esc(err.message)+'</p>'+btn('retry','重新连接','primary')+'</article></div>'}
 }
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{})
+if(!noahLocal&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{})
 boot()
