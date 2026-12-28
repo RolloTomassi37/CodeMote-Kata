@@ -146,7 +146,7 @@ function deck(){
 }
 function flip(n){slide=(n+3)%3;$('.deck').outerHTML=deck();$('.edition mark').textContent=pad(slide+1)}
 function learnEntry(){
- return btn('learn',icon('history',22)+'<b>主动学习</b><span>架构师编年史</span><small>1970 — 2014</small>'+icon('arrow-right',19),'learn-entry')
+ return btn('learn',icon('history',22)+'<b>主动学习</b><span>问题时间轴 · 编年史</span><small>12 个模块 / 14 条路线</small>'+icon('arrow-right',19),'learn-entry')
 }
 function home(){
  const p=S.plan,today=S.attempts.filter(a=>new Date(a.created*1000).toDateString()===new Date().toDateString()),done=today.length
@@ -440,7 +440,7 @@ async function back(){
  await flush();await sync();page=session.page;const y=session.scroll;session=q=null;chatQ='';paint();window.scrollTo(0,y)
 }
 async function loadChronicle(){
- const {createChronicle}=await import('./chronicle.js?v=2')
+ const {createChronicle}=await import('./chronicle.js?v=3')
  chronicle??=createChronicle({api,esc,btn,icon,questions:all,practice:ids=>begin(ids),toast})
  await chronicle.load()
 }

@@ -65,6 +65,44 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(res.status_code, 200)
         return res.get_json()
 
+    def test_scenario_paths(self):
+        self.assertEqual(self.client.get("/paths.json").status_code, 404)
+        self.login()
+        course = self.client.get("/api/chronicle").json["course"]
+        paths = course["paths"]
+        self.assertEqual(len(paths), 14)
+        self.assertEqual(len({p["key"] for p in paths}), len(paths))
+        self.assertEqual({p["module"] for p in paths}, {
+            "综合知识", "项目管理", "软件工程", "系统架构", "计算机基础", "数据库",
+            "计算机网络", "信息安全", "嵌入式系统", "新技术", "法律与知识产权", "专业英语"})
+        ids = set()
+        linked_history = set()
+        for path in paths:
+            self.assertTrue(path["refs"])
+            for ref in path["refs"]:
+                self.assertTrue(course["sources"][ref][1].startswith("https://"))
+            for step in path["steps"]:
+                key = "path-" + step["id"]
+                self.assertRegex(key, r"^path-[a-z0-9-]{1,43}$")
+                self.assertNotIn(key, ids)
+                ids.add(key)
+                linked_history.update(step.get("history", []))
+                for field in ("name", "ask", "scene", "method", "recall", "answer", "bridge", "good", "bad"):
+                    self.assertTrue(step[field].strip(), (key, field))
+                self.assertNotEqual(step["good"], step["bad"])
+                self.assertTrue(step["terms"])
+        self.assertEqual(len(ids), 108)
+        self.assertEqual(linked_history, {e["unique_id"] for e in course["events"]})
+        self.assertTrue(ids.isdisjoint(linked_history))
+        for key in ("path-tx", "saam"):
+            result = self.post("chronicle", event=key, known=True, revision=0)
+            self.assertEqual(result.status_code, 200)
+            self.assertEqual(result.json["reviews"][key]["level"], 1)
+        self.assertEqual(set(result.json["reviews"]), {"path-tx", "saam"})
+        stale = self.post("chronicle", event="path-tx", known=False, revision=0)
+        self.assertEqual(stale.status_code, 409)
+        self.assertEqual(self.post("chronicle", event="path-unknown", known=True, revision=0).status_code, 400)
+
     def test_chronicle_private_and_independent(self):
         from datetime import date, timedelta
         url = "/api/chronicle"

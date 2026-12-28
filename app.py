@@ -212,7 +212,9 @@ def detail(qid):
 
 @lru_cache(maxsize=1)
 def chronicle_data():
-    return json.loads((ROOT / "chronicle.json").read_text(encoding="utf8"))
+    course = json.loads((ROOT / "chronicle.json").read_text(encoding="utf8"))
+    course.update(json.loads((ROOT / "paths.json").read_text(encoding="utf8")))
+    return course
 
 
 @app.route("/api/chronicle", methods=["GET", "POST"])
@@ -220,6 +222,7 @@ def chronicle():
     """Single-owner recall schedule, separate from graded exam attempts."""
     course = chronicle_data()
     ids = {event["unique_id"] for event in course["events"]}
+    ids.update("path-" + step["id"] for path in course["paths"] for step in path["steps"])
     today = datetime.now(timezone(timedelta(hours=8))).date()
     db = get_db()
     with db:
