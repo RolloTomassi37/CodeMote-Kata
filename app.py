@@ -1,5 +1,7 @@
 """Private, single-learner architecture exam service. Run 'python app.py import-bank' first."""
 import argparse
+from datetime import datetime, timedelta, timezone
+from functools import lru_cache
 import gzip
 import hashlib
 import security
@@ -206,6 +208,46 @@ def question(qid, *, active=True):
 @app.route("/api/question/<qid>")
 def detail(qid):
     return jsonify(question(qid))
+
+
+@lru_cache(maxsize=1)
+def chronicle_data():
+    return json.loads((ROOT / "chronicle.json").read_text(encoding="utf8"))
+
+
+@app.route("/api/chronicle", methods=["GET", "POST"])
+def chronicle():
+    """Single-owner recall schedule, separate from graded exam attempts."""
+    course = chronicle_data()
+    ids = {event["unique_id"] for event in course["events"]}
+    today = datetime.now(timezone(timedelta(hours=8))).date()
+    db = get_db()
+    with db:
+        # Existing installations pick up the extra table on their first visit.
+        db.execute("""CREATE TABLE IF NOT EXISTS chronicle_reviews (
+            event TEXT PRIMARY KEY, level INTEGER NOT NULL, due TEXT NOT NULL,
+            revision INTEGER NOT NULL)""")
+        if request.method == "POST":
+            event = field("event", 48)
+            known, revision = g.payload.get("known"), g.payload.get("revision")
+            if event not in ids or type(known) is not bool or type(revision) is not int:
+                raise Invalid("请检查回忆记录")
+            db.execute("BEGIN IMMEDIATE")
+            old = db.execute("SELECT * FROM chronicle_reviews WHERE event=?", (event,)).fetchone()
+            if revision != (old["revision"] if old else 0):
+                raise Invalid("另一台设备已更新进度，请重新进入主动学习", 409)
+            if old and old["due"] > today.isoformat():
+                raise Invalid("今天已完成这条回忆", 409)
+            level = min(4, (old["level"] if old else 0) + 1) if known else 0
+            due = today + timedelta(days=(0, 1, 3, 7, 14)[level])
+            db.execute("INSERT OR REPLACE INTO chronicle_reviews VALUES (?,?,?,?)",
+                       (event, level, due.isoformat(), revision + 1))
+        reviews = {r["event"]: dict(r) for r in db.execute("SELECT * FROM chronicle_reviews")
+                   if r["event"] in ids}
+    result = dict(today=today.isoformat(), reviews=reviews)
+    if request.method == "GET":
+        result["course"] = course
+    return jsonify(result)
 
 
 def attempt_dict(row):

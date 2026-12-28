@@ -6,7 +6,7 @@ const btn=(a,html,cls='',hint='')=>`<button type="button" data-do="${esc(a)}" cl
 const round=(a,i,hint,cls='')=>btn(a,icon(i),'circle round '+cls,hint)
 const kind={choice:'综合知识',case:'案例分析',essay:'论文写作'}, ks=Object.keys(kind)
 const glyph={choice:'book-open',case:'layers-3',essay:'pen-line'}
-const source={real:'历年题',recall:'回忆版',mock:'模拟卷'},tabs={home:['house','今日'],bank:['library-big','题库'],review:['history','复习'],coach:['sparkles','私教']}
+const source={real:'历年题',recall:'回忆版',mock:'模拟卷'},tabs={home:['house','今日'],bank:['library-big','题库'],review:['history','复习'],coach:['sparkles','私教'],learn:['history','主动学习']}
 const badge=k=>`<span class="badge ${k}">${icon(glyph[k]||'bookmark',23)}</span>`
 function star(n=40){return `<svg class="sun" width="${n}" height="${n}" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">${Array.from({length:12},(_,n)=>'<rect width="6" height="100" x="47" rx=".6" transform="rotate('+n*15+' 50 50)"/>').join('')}</svg>`}
 const head=(n,cn,en,a='')=>`<div class="label"><span class="num">${pad(n)}</span><div><h2>${cn}</h2><small>${en}</small></div>${a?btn(a,out,'corner','查看'+cn):''}</div>`
@@ -41,7 +41,9 @@ async function sync(full=false){
  last=Object.fromEntries(S.attempts.map(i=>[i.qid,i]))
 }
 let unsaved
+let chronicle
 function auth(){
+ chronicle=null
  if(sheet.open)sheet.close()
  if(q&&$('#writing')&&(saving||saveTimer||draftError))unsaved={qid:q.id,text:$('#writing').value}
  clearTimeout(saveTimer);saveTimer=null;draftError=false;S=Q=last=session=q=attempt=attemptPayload=null;chat=[];chatQ='';answer='';filter={};page='login';document.body.className='login'
@@ -105,7 +107,10 @@ function nav(dock=false){
  const active=q?'bank':page==='bank'&&filter.status==='fav'?'saved':page
  let links=[['home','学习首页','首页','house'],['bank','题库目录','题库','library-big'],['review','学习复盘','复盘','chart-no-axes-column'],['saved','我的收藏','收藏','bookmark']].map(([r,t,short,s])=>btn(r,dock?icon(s,21)+short:t,active===r?'on':''))
  if(dock)links.splice(2,0,btn('coach',icon('sparkles',24),'orb','学习私教'))
- else links.push(btn('coach','私教',active==='coach'?'on':''))
+ else {
+  links.splice(2,0,btn('learn','主动学习',active==='learn'?'on':''))
+  links.push(btn('coach','私教',active==='coach'?'on':''))
+ }
  return '<nav class="'+(dock?'dock':'deskNav')+'">'+links.join('')+'</nav>'
 }
 function themeControls(){
@@ -116,10 +121,11 @@ function themeControls(){
  }).join('')+'</div>'
 }
 function header(){return `<header><div class="wrap top">${btn('home',logo,'brand')}${nav()}<div class="tools">${btn('find',icon('search',17)+'<span>搜索题目</span><kbd>'+(navigator.platform.includes('Mac')?'⌘ K':'Ctrl K')+'</kbd>','searchButton','搜索题目')}${themeControls()}${round('settings','settings-2','自习室设置')}</div></div></header>`}
-function foot(){return `<footer><span>个人题库　 /　 <span class="modelName">${coachLabel()}</span>　 /　 ${fmt(all().length)} 题</span><div>ARCH STUDIO　<b>${pad(q?at+1:Math.max(1,Object.keys(tabs).indexOf(page)+1))}</b> / ${q?pad(session.ids.length):'04'}</div></footer>`}
+function foot(){return `<footer><span>个人题库　 /　 <span class="modelName">${coachLabel()}</span>　 /　 ${fmt(all().length)} 题</span><div>ARCH STUDIO　<b>${pad(q?at+1:Math.max(1,Object.keys(tabs).indexOf(page)+1))}</b> / ${q?pad(session.ids.length):pad(Object.keys(tabs).length)}</div></footer>`}
 function paint(scroll=true){
  document.body.className=page
- root.innerHTML=header()+'<main class="wrap '+page+'">'+({home,bank,review,coach}[page])()+foot()+'</main>'+nav(true)
+ root.innerHTML=header()+'<main class="wrap '+page+'">'+({home,bank,review,coach,learn:()=>chronicle.render()}[page])()+foot()+'</main>'+nav(true)
+ if(page==='learn')chronicle.center()
  if(page==='bank')list()
  if(page==='coach')renderChat()
  if(scroll)window.scrollTo(0,0)
@@ -138,12 +144,16 @@ function deck(){
  return `<section class="deck" aria-label="今日专题"><div class="sky"></div><div class="decktop"><span class="tag"><i></i>今日专题</span><div class="swipe">${round('photo','expand','查看完整封面','photoButton')}${round('prevSlide','chevron-left','上一个专题')}${round('nextSlide','chevron-right','下一个专题')}</div></div><div class="caption" aria-live="polite"><div class="overline">${kind[k]}　/　${ids.length} 题</div><h2>${esc(label)}</h2>${primary('start',resuming?'继续作答':'开始练习')}</div><div class="ticks">${ks.map((k,j)=>btn('slide:'+j,'',slide===j?'live':'',kind[k])).join('')}</div></section>`
 }
 function flip(n){slide=(n+3)%3;$('.deck').outerHTML=deck();$('.edition mark').textContent=pad(slide+1)}
+function learnEntry(){
+ return btn('learn',icon('history',22)+'<b>主动学习</b><span>架构师编年史</span><small>1970 — 2014</small>'+icon('arrow-right',19),'learn-entry')
+}
 function home(){
  const p=S.plan,today=S.attempts.filter(a=>new Date(a.created*1000).toDateString()===new Date().toDateString()),done=today.length
  const used=Math.round(today.reduce((t,a)=>t+a.duration,0)/60),pct=Math.min(100,Math.floor(used/mins*100))
  return `<div class="cover"><div class="mast"><div class="micro">STUDY JOURNAL <span></span> VOL. 01　/　${new Date().getFullYear()}</div>
  <h1 aria-label="Study Atlas"><span>Study</span><span>Atlas<i></i></span></h1>
  <div class="edition"><mark>${pad(slide+1)}</mark><strong>系统架构设计师</strong></div></div>${deck()}</div>
+ ${learnEntry()}
  <div class="tiles courses"><article class="tile metric">${head(1,'今日进度','DAILY PROGRESS','review')}
  <div class="meter"><b>${pad(used)}</b><span>/ ${mins} 分钟</span><em>${pct}%</em></div><div class="progress"><i style="width:${pct}%"></i></div><div class="spread detail"><span>已练 <b>${done}</b></span><span>待复习 <b>${p.due.length}</b></span><span>收藏 <b>${S.favorites.length}</b></span></div></article>
  <article class="tile section">${head(2,'练习目录','PRACTICE INDEX','bank')}<div class="catalog">${ks.map(k=>btn('kind:'+k,icon(glyph[k],19)+'<b>'+kind[k]+'</b><span>'+fmt(all().filter(t=>t.kind===k).length)+' 题</span>'+icon('chevron-right',16),'unit')).join('')}</div></article>
@@ -156,6 +166,7 @@ function select(name,label,items){return `<label class="filter"><select aria-lab
 function group(name){const values=[...new Set(all().map(i=>i[name]))].filter(Boolean);if(name==='term')values.sort((a,b)=>b.slice(0,4)-a.slice(0,4)||a.localeCompare(b,'zh'));return Object.fromEntries(values.map(x=>[x,x]))}
 function bank(){
  return `<div class="heading"><h1>题库</h1><span>${fmt(all().length)} 题 · 2009 – 2026</span></div>
+ ${learnEntry()}
  <article class="glass panel"><div class="line bankhead"><div class="seg">${Object.entries({'':'全部',...kind}).map(([k,l])=>btn('pick:'+k,l,(filter.kind||'')===k?'on':'')).join('')}</div><div class="input search">${icon('search',19)}<input type="search" placeholder="搜索考点、标题或题干开头" aria-label="查找题目" id="search" value="${esc(filter.text)}"></div></div>
  <div class="filters">${select('term','全部考期',group('term'))}${select('module','全部章节',group('module'))}${select('source','全部类型',source)}${select('origin','全部来源',{a:'AndyNull',l:'原有题库',p:'PeterGuy326'})}${select('status','全部状态',{new:'未练',wrong:'错题',fav:'收藏',draft:'草稿',done:'已练',blocked:'待核对',ready:'可练习',due:'待复习'})}${btn('clear','重置','link')}</div>
  <div id="matches"></div></article>`
@@ -189,6 +200,7 @@ function noahLink(current){
 }
 function coach(){
  return `<div class="heading"><h1>学习私教</h1><span class="modelName">${coachLabel()}</span></div>
+ ${learnEntry()}
  ${noahLink()}
  ${new URLSearchParams(location.search).get('live2d')==='1'?'<div class="line row"><a class="primary" style="display:inline-flex;align-items:center;text-decoration:none" href="./live2d/index.html" target="_blank" rel="noopener noreferrer">'+icon('sparkles',18)+' Live2D 陪练</a><small>三道示例题 · 不记分</small></div>':''}
  ${new URLSearchParams(location.search).get('companion')==='1'?'<div class="line row">'+btn('companion',icon('sparkles',18)+' 对话陪练','primary')+'<small>实验模式 · 不记分，不消耗 AI 额度</small></div>':''}
@@ -426,7 +438,14 @@ async function finish(){
 async function back(){
  await flush();await sync();page=session.page;const y=session.scroll;session=q=null;chatQ='';paint();window.scrollTo(0,y)
 }
+async function loadChronicle(){
+ const {createChronicle}=await import('./chronicle.js?v=1')
+ chronicle??=createChronicle({api,esc,btn,icon,questions:all,practice:ids=>begin(ids),toast})
+ await chronicle.load()
+}
 async function action(a,b){
+ if(a==='chron'&&page==='learn'&&!q)return chronicle.action(b)
+ if(a==='learn')await loadChronicle()
  if(a==='companion' && page==='coach' && S && !q){
   const current=S
   await Promise.all([import('./companion/dialogue.js'),import('./companion/portrait.js'),import('./companion/room.js')])
@@ -568,6 +587,10 @@ async function boot(){
  try{
   await sync(true)
   page=noahLocal?'coach':'home'
+  if(new URLSearchParams(location.search).get('learn')==='1'){
+   await loadChronicle()
+   page='learn'
+  }
   paint()
   if(unsaved){
    dialog('找回未同步的草稿','<p>登录过期时还有内容未保存。请复制后核对，服务器上的草稿没有被覆盖。</p><textarea readonly></textarea>')

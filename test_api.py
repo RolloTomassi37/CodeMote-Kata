@@ -65,6 +65,51 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(res.status_code, 200)
         return res.get_json()
 
+    def test_chronicle_private_and_independent(self):
+        from datetime import date, timedelta
+        url = "/api/chronicle"
+        self.assertEqual(self.client.get(url).status_code, 401)
+        self.assertEqual(self.post("chronicle").status_code, 401)
+        self.assertEqual(self.client.get("/chronicle.json").status_code, 404)
+        self.login()
+        data = self.client.get(url).json
+        self.assertEqual(data["reviews"], {})
+        events = data["course"]["events"]
+        ids = [e["unique_id"] for e in events]
+        self.assertEqual(len(ids), len(set(ids)))
+        years = [e["start_date"]["year"] for e in events]
+        self.assertEqual(years, sorted(years))
+        for event in events:
+            lesson = event["lesson"]
+            self.assertIn(lesson["correct"], range(len(lesson["options"])))
+            self.assertTrue(lesson["sources"][0][1].startswith("https://"))
+        rating = dict(event=ids[0], known=False, revision=0)
+        for change in (dict(event="missing"), dict(known=1), dict(revision=False)):
+            self.assertEqual(self.post("chronicle", **{**rating, **change}).status_code, 400)
+        result = self.post("chronicle", **rating).json
+        self.assertEqual(result["reviews"][ids[0]]["due"], result["today"])
+        self.assertEqual(self.post("chronicle", **rating).status_code, 409)
+        rating.update(known=True, revision=1)
+        result = self.post("chronicle", **rating).json
+        tomorrow = date.fromisoformat(result["today"]) + timedelta(days=1)
+        self.assertEqual(result["reviews"][ids[0]]["due"], tomorrow.isoformat())
+        self.assertEqual(self.post("chronicle", **{**rating, "revision": 2}).status_code, 409)
+        self.persist()
+        self.assertEqual(self.client.get(url).json["reviews"], result["reviews"])
+        self.assertEqual(self.state()["attempts"], [])
+
+    def test_recall_intervals(self):
+        from datetime import datetime, timedelta
+        self.login()
+        now = datetime(2026, 12, 28, 8)
+        with patch("app.datetime") as clock:
+            for revision, interval in enumerate([1, 3, 7, 14, 14, 0, 1]):
+                clock.now.return_value = now
+                saved = self.post("chronicle", event="saam", known=bool(interval), revision=revision)
+                self.assertEqual(saved.status_code, 200)
+                now += timedelta(days=interval)
+                self.assertEqual(saved.json["reviews"]["saam"]["due"], now.date().isoformat())
+
     def test_access(self):
         self.assertEqual(self.client.get("/api/state").status_code, 401)
         self.assertEqual(self.client.get("/api/question/q2").status_code, 401)
