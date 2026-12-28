@@ -1,5 +1,5 @@
-const v='arch-shell-09'
-const shell=['./','index.html','app.js?v=9','chronicle.js?v=1','chronicle.css?v=1','style.css?v=6','stylekit-themes.css?v=8','inter-latin.woff2?v=8','icons.js?v=4','mark.svg','app.webmanifest?v=8','lake.webp','icon-180.png?v=4','icon-192.png?v=4','icon-512.png?v=4']
+const v='arch-shell-09.1'
+const shell=['./','index.html','app.js?v=9.1','chronicle.js?v=2','chronicle.css?v=2','style.css?v=6','stylekit-themes.css?v=8','inter-latin.woff2?v=8','icons.js?v=4','mark.svg','app.webmanifest?v=8','lake.webp','icon-180.png?v=4','icon-192.png?v=4','icon-512.png?v=4']
 const urls=shell.map(path=>new URL(path,self.registration.scope).href)
 self.addEventListener('install',e=>e.waitUntil(caches.open(v).then(c=>c.addAll(urls)).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('arch-shell-')&&k!==v).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))

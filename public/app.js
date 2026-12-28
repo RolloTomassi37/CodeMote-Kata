@@ -129,6 +129,7 @@ function paint(scroll=true){
  if(page==='bank')list()
  if(page==='coach')renderChat()
  if(scroll)window.scrollTo(0,0)
+ if(scroll&&page==='learn')chronicle.resume()
 }
 function focusSet(){
  const k=ks[slide],draft=Object.keys(S.drafts).find(id=>Q[id]?.kind===k&&!Q[id].blocked)
@@ -439,7 +440,7 @@ async function back(){
  await flush();await sync();page=session.page;const y=session.scroll;session=q=null;chatQ='';paint();window.scrollTo(0,y)
 }
 async function loadChronicle(){
- const {createChronicle}=await import('./chronicle.js?v=1')
+ const {createChronicle}=await import('./chronicle.js?v=2')
  chronicle??=createChronicle({api,esc,btn,icon,questions:all,practice:ids=>begin(ids),toast})
  await chronicle.load()
 }
@@ -558,7 +559,7 @@ async function run(fn){
  try{await fn()}catch(e){toast(e.message)}finally{busy=false}
 }
 document.addEventListener('click',e=>{let b=e.target.closest('[data-do]');if(b)run(()=>action(...b.dataset.do.split(':')))})
-document.addEventListener('change',e=>{if(e.target.tagName==='SELECT'){filter[e.target.name]=e.target.value;limit=30;list()}})
+document.addEventListener('change',e=>{if(e.target.matches('.filter select')){filter[e.target.name]=e.target.value;limit=30;list()}})
 document.addEventListener('input',e=>{
  if(e.target.id==='find')hits()
  if(e.target.id==='search'){filter.text=e.target.value;limit=30;list()}

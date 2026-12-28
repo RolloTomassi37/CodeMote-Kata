@@ -81,6 +81,8 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(years, sorted(years))
         for event in events:
             lesson = event["lesson"]
+            for key in ("title", "people", "place", "opening", "turn", "bridge"):
+                self.assertTrue(event["story"][key].strip())
             self.assertIn(lesson["correct"], range(len(lesson["options"])))
             self.assertTrue(lesson["sources"][0][1].startswith("https://"))
         rating = dict(event=ids[0], known=False, revision=0)

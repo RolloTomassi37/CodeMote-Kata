@@ -1,7 +1,8 @@
 // Navigation and teaching state live here; the existing practice session owns all graded answers.
 export function createChronicle({api,esc,btn,icon,questions,practice,toast}){
  let course,reviews,today,active,group='',recalling=false,queue=[],choice=null,shown=false,draft=''
- let overview=false
+ let overview=true
+ const opened=new Set()
  const threads={
   '开发模型':'团队怎么更早发现自己走错了？分别看验证被推迟、技术不可行和用户目标变化这三类风险。',
   '架构评估':'先问需要改哪里，再看不同质量目标如何牵制，最后衡量哪些改进值得投入。',
@@ -27,7 +28,7 @@ export function createChronicle({api,esc,btn,icon,questions,practice,toast}){
  async function load(){
   const data=await api('chronicle')
   ;({course,reviews,today}=data)
-  if(!lookup(active))active=id(events()[0])
+  if(!selected().some(e=>id(e)===active))change(id(selected()[0]))
   if(recalling){
    queue=queue.filter(k=>lookup(k)&&pending(lookup(k)))
    for(const e of due())if(!queue.includes(id(e)))queue.push(id(e))
@@ -39,6 +40,27 @@ export function createChronicle({api,esc,btn,icon,questions,practice,toast}){
  }
  function center(){
   const rail=document.querySelector('.era-track'),b=rail?.querySelector('[aria-current]')
+  const archive=document.querySelector('.era-archive')
+  if(archive){
+   document.querySelector('#era-jump').onchange=ev=>focusCard(ev.target.value)
+   archive.addEventListener('toggle',ev=>{
+    if(!ev.target.matches('.chrono-more'))return
+    const k=ev.target.closest('.chrono-event').dataset.event
+    if(ev.target.open===opened.has(k))return
+    if(ev.target.open)opened.add(k)
+    else opened.delete(k)
+    ev.target.querySelector('summary').textContent=ev.target.open?'收起故事 ↑':'读完故事 ↓'
+    focusCard(k,false)
+   },true)
+   archive.onkeydown=ev=>{
+    if(ev.altKey||ev.ctrlKey||ev.metaKey||!['ArrowRight','ArrowLeft'].includes(ev.key))return
+    const k=ev.target.closest('.chrono-event')?.dataset.event
+    if(!k)return
+    ev.preventDefault()
+    const line=selected(),index=line.indexOf(lookup(k))
+    focusCard(id(line[(index+(ev.key==='ArrowRight'?1:-1)+line.length)%line.length]))
+   }
+  }
   if(b)rail.scrollLeft=b.offsetLeft-(rail.clientWidth-b.offsetWidth)/2
  }
  function refresh(focus){
@@ -62,17 +84,69 @@ export function createChronicle({api,esc,btn,icon,questions,practice,toast}){
        <b>${year(e)}</b><i></i><span>${esc(e.lesson.short)}</span></button>`).join('')}
     </div>`}`
  }
+ function reading(e){
+  const s=e.story
+  return `<p>${esc(s.turn)}</p><p>${esc(s.bridge)}</p>`
+ }
  function archive(){
-  return `<div class="era-archive">
-    <p>${threads[group]||'沿年份浏览不同领域的设计决策，或选一个主题追踪同一类问题。每一站都可以回到当时的困境，自己做一次选择。'}</p>
-    ${selected().map(e=>`<section>
-     <b>${year(e)}</b>
-     <div><div class="era-kicker">${esc(e.group)}　 /　 ${esc(e.lesson.short)}</div>
-     <h2>${esc(e.text.headline)}</h2><p>${esc(e.text.text)}</p>
-     <div class="era-links">${button('go-'+id(e),'进入情境 →','era-link')}
-     <a href="${esc(e.lesson.sources[0][1])}" target="_blank" rel="noopener noreferrer">查阅原文 ↗</a></div>
-     </div></section>`).join('')}
+  const list=selected()
+  return `<div class="era-intro">
+    <span>${threads[group]||'从一张卡片回到当年的设计现场。'}</span>
+    <div class="era-switch">
+     <select id="era-jump" aria-label="跳到指定年份和事件">
+      ${list.map(e=>`<option value="${id(e)}" ${active===id(e)?'selected':''}>${year(e)} · ${esc(e.text.headline)}</option>`).join('')}
+     </select>
+     <button data-do="chron:older" aria-label="上一张卡片">${icon('arrow-left',17)}</button>
+     <span>${count(list.indexOf(lookup(active))+1)} / ${count(list.length)}</span>
+     <button data-do="chron:newer" aria-label="下一张卡片">${icon('arrow-right',17)}</button>
+    </div>
+   </div>
+   <div class="era-archive">
+    ${list.map(e=>{
+     const s=e.story,k=id(e),n=list.indexOf(e),l=e.lesson
+     return `<article class="chrono-event" data-event="${k}" ${active===k?'aria-current="step"':''}>
+      <div class="chrono-date">
+       <time>${year(e)}</time>
+       <span>${esc(s.place)}</span>
+      </div>
+      <button class="chrono-pin" data-do="chron:focus-${k}" aria-label="定位到 ${year(e)} 年的${esc(e.text.headline)}"><i></i></button>
+      <div class="chrono-card" tabindex="-1">
+       <div class="chrono-meta"><span>${esc(e.group)}</span>${esc(e.text.headline)}<i>${count(n+1)}</i></div>
+       <h2>${esc(s.title)}</h2>
+       <div class="chrono-author">${esc(s.people)}</div>
+       <p>${esc(s.opening)}</p>
+       <details class="chrono-more" ${opened.has(k)?'open':''}>
+        <summary>${opened.has(k)?'收起故事 ↑':'读完故事 ↓'}</summary>
+        ${reading(e)}
+        <div class="era-follow"><b>回忆一下</b><p>${esc(l.recall)}</p></div>
+        <div class="era-links">${l.sources.slice(1).map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)} ↗</a>`).join('')}</div>
+       </details>
+       <div class="chrono-foot"><a href="${esc(l.sources[0][1])}" target="_blank" rel="noopener noreferrer">${esc(l.sources[0][0])} ↗</a>
+        ${button('go-'+k,'进入情境 '+icon('arrow-right',16),'era-try')}</div>
+      </div>
+     </article>`
+    }).join('')}
    </div>`
+ }
+ function focusCard(k,scroll=true){
+  const list=selected(),n=list.findIndex(e=>id(e)===k)
+  if(n<0)return
+  if(active!==k)change(k)
+  const cards=document.querySelectorAll('.chrono-event')
+  cards.forEach(card=>{
+   if(card.dataset.event===k)card.setAttribute('aria-current','step')
+   else card.removeAttribute('aria-current')
+  })
+  document.querySelector('.era-switch span').textContent=count(n+1)+' / '+count(list.length)
+  document.querySelector('#era-jump').value=k
+  if(scroll){
+   const target=cards[n].querySelector('.chrono-card')
+   target.focus({preventScroll:true})
+   target.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+  }
+ }
+ function resume(){
+  if(overview&&active!==id(selected()[0]))focusCard(active)
  }
  function verdict(e){
   const l=e.lesson,r=reviews[id(e)],items=related(e)
@@ -81,6 +155,8 @@ export function createChronicle({api,esc,btn,icon,questions,practice,toast}){
     ${choice===null?'':`<p class="era-response ${choice===l.correct?'yes':'no'}">${choice===l.correct?'思路吻合。'+esc(l.why):esc(l.miss)+' 再看另一种做法。'+esc(l.why)}</p>`}
     <div class="era-source">${year(e)} · ${esc(e.group)}　/　史料</div>
     <h2>${esc(e.text.headline)}</h2><p>${esc(e.text.text)}</p>
+    <details class="chrono-context"><summary>故事背景 · ${esc(e.story.title)}</summary>
+    <p>${esc(e.story.opening)}</p>${reading(e)}</details>
     <div class="era-links">${sources}</div>
     <h3>如何解决</h3><p>${esc(l.method)}</p>
     <h3>适用边界</h3><p>${esc(l.limit)}</p>
@@ -112,14 +188,14 @@ export function createChronicle({api,esc,btn,icon,questions,practice,toast}){
   const n=due().length
   return `<div class="era-head"><div><div class="era-kicker">主动学习　 /　 ${year(events()[0])} — ${year(events().at(-1))}</div>
    <h1>架构师编年史</h1></div>
-   <div class="era-actions">${recalling?button('exit','返回编年史','soft'):button('overview',overview?'返回推演':'史料总览','soft')+button('recall',icon('history',18)+'闭卷回忆 · '+n,'primary')}</div></div>
+   <div class="era-actions">${recalling?button('exit','返回编年史','soft'):button('overview',overview?'情境推演':'编年卡片','soft')+button('recall',icon('history',18)+'闭卷回忆 · '+n,'primary')}</div></div>
    ${recalling?'':timeline()}
    ${overview?archive():recalling&&!queue.length?`<div class="era-end"><h2>今天的回忆已完成</h2><p>下次复习日为 ${Object.values(reviews).map(x=>x.due).sort()[0]}。</p>${button('exit','继续读编年史','primary')}</div>`:story(lookup(active))}
    <div class="era-tail"><span>${recalling?'自评单独保存 · 北京时间 · 复习间隔 1、3、7、14 天':'年份对应文献或工程实践，节点等距排列。时间先后不代表直接传承。'}</span>${button('export','导出 TimelineJS 数据 ↗','era-link')}</div>`
  }
  function download(){
-  const data={title:course.title,events:events().map(({lesson,text,...event})=>({
-   ...event,text:{headline:text.headline,text:[text.text,lesson.method,lesson.limit,...lesson.sources.map(([t,u])=>t+' '+u)].map(p=>'<p>'+esc(p)+'</p>').join('')}
+  const data={title:course.title,events:events().map(({lesson,text,story,...event})=>({
+   ...event,text:{headline:text.headline,text:[story.title,text.text,story.opening,story.turn,story.bridge,lesson.method,lesson.limit,...lesson.sources.map(([t,u])=>t+' '+u)].map(p=>'<p>'+esc(p)+'</p>').join('')}
   }))}
   const a=document.createElement('a')
   a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
@@ -130,9 +206,16 @@ export function createChronicle({api,esc,btn,icon,questions,practice,toast}){
   const draftBox=document.querySelector('#era-draft')
   if(draftBox)draft=draftBox.value
   if(key==='export')return download()
+  if(key.startsWith('focus-'))return focusCard(key.slice(6))
+  if(key==='older'||key==='newer'){
+   const line=selected(),index=line.indexOf(lookup(active))
+   return focusCard(id(line[(index+(key==='newer'?1:-1)+line.length)%line.length]))
+  }
   if(key==='overview'){
    overview=!overview
-   return refresh('[data-do="chron:overview"]')
+   refresh('[data-do="chron:overview"]')
+   if(overview)focusCard(active)
+   return
   }
   if(key==='practice')return practice(related(lookup(active)).map(x=>x.id))
   if(key.startsWith('filter-')){
@@ -141,6 +224,9 @@ export function createChronicle({api,esc,btn,icon,questions,practice,toast}){
   }else if(key.startsWith('go-')){
    overview=false
    change(key.slice(3))
+   refresh()
+   document.querySelector('#chronicle').scrollIntoView({block:'start'})
+   return
   }else if(key==='next'||key==='prev'){
    const line=selected(),pos=line.indexOf(lookup(active))
    change(id(line[pos+(key==='next'?1:-1)]))
@@ -155,7 +241,10 @@ export function createChronicle({api,esc,btn,icon,questions,practice,toast}){
    }
    overview=false;recalling=true;group='';change(queue[0]||active)
   }else if(key==='exit'){
-   recalling=false;change(active)
+   recalling=false;overview=true;change(active)
+   refresh()
+   window.scrollTo(0,0)
+   return resume()
   }else if(key==='reveal'||key.startsWith('pick')){
    shown=true
    if(key!=='reveal')choice=Number(key.slice(4))
@@ -179,5 +268,5 @@ export function createChronicle({api,esc,btn,icon,questions,practice,toast}){
   }
   refresh(key.startsWith('filter-')?'.era-filter [aria-pressed=true]':undefined)
  }
- return {load,action,center,render:()=>'<div id="chronicle">'+content()+'</div>'}
+ return {load,action,center,resume,render:()=>'<div id="chronicle">'+content()+'</div>'}
 }
