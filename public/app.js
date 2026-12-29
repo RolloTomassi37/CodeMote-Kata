@@ -49,6 +49,7 @@ async function sync(full=false){
 let unsaved
 let chronicle
 function auth(){
+ greeting?.abort()
  authEpoch++;version++;chronicle=null
  if(sheet.open)sheet.close()
  if(q&&$('#writing')&&(saving||saveTimer||draftError))unsaved={account:S?.profile.username,qid:q.id,text:$('#writing').value}
@@ -60,7 +61,9 @@ const newPasswordFields=()=>`<label for="newpass">新密码</label><div class="i
  <label for="repeat">确认新密码</label><div class="input"><input id="repeat" type="password" autocomplete="new-password" required maxlength="256" placeholder="再次输入新密码"></div>`
 const otpField=()=>`<label for="otp">验证器动态码</label><div class="input"><input id="otp" name="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required placeholder="6 位数字"></div>`
 const codesView=codes=>`<p>请把这 8 个一次性恢复码保存在独立的安全位置。更换验证器时，输入密码后选择「使用恢复码」。重新绑定成功后，旧码全部失效。</p><div class="codes" tabindex="0">${codes.map(c=>'<code>'+esc(c)+'</code>').join('')}</div><p>离开本页后无法再次查看，可在安全管理中重新生成。</p>`
+let greeting
 function authView(step,data={}){
+ greeting?.abort()
  let title,desc,body,submit,back=true
  if(step==='login'){
   back=false;title='内部账号登录';desc='请输入分配给你的账号和密码。首次登录需使用个人邀请码。'
@@ -93,6 +96,12 @@ function authView(step,data={}){
  <h1>${title}</h1><p>${desc}</p>${body}<div class="error" role="alert"></div>
  <button class="primary wide" type="submit">${submit} ${icon('arrow-right',18)}</button>
  ${back?btn('restart','返回密码登录','link wide'):step==='login'?'<small>'+icon('cloud-check',16)+' 两步验证 · 个人进度跨设备同步</small>':''}</form></div>`
+ if(step==='login'){
+  const form=$('#login')
+  greeting=new AbortController()
+  const {signal}=greeting
+  import('./login-art.js?v=1').then(({mount})=>mount(form,signal)).catch(()=>{})
+ }
  if(['otp','setup','activate','recover'].includes(step))$('#login input')?.focus()
 }
 async function signIn(form){
@@ -335,10 +344,12 @@ function settings(){
  if(noahLocal)return dialog('本机演示',`${privateRow()}<p>此处作答、草稿、收藏仅保存在本机，不与线上账户同步。</p>${btn('status:blocked','待核对的资料 · '+all().filter(i=>i.blocked).length,'row wide')}${btn('logout','退出本机会话','soft wide')}`)
  dialog('自习室设置',`${profileRow()}${privateRow()}<div class="row">${icon('cloud-check')}<div><strong>已连接私人服务器</strong><small>题库、收藏、草稿和练习记录在登录后同步。答题需要网络。</small></div></div>
  <div class="row">${icon('smartphone')}<div><strong>添加到主屏幕</strong><small>iPhone 和 iPad 请在 Safari 点击分享，选择“添加到主屏幕”。Chrome 可通过地址栏安装。</small></div></div>
+ ${S.profile.admin?'<div id="art-pref" hidden></div>':''}
  <div class="line row"><strong>阅读字号</strong><div class="seg">${[16,18,20].map(n=>btn('size:'+n,n,(localStorage.archSize||'18')==n?'on':'')).join('')}</div></div>
  ${btn('status:blocked','待核对的资料 · '+all().filter(i=>i.blocked).length+icon('chevron-right',16),'row wide')}
  <p class="fine">个人学习使用。题目来自本地资料、<a href="https://github.com/AndyNull/ruankao-architect-practice/blob/main/NOTICE.md" target="_blank" rel="noopener">AndyNull</a>、<a href="https://github.com/wujiaming88/awesome-ruankao" target="_blank" rel="noopener">Awesome 软考</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>）和 <a href="https://github.com/PeterGuy326/senior-software-architect-review" target="_blank" rel="noopener">PeterGuy326</a>，经格式整理、归类和去重。回忆版与参考解析可能有误。</p>
  ${btn('logout',icon('log-out',17)+'退出登录','soft wide')}`)
+ if($('#art-pref'))import('./login-art.js?v=1').then(m=>m.displaySettings()).catch(()=>{})
 }
 function size(){document.documentElement.style.setProperty('--reading',(localStorage.archSize||'18')+'px')}
 size()
@@ -637,6 +648,10 @@ if(location.hash.startsWith('#tutor='))history.replaceState(null,'',location.pat
 async function boot(){
  try{
   await sync(true)
+  greeting?.abort()
+  greeting=new AbortController()
+  const profile=S.profile,signal=greeting.signal
+  import('./login-art.js?v=1').then(m=>m.prepare(profile,signal)).catch(()=>{})
   page=noahLocal?'coach':'home'
   if(new URLSearchParams(location.search).get('learn')==='1'){
    await loadChronicle()

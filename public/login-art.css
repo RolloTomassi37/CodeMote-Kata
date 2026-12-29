@@ -1,0 +1,154 @@
+/* The animated cover exists only on the first sign-in step. */
+.login .welcome.with-art {
+  --art-top:env(safe-area-inset-top,0px);
+  --art-bottom:env(safe-area-inset-bottom,0px);
+  --art-paper:#fff;
+  --art-text:#12294c;
+  --art-width:min(100vw,460px);
+  min-height:100svh;
+  padding:0;
+  gap:0;
+  flex-flow:column nowrap;
+  justify-content:center;
+  margin:0 auto;
+  width:var(--art-width);
+  background:var(--art-paper);
+}
+.login-art {
+  width:100%;
+  height:clamp(270px,calc(100svh - 444px - var(--art-bottom)),min(96vw,419px));
+  flex:none;
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  container:login-art / size;
+  color:var(--art-text);
+  background:linear-gradient(135deg,#eef5ff,#bbd6f4);
+  --pad:clamp(21px,6.5vw,30px);
+}
+.art-film,.art-film>*,
+.login-art::before {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+.art-film {z-index:-2}
+.art-film>* {object-fit:cover;object-position:64% 47%}
+.art-film video {opacity:0}
+.art-film video.playing {opacity:1}
+.login-art::before {
+  z-index:-1;
+  content:"";
+  background:linear-gradient(90deg,rgba(242,248,255,.93),rgba(238,245,255,.72) 29%,rgba(239,246,255,.03) 60%,transparent 72%),
+             linear-gradient(#cfe5ff4a,transparent 27%);
+}
+.login-art .brand {
+  display:flex;
+  position:absolute;
+  left:var(--pad);
+  top:calc(var(--art-top) + 16px);
+  align-items:center;
+  gap:7px;
+  font-size:17px;
+  line-height:32px;
+  color:var(--art-text);
+  font-weight:750;
+}
+.login-art .brand svg{width:26px;height:26px}
+.art-intro {
+  position:absolute;
+  left:var(--pad);
+  top:calc((100% + var(--art-top) - 45px) / 2);
+  transform:translateY(-50%);
+}
+.art-intro strong {
+  display:block;
+  font:750 clamp(26px,7.4vw,35px)/1.3 'Songti SC','STSong','SimSun',serif;
+  letter-spacing:.02em;
+  white-space:pre-line;
+  text-shadow:0 1px 10px #ffffff65;
+}
+.art-intro span {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  font-weight:560;
+  margin-top:12px;
+  letter-spacing:.09em;
+}
+.art-intro span::before {content:"";width:22px;height:1px;background:currentColor;opacity:.65}
+.login-art button {
+  position:absolute;
+  min-height:44px;
+  min-width:44px;
+  border-radius:24px;
+  color:var(--art-text);
+  border:1px solid #ffffffa8;
+  background:#f9fcffbd;
+  box-shadow:0 2px 10px #102c5810;
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  touch-action:manipulation;
+}
+.login-art [hidden]{display:none}
+.art-control {top:calc(var(--art-top) + 10px);right:20px;padding:0}
+.art-next {bottom:48px;left:var(--pad);padding:0 15px;gap:7px;font-size:13px;font-weight:600}
+.with-art #login {
+  z-index:1;
+  flex:1 0 auto;
+  position:relative;
+  margin-top:-28px;
+  padding:26px clamp(22px,6.5vw,30px) calc(20px + var(--art-bottom));
+  width:100%;
+  border:0;
+  box-shadow:none;
+  border-radius:28px 28px 0 0;
+  background:var(--art-paper);
+}
+.with-art #login>.line:first-child {display:none}
+.with-art #login h1 {margin:0;font:740 24px/1.35 var(--font);letter-spacing:-.02em}
+.with-art #login p {margin:7px 0 19px;font-size:14px;line-height:1.65;text-wrap:balance}
+.with-art #login label:not(.remember) {margin-top:14px}
+.with-art #login .input {min-height:50px;border-radius:12px;margin:7px 0 12px}
+.with-art #login .primary {min-height:51px;border-radius:13px;font-size:16px;gap:6px;margin:10px 0 17px}
+.with-art #login .remember {margin-bottom:1px;min-height:42px}
+.with-art #login small {justify-content:center;gap:6px}
+[data-theme=atom] .welcome.with-art {--art-paper:#17181d;--art-text:#f3f6ff}
+[data-theme=atom] .login-art {background:#263448}
+[data-theme=atom] .login-art::before {background:linear-gradient(90deg,#101c33e8,#16203fb8 30%,#1925432b 68%),linear-gradient(#0b102755,transparent 40%)}
+[data-theme=atom] .login-art button {background:#121a2cb3;border-color:#ffffff40}
+[data-theme=atom] .art-intro strong{text-shadow:0 1px 9px #03091f77}
+@media(max-height:840px){
+  .with-art #login{padding-top:21px;padding-bottom:calc(12px + var(--art-bottom))}
+  .with-art #login p{margin:5px 0 14px}
+  .with-art #login .primary{margin:6px 0 12px}
+  .with-art #login .input{min-height:46px;margin-bottom:6px}
+  .art-intro strong{font-size:26px}
+  .art-intro span{margin-top:6px}
+  .art-next{bottom:39px}
+}
+@container login-art (height < 320px){
+  .art-intro strong{font-size:24px}
+  .art-intro span{display:none}
+  .art-next{bottom:35px}
+  .login-art .brand{top:calc(var(--art-top) + 9px)}
+}
+@media(min-width:601px) and (min-height:570px){
+  .login .welcome.with-art{--art-width:430px;margin:24px auto;min-height:0;box-shadow:0 17px 60px #0d23451a;border-radius:26px;overflow:hidden}
+  .login .with-art .login-art{height:clamp(258px,calc(100svh - 506px),363px)}
+}
+@media(max-height:570px){
+  .with-art .login-art{display:none}
+  .with-art #login{margin:0;padding-top:calc(16px + var(--art-top));border-radius:0}
+  .with-art #login>.line:first-child{display:flex;margin-bottom:12px}
+}
+.login .welcome.typing-art {justify-content:flex-start;min-height:0}
+.typing-art .login-art {display:none}
+.typing-art #login {margin:0;padding-top:calc(14px + var(--art-top));border-radius:0}
+#art-pref .grow {min-width:0;white-space:normal}
+#art-pref small {white-space:normal;line-height:1.5}
+#art-pref button {flex:none;min-height:44px}
+#art-pref[hidden]{display:none}

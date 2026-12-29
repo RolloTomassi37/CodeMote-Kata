@@ -116,6 +116,7 @@ def minutes(value):
 app = Flask(__name__, static_folder=None)
 app.config.update(
     DATABASE=os.getenv("ARCH_DB", str(PRIVATE / "studio.sqlite3")),
+    LOGIN_ART_DIR=os.getenv("ARCH_LOGIN_ART_DIR", str(PRIVATE / "login-art")),
     LOCAL=os.getenv("ARCH_DEV") == "1",
     MAX_CONTENT_LENGTH=192 * 1024,
     JSON_AS_ASCII=False,
@@ -183,6 +184,28 @@ def headers(response):
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "same-origin"
     return response
+
+
+LOGIN_CLIPS = ("rose", "tide", "wind")
+
+
+@app.get("/api/login-art/<string:name>")
+def login_art(name):
+    """Only the signed-in owner can provision a device. Never expose original models."""
+    if g.user_id != 1:
+        return error("仅限管理员设置本机登录动画", 403)
+    directory = app.config.get("LOGIN_ART_DIR")
+    folder = Path(directory) if directory else None
+    available = [key for key in LOGIN_CLIPS
+                 if folder and all((folder / (key + ext)).is_file() and not (folder / (key + ext)).is_symlink()
+                                   for ext in (".jpg", ".mp4"))]
+    if name == "list.json":
+        return jsonify(clips=available)
+    key, ext = os.path.splitext(name)
+    if key not in available or ext not in (".jpg", ".mp4"):
+        return error("没有找到该内容", 404)
+    return send_from_directory(folder, name, mimetype="video/mp4" if ext == ".mp4" else "image/jpeg",
+                               conditional=True)
 
 
 @app.route("/")

@@ -61,6 +61,14 @@ $env:ARCH_AUTH_KEY = .\.venv\Scripts\python.exe -c "from cryptography.fernet imp
 
 在已安装 Nginx 与项目依赖的 Linux 上运行 `python tests/nginx_entries.py`，可用临时数据库和仅监听本机的代理测试双入口、来源检查、动态码、草稿同步和退出。
 
+### 手机 PWA 登录动画
+
+管理员在手机主屏幕应用中登录成功后，应用会把可用的登录动画保存到本机。第一次打开仍是普通登录页。如果已有登录会话，重新打开应用也会触发准备。用「自习室设置 → 本机登录动画」查看状态、手动开启或关闭并清除。节省流量模式会跳过自动下载，减少动态效果模式默认暂停。手机横屏、软键盘占用空间或进入两步验证时让出画面。
+
+登录页只读取本机 IndexedDB 中的动画与封面。只有通过两步验证的管理员能通过 `/api/login-art/` 下载素材。登录前无法判定使用者身份，同一设备上打开该登录页的人都能看到已保存的画面。请只在个人设备使用。其他成员成功登录后会清除原有动画。不同域名及不同浏览器环境需要分别准备。
+
+部署时将有权使用的静音 H.264 MP4 和同名 JPEG 封面成对放在非公开的 `private/login-art/` 目录，或用 `ARCH_LOGIN_ART_DIR` 指向独立私有目录。文件名前缀为 `rose`、`tide`、`wind`，建议画幅 5∶4。没有素材时沿用普通登录页。替换内容时请同步更新 `public/login-art.js` 中的版本、引用及应用缓存版本。代理需允许本机生成的图片和视频 Blob，参考 `deploy/arch-studio.conf`。素材、原始模型及第三方播放器均不进仓库。
+
 ## 资源
 
 公开版使用随附的湖景示例封面。图标授权见 [Lucide 许可](public/LUCIDE-LICENSE.txt)，Inter 字体许可见 [双主题样式表](public/stylekit-themes.css) 开头。可选题源包括 [AndyNull](https://github.com/AndyNull/ruankao-architect-practice/blob/main/NOTICE.md)、[PeterGuy326](https://github.com/PeterGuy326/senior-software-architect-review) 和 [wujiaming88](https://github.com/wujiaming88/awesome-ruankao)。
