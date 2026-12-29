@@ -1,4 +1,4 @@
-"""Authentication and provider quotas for one private study account."""
+"""Authentication and provider quotas for internal study accounts."""
 import base64
 from datetime import datetime, timezone, timedelta
 import hashlib
@@ -21,28 +21,6 @@ PENDING = "arch_step"
 CHALLENGE_AGE = 600
 WINDOW = 300
 CHINA = timezone(timedelta(hours=8))
-SCHEMA = """
-CREATE TABLE IF NOT EXISTS owner (
-    id INTEGER PRIMARY KEY CHECK(id=1), password_hash TEXT NOT NULL,
-    setup_hash TEXT, factor BLOB, last_step INTEGER NOT NULL DEFAULT -1,
-    paused INTEGER NOT NULL DEFAULT 0, CHECK((factor IS NULL) != (setup_hash IS NULL))
-);
-CREATE TABLE IF NOT EXISTS auth_pending (
-    digest TEXT PRIMARY KEY, expires INTEGER NOT NULL, remember INTEGER NOT NULL,
-    candidate BLOB, tries INTEGER NOT NULL DEFAULT 0
-);
-CREATE TABLE IF NOT EXISTS backup_codes (digest TEXT PRIMARY KEY);
-CREATE TABLE IF NOT EXISTS auth_sessions (
-    digest TEXT PRIMARY KEY, issued INTEGER NOT NULL, expires INTEGER NOT NULL,
-    device TEXT NOT NULL
-);
-CREATE TABLE IF NOT EXISTS auth_limits (bucket TEXT NOT NULL, ts INTEGER NOT NULL);
-CREATE INDEX IF NOT EXISTS auth_bucket ON auth_limits(bucket,ts);
-CREATE TABLE IF NOT EXISTS ai_requests (
-    id TEXT PRIMARY KEY, ts INTEGER NOT NULL, running INTEGER NOT NULL
-);
-CREATE INDEX IF NOT EXISTS ai_time ON ai_requests(ts);
-"""
 
 
 def normalize(value):
@@ -116,13 +94,21 @@ def protect(db):
     if request.endpoint in {"login", "enroll", "verify"}:
         return None
     g.session_id = cookie_id(COOKIE)
-    if not valid_session(db):
+    row = db.execute("""SELECT u.* FROM auth_sessions s JOIN users u ON u.id=s.user_id
+                        WHERE s.digest=? AND s.expires>?""", (g.session_id, int(time.time()))).fetchone()
+    if not row:
         return deny("请先登录", 401)
+    g.account, g.user_id = row, row["id"]
+    # An old tab must not save one person's draft with another person's new cookie.
+    # The header is only a precondition. It never determines whose records are accessed.
+    expected = request.headers.get("X-Study-Account")
+    if (expected is not None or request.method == "POST") and expected != row["username"]:
+        return deny("登录账号已变更，请重新打开自习室。", 401)
 
 
 def valid_session(db):
-    return db.execute("SELECT 1 FROM auth_sessions WHERE digest=? AND expires>?",
-                      (g.session_id, int(time.time()))).fetchone() is not None
+    return db.execute("SELECT 1 FROM auth_sessions WHERE digest=? AND user_id=? AND expires>?",
+                      (g.session_id, g.user_id, int(time.time()))).fetchone() is not None
 
 
 def challenge(db, now):
@@ -134,15 +120,16 @@ def challenge(db, now):
 
 
 def expired():
-    return deny("本次登录已过期或尝试次数过多，请重新输入密码。", 410)
+    return deny("本次登录已过期或尝试次数过多，请重新输入账号和密码。", 410)
 
 
-def issue(db, now, remember, codes=None):
+def issue(db, user_id, now, remember, codes=None):
     token = secrets.token_urlsafe(32)
     ttl = (7 * 86400) if remember else (12 * 3600)
     db.execute("DELETE FROM auth_sessions WHERE expires<=? OR digest=?", (now, cookie_id(COOKIE)))
-    db.execute("INSERT INTO auth_sessions VALUES (?,?,?,?)",
-               (digest(COOKIE, token), now, now + ttl, device()))
+    db.execute("INSERT INTO auth_sessions VALUES (?,?,?,?,?)",
+               (digest(COOKIE, token), now, now + ttl, device(), user_id))
+    db.execute("UPDATE users SET last_login=? WHERE id=?", (now, user_id))
     db.execute("DELETE FROM auth_pending WHERE digest=?", (cookie_id(PENDING),))
     response = jsonify(ok=True, codes=codes or [])
     options = cookie_options()
@@ -152,13 +139,13 @@ def issue(db, now, remember, codes=None):
     return response
 
 
-def register_factor(db, row):
-    # Only an encrypted candidate persists between displaying a QR and confirming the phone.
+def register_factor(db, row, account, new_hash):
     secret = pyotp.random_base32()
-    uri = pyotp.TOTP(secret).provisioning_uri(name="owner", issuer_name="Arch Studio")
+    uri = pyotp.TOTP(secret).provisioning_uri(name=account["username"], issuer_name="Arch Studio")
     svg = qrcode.make(uri, image_factory=SvgPathImage, border=4).to_string()
     encrypted = Fernet(current_app.config["AUTH_KEY"]).encrypt(secret.encode())
-    db.execute("UPDATE auth_pending SET candidate=?, tries=0 WHERE digest=?", (encrypted, row["digest"]))
+    db.execute("UPDATE auth_pending SET candidate=?,new_hash=?,tries=0 WHERE digest=?",
+               (encrypted, new_hash, row["digest"]))
     return jsonify(step="bind", key=secret, qr="data:image/svg+xml;base64," + base64.b64encode(svg).decode())
 
 
@@ -173,32 +160,58 @@ def valid_step(encrypted, code, now, previous):
     return None
 
 
-def replace_codes(db):
+def replace_codes(db, user_id):
     codes = [random_code() for _ in range(8)]
-    db.execute("DELETE FROM backup_codes")
-    db.executemany("INSERT INTO backup_codes VALUES (?)", [(fingerprint(code),) for code in codes])
+    db.execute("DELETE FROM backup_codes WHERE user_id=?", (user_id,))
+    db.executemany("INSERT INTO backup_codes VALUES (?,?)", [(fingerprint(c), user_id) for c in codes])
     return codes
 
 
-def get_owner(db):
-    return db.execute("SELECT * FROM owner WHERE id=1").fetchone()
+def get_user(db, user_id):
+    return db.execute("SELECT * FROM users WHERE id=?", (user_id,)).fetchone()
 
 
-def revoke(db):
-    db.execute("DELETE FROM auth_sessions")
-    db.execute("DELETE FROM auth_pending")
+def revoke(db, user_id):
+    db.execute("DELETE FROM auth_sessions WHERE user_id=?", (user_id,))
+    db.execute("DELETE FROM auth_pending WHERE user_id=?", (user_id,))
+
+
+def profile(row):
+    return dict(username=row["username"], displayName=row["display_name"], department=row["department"],
+                position=row["position"], admin=row["id"] == 1)
+
+
+def periods(now):
+    day = datetime.fromtimestamp(now, CHINA).replace(hour=0, minute=0, second=0, microsecond=0)
+    return int(day.replace(day=1).timestamp()), int(day.timestamp())
 
 
 def usage(db, now=None):
-    now = int(time.time()) if now is None else now
-    day = datetime.fromtimestamp(now, CHINA).replace(hour=0, minute=0, second=0, microsecond=0)
-    start = int(day.replace(day=1).timestamp())
-    daily = int(day.timestamp())
-    row = db.execute("""SELECT count(*), count(CASE WHEN ts>=? THEN 1 END)
-                        FROM ai_requests WHERE ts>=?""", (daily, start)).fetchone()
+    start, daily = periods(int(time.time()) if now is None else now)
+    who = getattr(g, "user_id", None)
+    row = db.execute("""SELECT count(*), count(CASE WHEN ts>=? THEN 1 END),
+                        count(CASE WHEN user_id=? THEN 1 END),
+                        count(CASE WHEN user_id=? AND ts>=? THEN 1 END)
+                        FROM ai_requests WHERE ts>=?""", (daily, who, who, daily, start)).fetchone()
     cfg = current_app.config
-    return dict(paused=bool(get_owner(db)["paused"]), day=row[1], month=row[0],
+    return dict(paused=bool(get_user(db, 1)["paused"]), day=row[1], month=row[0],
+                personalDay=row[3], personalMonth=row[2],
                 daily=cfg["DAILY"], monthly=cfg["MONTHLY"], rpm=cfg["RPM"])
+
+
+def directory(db):
+    # No learner answers, session details, credential fields or provider messages here.
+    now = int(time.time())
+    month, day = periods(now)
+    rows = db.execute("""SELECT u.id,u.username,u.display_name,u.department,u.position,
+                         u.invite_until,u.factor IS NOT NULL AS active,
+                         count(a.id) AS monthly, count(CASE WHEN a.ts>=? THEN 1 END) AS daily
+                         FROM users u LEFT JOIN ai_requests a ON u.id=a.user_id AND a.ts>=?
+                         GROUP BY u.id ORDER BY u.id""", (day, month))
+    return [dict(profile(r), day=r["daily"], month=r["monthly"],
+                 status="已激活" if r["active"] else
+                 "邀请已过期" if r["invite_until"] and now >= r["invite_until"] else "待激活")
+            for r in rows]
 
 
 def reserve(db):
@@ -221,7 +234,7 @@ def reserve(db):
         if db.execute("SELECT 1 FROM ai_requests WHERE running=1 AND ts>?", (now - 120,)).fetchone():
             return None, "已有一个问题正在回答，请稍后再试。"
         uid = secrets.token_hex(16)
-        db.execute("INSERT INTO ai_requests VALUES (?,?,1)", (uid, now))
+        db.execute("INSERT INTO ai_requests VALUES (?,?,1,?)", (uid, now, g.user_id))
         return uid, None
 
 
@@ -234,28 +247,37 @@ def install(app, get_db, field):
     app.config.update(AUTH_KEY=os.getenv("ARCH_AUTH_KEY", ""), RPM=int(os.getenv("ARCH_RPM", "6")),
                       DAILY=int(os.getenv("ARCH_DAILY", "40")), MONTHLY=int(os.getenv("ARCH_MONTHLY", "600")))
 
+    # Equal-cost rejection for unrecognised internal usernames.
+    dummy_hash = generate_password_hash(secrets.token_urlsafe(32))
+
     @app.post("/api/login")
     def login():
         db = get_db()
+        name = field("username", 32).strip()
         password = field("password", 512)
         now = int(time.time())
         with db:
             db.execute("BEGIN IMMEDIATE")
             if not once(db, "password", 8, 80, now):
                 return limited()
-            account = get_owner(db)
-        if not account or not check_password_hash(account["password_hash"], password):
-            return deny("密码不正确，请重试。", 401)
+            account = db.execute("SELECT * FROM users WHERE username=?", (name,)).fetchone()
+        if not check_password_hash(account["password_hash"] if account else dummy_hash, password) or not account:
+            return deny("账号或密码不正确，请重试。", 401)
         with db:
             db.execute("BEGIN IMMEDIATE")
-            if account["password_hash"] != get_owner(db)["password_hash"]:
+            current = get_user(db, account["id"])
+            if not current or current["password_hash"] != account["password_hash"]:
                 return expired()
+            if current["must_change"] and now >= current["invite_until"]:
+                return deny("邀请已过期，请联系管理员重新邀请。", 410)
             success(db, "password")
             token = secrets.token_urlsafe(32)
             db.execute("DELETE FROM auth_pending WHERE expires<=? OR digest=?", (now, cookie_id(PENDING)))
-            db.execute("INSERT INTO auth_pending(digest,expires,remember) VALUES (?,?,?)",
-                       (digest(PENDING, token), now + CHALLENGE_AGE, g.payload.get("remember") is True))
-            response = jsonify(step="otp" if get_owner(db)["factor"] else "setup")
+            db.execute("INSERT INTO auth_pending(digest,expires,remember,user_id) VALUES (?,?,?,?)",
+                       (digest(PENDING, token), now + CHALLENGE_AGE, g.payload.get("remember") is True,
+                        current["id"]))
+            response = jsonify(step="activate" if current["must_change"] else
+                               "otp" if current["factor"] else "setup")
             response.set_cookie(PENDING, token, max_age=CHALLENGE_AGE, **cookie_options())
             return response
 
@@ -268,19 +290,26 @@ def install(app, get_db, field):
             row = challenge(db, now)
             if not row:
                 return expired()
-            if not once(db, "enroll", 6, 15, now):
+            if not once(db, "enroll", 6, 30, now):
                 return limited()
-            account = get_owner(db)
+            account = get_user(db, row["user_id"])
             if account["factor"]:
-                matched = db.execute("SELECT 1 FROM backup_codes WHERE digest=?", (code,)).fetchone()
+                matched = db.execute("SELECT 1 FROM backup_codes WHERE digest=? AND user_id=?",
+                                     (code, account["id"])).fetchone()
             else:
                 matched = hmac.compare_digest(account["setup_hash"], code)
             if not matched:
-                return deny("设置码或恢复码不正确，请检查后重试。")
-            # Recovery is committed only once a new factor works. Competing challenges
-            # and all old recovery codes are invalidated in the same transaction.
+                return deny("邀请码、设置码或恢复码不正确，请检查后重试。")
+            new_hash = None
+            if account["must_change"]:
+                if now >= account["invite_until"]:
+                    return expired()
+                password = field("newPassword", 256, required=False)
+                if len(password.strip()) < 15 or check_password_hash(account["password_hash"], password):
+                    return deny("请使用至少 15 个字符且与初始密码不同的新密码。")
+                new_hash = generate_password_hash(password)
             success(db, "enroll")
-            return register_factor(db, row)
+            return register_factor(db, row, account, new_hash)
 
     @app.post("/api/auth/verify")
     def verify():
@@ -291,22 +320,28 @@ def install(app, get_db, field):
             row = challenge(db, now)
             if not row:
                 return expired()
-            if not once(db, "otp", 8, 15, now):
+            if not once(db, "otp", 8, 30, now):
                 return limited()
-            account = get_owner(db)
+            uid = row["user_id"]
+            account = get_user(db, uid)
             candidate = row["candidate"]
+            if account["must_change"] and (not candidate or not row["new_hash"] or now >= account["invite_until"]):
+                return expired()
             step = valid_step(candidate or account["factor"], code, now,
                               -1 if candidate else account["last_step"])
             if step is None:
-                return deny("动态码无效或已使用，请等下一组新码。请确认手机已自动校时。")
+                return deny("动态码无效或已使用，请等下一组新码。请确认设备已自动校时。")
             codes = None
             if candidate:
-                db.execute("UPDATE owner SET factor=?,setup_hash=NULL", (candidate,))
-                revoke(db)
-                codes = replace_codes(db)
-            db.execute("UPDATE owner SET last_step=?", (step,))
+                # Commit the invitation, new password, factor and session atomically.
+                db.execute("""UPDATE users SET factor=?,setup_hash=NULL,invite_until=NULL,must_change=0,
+                              password_hash=coalesce(?,password_hash),activated=coalesce(activated,?)
+                              WHERE id=?""", (candidate, row["new_hash"], now, uid))
+                revoke(db, uid)
+                codes = replace_codes(db, uid)
+            db.execute("UPDATE users SET last_step=? WHERE id=?", (step, uid))
             success(db, "otp")
-            return issue(db, now, row["remember"], codes)
+            return issue(db, uid, now, row["remember"], codes)
 
     @app.post("/api/logout")
     def logout():
@@ -323,14 +358,32 @@ def install(app, get_db, field):
     def security_state():
         db = get_db()
         rows = db.execute("""SELECT device, issued, expires, digest=? AS current FROM auth_sessions
-                           WHERE expires>? ORDER BY current DESC,issued DESC""", (g.session_id, int(time.time())))
-        return jsonify(usage=usage(db), sessions=[dict(r) for r in rows])
+                           WHERE user_id=? AND expires>? ORDER BY current DESC,issued DESC""",
+                          (g.session_id, g.user_id, int(time.time())))
+        data = dict(usage=usage(db), sessions=[dict(r) for r in rows], profile=profile(g.account))
+        if g.user_id == 1:
+            data["members"] = directory(db)
+        return jsonify(data)
+
+    @app.post("/api/profile")
+    def edit_profile():
+        fields = [field("displayName", 40).strip(), field("department", 60, required=False).strip(),
+                  field("position", 60, required=False).strip()]
+        if any(not v.isprintable() for v in fields):
+            return deny("请检查资料中是否包含换行或控制字符。")
+        db = get_db()
+        with db:
+            db.execute("UPDATE users SET display_name=?,department=?,position=? WHERE id=?",
+                       (*fields, g.user_id))
+        return jsonify(profile=profile(get_user(db, g.user_id)))
 
     @app.post("/api/security")
     def security_change():
         op = field("op", 20)
         db = get_db()
         now = int(time.time())
+        if op in ("pause", "resume") and g.user_id != 1:
+            return deny("只有管理员可以调整共享 AI 服务。", 403)
         if op not in ("pause", "resume", "others", "password", "codes"):
             return deny("操作无效")
         with db:
@@ -338,11 +391,11 @@ def install(app, get_db, field):
             if not valid_session(db):
                 return deny("请先登录", 401)
             if op == "pause":
-                db.execute("UPDATE owner SET paused=1")
+                db.execute("UPDATE users SET paused=1 WHERE id=1")
                 return jsonify(ok=True)
             if not once(db, "otp", 8, 15, now):
                 return limited()
-            account = get_owner(db)
+            account = get_user(db, g.user_id)
             if not check_password_hash(account["password_hash"], field("password", 512)):
                 return deny("请检查当前密码和动态码。")
             step = valid_step(account["factor"], field("code", 16).strip(), now, account["last_step"])
@@ -352,16 +405,16 @@ def install(app, get_db, field):
                 password = field("newPassword", 256)
                 if len(password.strip()) < 15 or password == g.payload["password"]:
                     return deny("请使用至少 15 个字符且与原密码不同的新密码。")
-                db.execute("UPDATE owner SET password_hash=?", (generate_password_hash(password),))
-            db.execute("UPDATE owner SET last_step=?", (step,))
+                db.execute("UPDATE users SET password_hash=? WHERE id=?", (generate_password_hash(password), g.user_id))
+            db.execute("UPDATE users SET last_step=? WHERE id=?", (step, g.user_id))
             success(db, "otp")
             if op == "resume":
-                db.execute("UPDATE owner SET paused=0")
+                db.execute("UPDATE users SET paused=0 WHERE id=1")
             else:
-                db.execute("DELETE FROM auth_sessions WHERE digest<>?", (g.session_id,))
-                db.execute("DELETE FROM auth_pending")
+                db.execute("DELETE FROM auth_sessions WHERE digest<>? AND user_id=?", (g.session_id, g.user_id))
+                db.execute("DELETE FROM auth_pending WHERE user_id=?", (g.user_id,))
             if op == "codes":
-                return jsonify(ok=True, codes=replace_codes(db))
+                return jsonify(ok=True, codes=replace_codes(db, g.user_id))
             if op == "password":
-                return issue(db, now, False)
+                return issue(db, g.user_id, now, False)
             return jsonify(ok=True)

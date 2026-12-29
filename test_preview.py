@@ -19,7 +19,7 @@ class PrivateTest(unittest.TestCase):
     login = test_api.ApiTest.login
 
     def first(self, client, remember=False):
-        return client.post("/api/login",json={"password":"test-only","remember":remember})
+        return client.post("/api/login",json={"username":"owner","password":"test-only","remember":remember})
 
     def verify(self, client, code):
         return client.post("/api/auth/verify",json={"code":code})
@@ -51,7 +51,7 @@ class PrivateTest(unittest.TestCase):
         self.assertIn("Max-Age=43200",success.headers["Set-Cookie"])
         self.assertEqual(self.verify(self.client,otp.now()).status_code,410)
         with sqlite3.connect(self.db) as db:
-            h,f=db.execute("select setup_hash,factor from owner").fetchone()
+            h,f=db.execute("select setup_hash,factor from users where id=1").fetchone()
             self.assertIsNone(h)
             self.assertNotIn(a.json["key"].encode(),f)
             self.assertEqual(len(db.execute("select * from auth_pending").fetchall()),0)
@@ -119,7 +119,7 @@ class PrivateTest(unittest.TestCase):
             self.assertNotEqual(old,self.client.get_cookie("arch_secure").value)
             self.assertEqual(self.verify(other,self.otp.at(now)).status_code,410)
             self.assertEqual(self.first(other).status_code,401)
-            self.assertEqual(other.post("/api/login",json={"password":kv["newPassword"]}).json["step"],"otp")
+            self.assertEqual(other.post("/api/login",json={"username":"owner","password":kv["newPassword"]}).json["step"],"otp")
 
     def test_fail_closed(self):
         app.config["AUTH_KEY"]=""
@@ -129,7 +129,7 @@ class PrivateTest(unittest.TestCase):
         with sqlite3.connect(self.db) as db:
             db.row_factory=sqlite3.Row
             boundary=int(security.datetime(2026,4,1,tzinfo=security.CHINA).timestamp())
-            db.executemany("insert into ai_requests values (?,?,0)",[("a",boundary-2),("b",boundary)])
+            db.executemany("insert into ai_requests values (?,?,0,1)",[("a",boundary-2),("b",boundary)])
             with app.app_context():
                 self.assertEqual(security.usage(db,boundary)["month"],1)
                 self.assertEqual(security.usage(db,boundary+86400)["day"],0)

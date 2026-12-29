@@ -16,7 +16,7 @@ const react=(...args)=>window.react2006?.(...args)
 const pretty=t=>[t.term,sources[t.source],labels[t.kind],t.number?'第 '+t.number+' 题':''].filter(Boolean).join(' · ')
 const questionURL=id=>'/noah/?qid='+encodeURIComponent(id)
 async function api(path,body){
-  const res=await fetch(path,{method:body?'POST':'GET',cache:'no-store',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined})
+  const res=await fetch(path,{method:body?'POST':'GET',cache:'no-store',headers:body?{'Content-Type':'application/json',...(state?{'X-Study-Account':state.profile.username}:{})}:{},body:body?JSON.stringify(body):undefined})
   const data=await res.json().catch(()=>({}))
   if(res.status===401)throw Error('本机演示会话已过期，请重新打开本地启动文件。')
   if(!res.ok)throw Error(data.error||'服务暂时不可用，请重试。')

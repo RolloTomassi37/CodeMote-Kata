@@ -71,7 +71,7 @@ def setup(port, directory, key, bank, art):
     with studio.connect(db_path) as db:
         # A local profile for quotas only. No production passwords or OTP records.
         db.execute(
-            "INSERT OR IGNORE INTO owner(id,password_hash,setup_hash) VALUES(1,'!',?)",
+            "INSERT OR IGNORE INTO users(id,username,display_name,password_hash,setup_hash,created) VALUES(1,'demo','demo','!',?,0)",
             (secrets.token_hex(32),),
         )
         db.execute("DELETE FROM auth_sessions")
@@ -109,7 +109,7 @@ def setup(port, directory, key, bank, art):
             abort(400)
         with studio.get_db() as connection:
             connection.execute(
-                "UPDATE owner SET paused=? WHERE id=1", (int(op == "pause"),)
+                "UPDATE users SET paused=? WHERE id=1", (int(op == "pause"),)
             )
         return {"ok": True}
 
@@ -136,7 +136,7 @@ def setup(port, directory, key, bank, art):
             abort(403)
         db = studio.get_db()
         with db:
-            return security.issue(db, int(time.time()), False)
+            return security.issue(db, 1, int(time.time()), False)
 
     @app.get("/api/noah-art.js")
     def render_asset():

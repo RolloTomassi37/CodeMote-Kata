@@ -1,0 +1,19 @@
+.account-info{align-items:center;gap:12px;min-width:0}
+.account-info .grow{min-width:0;overflow-wrap:anywhere;white-space:normal;text-align:left}
+.account-info svg{flex-shrink:0}
+.account-info small{display:block;line-height:1.6;color:var(--muted);margin-top:4px}
+.security .team{border-block:1px solid var(--line);padding:2px 0}
+.team summary{cursor:pointer;font-size:15px;line-height:44px;font-weight:650}
+.team .account-info{padding:11px 0;border-top:1px solid var(--line)}
+.team .account-info:last-child{border-bottom:0}
+#profile label{display:block;margin-top:15px}
+#profile input{font-size:16px}
+#login .micro{letter-spacing:.04em}
+#login .brand{min-width:0}
+#login [autocomplete="username"]{text-transform:none}
+@media(max-width:420px){
+ .secure .brand{font-size:16px;gap:6px}
+ .secure .brand svg{width:27px}
+ .secure .micro{font-size:11px}
+ .security .line{line-height:1.6}
+}

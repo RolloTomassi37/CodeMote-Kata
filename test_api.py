@@ -30,6 +30,7 @@ class ApiTest(unittest.TestCase):
         self.config.start()
         self.addCleanup(self.config.stop)
         self.client = app.test_client()
+        self.client.environ_base["HTTP_X_STUDY_ACCOUNT"] = "owner"
         self.questions = [
             dict(id="q1", kind="choice", module="架构", stem="题干", term="2022年下半年",
                  options={"A": "一", "B": "二"}, answer="B", analysis="二更合适"),
@@ -50,7 +51,7 @@ class ApiTest(unittest.TestCase):
         return self.client.post("/api/" + path, json=data)
 
     def login(self):
-        response = self.post("login", password="test-only")
+        response = self.post("login", username="owner", password="test-only")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json["step"],"setup")
         setup = self.post("auth/enroll",code="SETUP")
@@ -155,7 +156,7 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(self.client.get("/api/question/q2").status_code, 401)
         self.assertEqual(self.client.get("/private/bank.json").status_code, 404)
         self.assertEqual(self.client.post("/api/login", data="{}").status_code, 415)
-        res = self.client.post("/api/login", json={"password": "test-only"},
+        res = self.client.post("/api/login", json={"username":"owner","password": "test-only"},
                                headers={"Origin": "https://another.invalid"})
         self.assertEqual(res.status_code, 403)
         self.login()
@@ -172,7 +173,7 @@ class ApiTest(unittest.TestCase):
 
     def test_prod_cookie_and_password_change(self):
         app.config["LOCAL"] = False
-        res = self.client.post("/api/login", json={"password": "test-only"},
+        res = self.client.post("/api/login", json={"username":"owner","password": "test-only"},
                                headers={"Origin": "https://localhost"})
         cookie = res.headers["Set-Cookie"]
         for key in ("Secure", "HttpOnly", "SameSite=Strict", "Path=/arch/"):
@@ -184,8 +185,8 @@ class ApiTest(unittest.TestCase):
 
     def test_lockout(self):
         for _ in range(8):
-            self.assertEqual(self.post("login", password="invalid").status_code, 401)
-        self.assertEqual(self.post("login", password="test-only").status_code, 429)
+            self.assertEqual(self.post("login", username="owner", password="invalid").status_code, 401)
+        self.assertEqual(self.post("login", username="owner", password="test-only").status_code, 429)
 
     def test_light_state_and_gzip_negotiation(self):
         self.login()  # no Origin header in this login request
@@ -195,7 +196,7 @@ class ApiTest(unittest.TestCase):
             self.assertIn("Accept-Encoding", response.headers["Vary"])
             self.assertEqual(response.content_length, len(response.data))
             full = json.loads(gzip.decompress(response.data))
-            self.assertEqual(set(full), {"questions", "plan", "drafts", "attempts", "favorites", "aiEnabled", "usage", "aiModel"})
+            self.assertEqual(set(full), {"profile", "questions", "plan", "drafts", "attempts", "favorites", "aiEnabled", "usage", "aiModel"})
             self.assertFalse(full["aiEnabled"])
             light = self.client.get("/api/state?light=1", headers={"Accept-Encoding": "gzip;q=0, br"})
             self.assertNotIn("Content-Encoding", light.headers)

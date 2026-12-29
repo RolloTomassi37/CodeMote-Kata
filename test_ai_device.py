@@ -74,8 +74,9 @@ class TutorTests(unittest.TestCase):
             self.submit("coach",message="练习",local=True)
             self.submit("coach",message="练习")
             other = app.app.test_client()
+            other.environ_base["HTTP_X_STUDY_ACCOUNT"]="owner"
             with patch("time.time",return_value=now+35):
-                other.post("/api/login",json={"password":"test-only"})
+                other.post("/api/login",json={"username":"owner","password":"test-only"})
                 self.assertEqual(other.post("/api/auth/verify",json={"code":self.otp.at(now+35)}).status_code,200)
                 other.post("/api/coach",json={"message":"再次请求"})
                 self.assertIn("今日",self.submit("coach",message="练习")["reply"])
@@ -104,6 +105,7 @@ class TutorTests(unittest.TestCase):
         def nested(*args):
             from app import app
             c=app.test_client()
+            c.environ_base["HTTP_X_STUDY_ACCOUNT"]="owner"
             c.set_cookie("arch_secure",self.client.get_cookie("arch_secure").value)
             res=c.post("/api/coach",json={"message":"重复提交"})
             self.assertIn("正在回答",res.json["reply"])

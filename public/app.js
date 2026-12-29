@@ -26,11 +26,17 @@ function applyTheme(dark){
  $('meta[name=theme-color]').content=dark?'#000000':'#f8fafc'
 }
 applyTheme(localStorage.archTheme==='night')
+let authEpoch=0
+const accountChannel=typeof BroadcastChannel==='function'?new BroadcastChannel('arch-account'):null
+if(accountChannel)accountChannel.onmessage=()=>{if(S||$('#login')?.dataset.step!=='login')auth()}
 async function api(path,body){
+ const epoch=authEpoch
+ const headers=S?{'X-Study-Account':S.profile.username}:{}
  let r
- try{r=await fetch('./api/'+path,body===undefined?{cache:'no-store'}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:path==='draft'&&body.text.length<15000})}
+ try{r=await fetch('./api/'+path,body===undefined?{cache:'no-store',headers}:{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:path==='draft'&&body.text.length<15000})}
  catch{throw Error('连接中断，请检查网络后再试')}
  let j=await r.json().catch(()=>({}))
+ if(epoch!==authEpoch)throw Error('登录状态已变化，请刷新。')
  if(!r.ok){if(r.status===401&&path!=='login'&&S){toast('登录已过期，请重新登录');auth()}throw Object.assign(Error(j.error||'服务暂时不可用，请稍后再试'),{status:r.status})}
  return j
 }
@@ -43,55 +49,65 @@ async function sync(full=false){
 let unsaved
 let chronicle
 function auth(){
- chronicle=null
+ authEpoch++;version++;chronicle=null
  if(sheet.open)sheet.close()
- if(q&&$('#writing')&&(saving||saveTimer||draftError))unsaved={qid:q.id,text:$('#writing').value}
+ if(q&&$('#writing')&&(saving||saveTimer||draftError))unsaved={account:S?.profile.username,qid:q.id,text:$('#writing').value}
  clearTimeout(saveTimer);saveTimer=null;draftError=false;S=Q=last=session=q=attempt=attemptPayload=null;chat=[];chatQ='';answer='';filter={};page='login';document.body.className='login'
  authView('login')
 }
 const passwordField=(label='自习室密码')=>`<label for="pass">${label}</label><div class="input">${icon('lock-keyhole',18)}<input id="pass" name="password" type="password" autocomplete="current-password" required maxlength="512" placeholder="输入当前密码">${round('showpass','eye','显示密码')}</div>`
-const otpField=()=>`<label for="otp">手机动态码</label><div class="input"><input id="otp" name="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required placeholder="6 位数字"></div>`
-const codesView=codes=>`<p>请把这 8 个一次性恢复码保存在独立的安全位置。换手机时，输入密码后选择「使用恢复码」。重新绑定成功后，旧码全部失效。</p><div class="codes" tabindex="0">${codes.map(c=>'<code>'+esc(c)+'</code>').join('')}</div><p>离开本页后无法再次查看，可在安全管理中重新生成。</p>`
+const newPasswordFields=()=>`<label for="newpass">新密码</label><div class="input"><input id="newpass" type="password" autocomplete="new-password" minlength="15" maxlength="256" required placeholder="至少 15 个字符"></div>
+ <label for="repeat">确认新密码</label><div class="input"><input id="repeat" type="password" autocomplete="new-password" required maxlength="256" placeholder="再次输入新密码"></div>`
+const otpField=()=>`<label for="otp">验证器动态码</label><div class="input"><input id="otp" name="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required placeholder="6 位数字"></div>`
+const codesView=codes=>`<p>请把这 8 个一次性恢复码保存在独立的安全位置。更换验证器时，输入密码后选择「使用恢复码」。重新绑定成功后，旧码全部失效。</p><div class="codes" tabindex="0">${codes.map(c=>'<code>'+esc(c)+'</code>').join('')}</div><p>离开本页后无法再次查看，可在安全管理中重新生成。</p>`
 function authView(step,data={}){
- let title,desc,body,submit,back=true,n='02'
+ let title,desc,body,submit,back=true
  if(step==='login'){
-  n='01';back=false;title='登录自习室';desc='系统架构设计师 · 私人题库'
-  body=passwordField()+`<label class="remember"><input type="checkbox" id="remember">在这台私人设备上保持登录 7 天</label>`
+  back=false;title='内部账号登录';desc='请输入分配给你的账号和密码。首次登录需使用个人邀请码。'
+  body=`<label for="username">账号</label><div class="input">${icon('user-round',18)}<input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="32" placeholder="输入内部账号"></div>`+passwordField('密码')+`<label class="remember"><input type="checkbox" id="remember">在这台私人设备上保持登录 7 天</label>`
   submit='下一步'
+ }else if(step==='activate'){
+  title='设置个人密码';desc='使用管理员单独发给你的邀请码。完成下一步验证器绑定后，新密码才会生效。'
+  body=`<label for="enrollCode">一次性邀请码</label><div class="input"><input id="enrollCode" type="password" required autocomplete="off" maxlength="96" placeholder="输入或粘贴邀请码"></div>`+newPasswordFields()
+  submit='下一步，绑定验证器'
  }else if(step==='setup'||step==='recover'){
   const first=step==='setup'
-  title=first?'首次绑定手机':'重新绑定手机'
-  desc=first?'输入电脑上「首次设置码.txt」中的一次性设置码。绑定完成后，此码自动失效。':'输入一组未使用的恢复码。确认新手机的动态码后，旧验证器和所有已登录设备将失效。'
+  title=first?'首次绑定验证器':'重新绑定验证器'
+  desc=first?'输入管理员首次设置时保存的一次性设置码。绑定完成后，此码自动失效。':'输入一组未使用的恢复码。重新绑定成功后，此账号的旧验证器和其他登录会话将失效。'
   body=`<label for="enrollCode">${first?'首次设置码':'一次性恢复码'}</label><div class="input"><input id="enrollCode" autocomplete="off" type="password" required maxlength="96" placeholder="可直接粘贴，保留短横线"></div>`
   submit='获取绑定二维码'
  }else if(step==='bind'){
-  title='用验证器扫码';desc='用手机验证器扫描下方二维码，再输入 Arch Studio 的动态码。二维码和设置密钥仅限本人使用。'
-  body=`<img class="bindqr" src="${esc(data.qr)}" alt="验证器绑定二维码"><details><summary>在同一台手机上绑定</summary><p>在验证器中选择手动输入设置密钥，类型选「基于时间」。</p><code class="manualKey">${esc(data.key)}</code></details>${otpField()}`
+  title='绑定两步验证';desc='用支持 TOTP 的验证器扫码，再输入 Arch Studio 的 6 位动态码。请勿转发此二维码或密钥。'
+  body=`<img class="bindqr" src="${esc(data.qr)}" alt="验证器绑定二维码"><details><summary>在同一台设备上手动输入密钥</summary><p>在验证器中选择手动输入设置密钥，类型选「基于时间」。</p><code class="manualKey">${esc(data.key)}</code></details>${otpField()}`
   submit='确认绑定并登录'
  }else if(step==='otp'){
   title='两步验证';desc='输入验证器中 Arch Studio 的 6 位动态码。每 30 秒更新，同一组码只能使用一次。'
   body=otpField()+btn('recover','使用恢复码','link')
   submit='进入自习室'
  }else if(step==='codes'){
-  title='保存恢复码';desc='手机已绑定 · 登录成功';back=false
+  title='保存恢复码';desc='验证器已绑定 · 登录成功';back=false
   body=codesView(data.codes);submit='已保存，进入自习室'
  }else return auth()
  root.innerHTML=`<div class="welcome"><form class="glass entry secure" id="login" data-step="${step}">
- <div class="line"><div class="brand">${logo}</div><span class="micro">${step==='codes'?'已验证':n+' / 02'}</span></div>
+ <div class="line"><div class="brand">${logo}</div><span class="micro">${({login:'登录',setup:'首次设置',activate:'激活 1 / 2',bind:'绑定验证器',recover:'账号恢复',otp:'身份确认',codes:'已验证'})[step]}</span></div>
  <h1>${title}</h1><p>${desc}</p>${body}<div class="error" role="alert"></div>
  <button class="primary wide" type="submit">${submit} ${icon('arrow-right',18)}</button>
  ${back?btn('restart','返回密码登录','link wide'):step==='login'?'<small>'+icon('cloud-check',16)+' 两步验证 · 个人进度跨设备同步</small>':''}</form></div>`
- if(step==='otp'||step==='setup'||step==='recover')$('#login input')?.focus()
+ if(['otp','setup','activate','recover'].includes(step))$('#login input')?.focus()
 }
 async function signIn(form){
  const msg=form.querySelector('.error'),stage=form.dataset.step,button=form.querySelector('[type=submit]')
  button.disabled=true;msg.textContent='正在验证…'
  try{
   let data
-  if(stage==='login') data=await api('login',{password:$('#pass').value,remember:$('#remember').checked})
-  else if(stage==='setup'||stage==='recover') data=await api('auth/enroll',{code:$('#enrollCode').value})
+  if(stage==='login') data=await api('login',{username:$('#username').value.trim(),password:$('#pass').value,remember:$('#remember').checked})
+  else if(stage==='activate'){
+   if($('#newpass').value!==$('#repeat').value)throw Error('两次输入的新密码不一致。')
+   data=await api('auth/enroll',{code:$('#enrollCode').value,newPassword:$('#newpass').value})
+  }else if(stage==='setup'||stage==='recover') data=await api('auth/enroll',{code:$('#enrollCode').value})
   else if(stage!=='codes') data=await api('auth/verify',{code:$('#otp').value})
   if(data?.step)return authView(data.step,data)
+  if(data?.ok)accountChannel?.postMessage('login')
   if(data?.codes?.length)return authView('codes',data)
   await boot()
  }catch(e){
@@ -121,7 +137,7 @@ function themeControls(){
  }).join('')+'</div>'
 }
 function header(){return `<header><div class="wrap top">${btn('home',logo,'brand')}${nav()}<div class="tools">${btn('find',icon('search',17)+'<span>搜索题目</span><kbd>'+(navigator.platform.includes('Mac')?'⌘ K':'Ctrl K')+'</kbd>','searchButton','搜索题目')}${themeControls()}${round('settings','settings-2','自习室设置')}</div></div></header>`}
-function foot(){return `<footer><span>个人题库　 /　 <span class="modelName">${coachLabel()}</span>　 /　 ${fmt(all().length)} 题</span><div>ARCH STUDIO　<b>${pad(q?at+1:Math.max(1,Object.keys(tabs).indexOf(page)+1))}</b> / ${q?pad(session.ids.length):pad(Object.keys(tabs).length)}</div></footer>`}
+function foot(){return `<footer><span>${esc(S.profile.username)}　 /　 <span class="modelName">${coachLabel()}</span>　 /　 ${fmt(all().length)} 题</span><div>ARCH STUDIO　<b>${pad(q?at+1:Math.max(1,Object.keys(tabs).indexOf(page)+1))}</b> / ${q?pad(session.ids.length):pad(Object.keys(tabs).length)}</div></footer>`}
 function paint(scroll=true){
  document.body.className=page
  root.innerHTML=header()+'<main class="wrap '+page+'">'+({home,bank,review,coach,learn:()=>chronicle.render()}[page])()+foot()+'</main>'+nav(true)
@@ -217,8 +233,38 @@ function privateRow(){
  if(noahLocal)return btn('security','本机演示 · AI 用量与暂停','row wide')
  return `<button class="row" type="button" data-do="security">${icon('lock-keyhole')}<span class="grow"><strong>安全管理</strong><small>两步验证 · 登录设备 · AI 用量</small></span>${icon('chevron-right',17)}</button>`
 }
+function profileRow(){
+ const p=S.profile
+ return `<button data-do="profile" class="row wide account-info" type="button">${icon('user-round',20)}<span class="grow"><strong>${esc(p.displayName)} · ${p.admin?'管理员':'成员'}</strong><small>账号 ${esc(p.username)}　编辑个人资料</small></span>${icon('chevron-right',16)}</button>`
+}
+function profileEditor(){
+ const p=S.profile
+ const input=(name,label,value,max,required=false)=>`<label for="${name}">${label}</label><div class="input"><input id="${name}" name="${name}" maxlength="${max}" value="${esc(value)}" ${required?'required':''}></div>`
+ dialog('个人资料',`<form id="profile" class="secure">
+  <p>账号 ${esc(p.username)} · ${p.admin?'管理员':'成员'}。资料和 AI 用量对管理员可见，答题记录仅本人可见。</p>
+  ${input('displayName','姓名或昵称',p.displayName,40,true)}
+  ${input('department','部门（选填）',p.department,60)}
+  ${input('position','岗位（选填）',p.position,60)}
+  <div class="error" role="alert"></div><button class="primary wide" type="submit">保存资料</button></form>`)
+}
+async function saveProfile(form){
+ try{
+  const data=await api('profile',Object.fromEntries(new FormData(form)))
+  S.profile=data.profile;settings();toast('个人资料已保存')
+ }catch(e){form.querySelector('.error').textContent=e.message}
+}
+function memberList(members){
+ if(!members)return ''
+ return `<details class="team"><summary>内部成员 · ${members.length} 人</summary>
+  ${members.map(m=>`<div class="row account-info"><div class="grow">
+   <strong>${esc(m.displayName)}${m.displayName===m.username?'':' · '+esc(m.username)}</strong>
+   <small>${[m.admin?'管理员':'成员',m.department,m.position,m.status].filter(Boolean).map(esc).join(' · ')}</small>
+   <small>AI 今日 ${m.day} 次　/　本月 ${m.month} 次</small></div></div>`).join('')}
+ </details>`
+}
 async function securityPanel(){
- const {usage:u,sessions}=await api('security')
+ const {usage:u,sessions,profile,members}=await api('security')
+ S.profile=profile
  S.aiEnabled=Boolean(S.aiModel&&!u.paused); S.usage=u
  document.querySelectorAll('.modelName').forEach(el=>el.textContent=S.aiEnabled?modelName():'本地私教')
  if($('#ask input'))$('#ask input').placeholder=S.aiEnabled?'问 '+modelName()+'…':'输入学习问题…'
@@ -226,19 +272,21 @@ async function securityPanel(){
  const meter=(label,used,max)=>`<div class="line"><span>${label}</span><b>${used} / ${max} 次</b></div><progress value="${used}" max="${Math.max(max,1)}" aria-label="${label}"></progress>`
  if(noahLocal)return dialog('本机 AI 用量',`<div class="security"><p>仅统计这份本地演示。每分钟最多 ${u.rpm} 次，与线上分开计数。</p>${meter('今日',u.day,u.daily)}${meter('本月',u.month,u.monthly)}${btn('localbudget',u.paused?'恢复本机 AI':'暂停本机 AI','soft')}</div>`)
  dialog('安全管理',`<div class="security">
- <div class="row">${icon('sparkles')}<div class="grow"><strong>${esc(modelName())} · ${u.paused?'已暂停':S.aiEnabled?'已开启':'未配置'}</strong><small>全设备共享 · 每分钟 ${u.rpm} 次</small></div>${btn(u.paused?'guard:resume':'pause',u.paused?'恢复 AI':'暂停 AI','soft')}</div>
- ${meter('今日用量',u.day,u.daily)}${meter('本月用量',u.month,u.monthly)}
+ <div class="row">${icon('sparkles')}<div class="grow"><strong>${esc(modelName())} · ${u.paused?'已暂停':S.aiEnabled?'已开启':'未配置'}</strong><small>全员共享 · 每分钟 ${u.rpm} 次</small></div>${profile.admin?btn(u.paused?'guard:resume':'pause',u.paused?'恢复 AI':'暂停 AI','soft'):''}</div>
+ <div class="line"><span>我的用量 · ${esc(profile.username)}</span><b>今日 ${u.personalDay} 次　/　本月 ${u.personalMonth} 次</b></div>
+ ${meter('全员今日',u.day,u.daily)}${meter('全员本月',u.month,u.monthly)}
+ ${memberList(members)}
  <p>按北京时间重置。发往模型的请求按次计入，包含超时和失败。达到上限后自动使用本地建议。暂停仅阻止新请求。</p>
- <div class="line"><h3>登录设备</h3>${sessions.length>1?btn('guard:others','退出其他设备','link'):''}</div>
+ <div class="line"><h3>我的登录设备</h3>${sessions.length>1?btn('guard:others','退出其他设备','link'):''}</div>
  ${sessions.map(s=>`<div class="row">${icon('smartphone',17)}<div class="grow"><strong>${esc(s.device)}${s.current?' · 本机':''}</strong><small>${stamp(s.issued)} 登录　${stamp(s.expires)} 到期</small></div></div>`).join('')}
  <div class="line">${btn('guard:password','修改密码','soft')}${btn('guard:codes','更新恢复码','soft')}</div></div>`)
 }
 const actionNames={resume:'恢复 AI',others:'退出其他设备',password:'修改密码',codes:'更新恢复码'}
 function confirmAction(op){
  dialog(actionNames[op],`<form id="reauth" class="secure" data-op="${op}">
- <p>${op==='resume'?'恢复后，主动提问会消耗 API 额度。':(op==='codes'?'之前的恢复码将全部失效。':'')+'确认后，其他设备将退出登录。'}请输入当前密码和一组新的手机动态码。</p>
+ <p>${op==='resume'?'恢复后，主动提问会消耗 API 额度。':(op==='codes'?'之前的恢复码将全部失效。':'')+'确认后，其他设备将退出登录。'}请输入当前密码和一组新的验证器动态码。</p>
  ${passwordField('当前密码')}
- ${op==='password'?'<label for="newpass">新密码</label><div class="input"><input id="newpass" type="password" autocomplete="new-password" minlength="15" maxlength="256" required placeholder="至少 15 个字符"></div><label for="repeat">确认新密码</label><div class="input"><input id="repeat" type="password" autocomplete="new-password" required maxlength="256"></div>':''}
+ ${op==='password'?newPasswordFields():''}
  ${otpField()}<div class="error" role="alert"></div><button class="primary wide">确认${actionNames[op]}</button></form>`)
 }
 async function updateSecurity(op,form){
@@ -285,7 +333,7 @@ function dialog(title,body){
 }
 function settings(){
  if(noahLocal)return dialog('本机演示',`${privateRow()}<p>此处作答、草稿、收藏仅保存在本机，不与线上账户同步。</p>${btn('status:blocked','待核对的资料 · '+all().filter(i=>i.blocked).length,'row wide')}${btn('logout','退出本机会话','soft wide')}`)
- dialog('自习室设置',`${privateRow()}<div class="row">${icon('cloud-check')}<div><strong>已连接私人服务器</strong><small>题库、收藏、草稿和练习记录在登录后同步。答题需要网络。</small></div></div>
+ dialog('自习室设置',`${profileRow()}${privateRow()}<div class="row">${icon('cloud-check')}<div><strong>已连接私人服务器</strong><small>题库、收藏、草稿和练习记录在登录后同步。答题需要网络。</small></div></div>
  <div class="row">${icon('smartphone')}<div><strong>添加到主屏幕</strong><small>iPhone 和 iPad 请在 Safari 点击分享，选择“添加到主屏幕”。Chrome 可通过地址栏安装。</small></div></div>
  <div class="line row"><strong>阅读字号</strong><div class="seg">${[16,18,20].map(n=>btn('size:'+n,n,(localStorage.archSize||'18')==n?'on':'')).join('')}</div></div>
  ${btn('status:blocked','待核对的资料 · '+all().filter(i=>i.blocked).length+icon('chevron-right',16),'row wide')}
@@ -399,13 +447,13 @@ function renderQuestion(){
 }
 function queueDraft(){
  clearTimeout(saveTimer);saveTimer=null
- const qid=q?.id,text=answer
+ const qid=q?.id,text=answer,epoch=authEpoch
  if(!qid||attempt||q.blocked)return
  if(!saving&&!draftError&&(S.drafts[qid]||'')===text){if($('#saved'))$('#saved').textContent='已同步';return}
  saving++
  pending=pending.then(async()=>{
- try{await api('draft',{qid,text});if(text)S.drafts[qid]=text;else delete S.drafts[qid];draftError=false;if($('#saved')&&answer===text)$('#saved').textContent='已同步'}
- catch{draftError=true;if($('#saved'))$('#saved').textContent='未保存 · 请检查网络'}finally{saving--}
+ try{if(epoch!==authEpoch)return;await api('draft',{qid,text});if(text)S.drafts[qid]=text;else delete S.drafts[qid];draftError=false;if($('#saved')&&answer===text)$('#saved').textContent='已同步'}
+ catch{if(epoch!==authEpoch)return;draftError=true;if($('#saved'))$('#saved').textContent='未保存 · 请检查网络'}finally{saving--}
  })
 }
 async function flush(){
@@ -494,9 +542,10 @@ async function action(a,b){
   if(a==='saved'){a='status';b='fav'}
  }
  if(a==='settings')return settings()
+ if(a==='profile')return profileEditor()
  if(a==='localbudget'&&noahLocal){await api('noah-budget',{op:S.usage.paused?'resume':'pause'});return securityPanel()}
  if(a==='size'){localStorage.archSize=b;size();return settings()}
- if(a==='logout'){await flush();await api('logout',{});auth();return}
+ if(a==='logout'){await flush();await api('logout',{});accountChannel?.postMessage('logout');auth();return}
  if(a==='restart')return auth()
  if(a==='recover')return authView('recover')
  if(a==='security')return securityPanel()
@@ -567,6 +616,7 @@ document.addEventListener('input',e=>{
 })
 document.addEventListener('submit',e=>{
  e.preventDefault()
+ if(e.target.id==='profile')return run(()=>saveProfile(e.target))
  if(e.target.id==='reauth')return run(()=>updateSecurity(e.target.dataset.op,e.target))
  if(e.target.id==='ask'){if(formBusy)return;const input=$('#ask input');ask(input.value);input.value='';return}
  if(e.target.id==='login')run(()=>signIn(e.target))
@@ -593,6 +643,7 @@ async function boot(){
    page='learn'
   }
   paint()
+  if(unsaved?.account!==S.profile.username)unsaved=null
   if(unsaved){
    dialog('找回未同步的草稿','<p>登录过期时还有内容未保存。请复制后核对，服务器上的草稿没有被覆盖。</p><textarea readonly></textarea>')
    $('#sheet textarea').value=unsaved.text;unsaved=null

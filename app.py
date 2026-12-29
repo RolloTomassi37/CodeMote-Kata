@@ -1,9 +1,10 @@
-"""Private, single-learner architecture exam service. Run 'python app.py import-bank' first."""
+"""Internal, account-scoped architecture exam service. Run 'python app.py import-bank' first."""
 import argparse
 from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 import gzip
 import hashlib
+import accounts
 import security
 import http.client
 import json
@@ -28,14 +29,6 @@ CREATE TABLE IF NOT EXISTS questions (
     id TEXT PRIMARY KEY, position INTEGER NOT NULL, summary TEXT NOT NULL, body TEXT NOT NULL,
     active INTEGER NOT NULL DEFAULT 1
 );
-CREATE TABLE IF NOT EXISTS attempts (
-    id TEXT PRIMARY KEY, qid TEXT NOT NULL REFERENCES questions(id), created INTEGER NOT NULL,
-    kind TEXT NOT NULL, score REAL, answer TEXT NOT NULL, confidence TEXT NOT NULL,
-    reason TEXT NOT NULL, duration INTEGER NOT NULL, fingerprint TEXT NOT NULL
-);
-CREATE INDEX IF NOT EXISTS by_q ON attempts(qid,created);
-CREATE TABLE IF NOT EXISTS favorites (qid TEXT PRIMARY KEY REFERENCES questions(id));
-CREATE TABLE IF NOT EXISTS drafts (qid TEXT PRIMARY KEY REFERENCES questions(id), text TEXT NOT NULL);
 """
 
 
@@ -77,7 +70,8 @@ def import_bank(path, database):
     db = connect(database)
     try:
         db.execute("PRAGMA journal_mode=WAL")
-        db.executescript(SCHEMA + security.SCHEMA)
+        db.executescript(SCHEMA)
+        accounts.install(db)
         with db:
             db.execute("UPDATE questions SET active=0 WHERE active=1")
             db.executemany(
@@ -219,33 +213,30 @@ def chronicle_data():
 
 @app.route("/api/chronicle", methods=["GET", "POST"])
 def chronicle():
-    """Single-owner recall schedule, separate from graded exam attempts."""
+    """Per-account recall schedule, separate from graded exam attempts."""
     course = chronicle_data()
     ids = {event["unique_id"] for event in course["events"]}
     ids.update("path-" + step["id"] for path in course["paths"] for step in path["steps"])
     today = datetime.now(timezone(timedelta(hours=8))).date()
     db = get_db()
     with db:
-        # Existing installations pick up the extra table on their first visit.
-        db.execute("""CREATE TABLE IF NOT EXISTS chronicle_reviews (
-            event TEXT PRIMARY KEY, level INTEGER NOT NULL, due TEXT NOT NULL,
-            revision INTEGER NOT NULL)""")
         if request.method == "POST":
             event = field("event", 48)
             known, revision = g.payload.get("known"), g.payload.get("revision")
             if event not in ids or type(known) is not bool or type(revision) is not int:
                 raise Invalid("请检查回忆记录")
             db.execute("BEGIN IMMEDIATE")
-            old = db.execute("SELECT * FROM chronicle_reviews WHERE event=?", (event,)).fetchone()
+            old = db.execute("SELECT * FROM chronicle_reviews WHERE event=? AND user_id=?", (event, g.user_id)).fetchone()
             if revision != (old["revision"] if old else 0):
                 raise Invalid("另一台设备已更新进度，请重新进入主动学习", 409)
             if old and old["due"] > today.isoformat():
                 raise Invalid("今天已完成这条回忆", 409)
             level = min(4, (old["level"] if old else 0) + 1) if known else 0
             due = today + timedelta(days=(0, 1, 3, 7, 14)[level])
-            db.execute("INSERT OR REPLACE INTO chronicle_reviews VALUES (?,?,?,?)",
-                       (event, level, due.isoformat(), revision + 1))
-        reviews = {r["event"]: dict(r) for r in db.execute("SELECT * FROM chronicle_reviews")
+            db.execute("INSERT OR REPLACE INTO chronicle_reviews VALUES (?,?,?,?,?)",
+                       (event, level, due.isoformat(), revision + 1, g.user_id))
+        reviews = {r["event"]: dict(r) for r in db.execute(
+            "SELECT event,level,due,revision FROM chronicle_reviews WHERE user_id=?", (g.user_id,))
                    if r["event"] in ids}
     result = dict(today=today.isoformat(), reviews=reviews)
     if request.method == "GET":
@@ -254,10 +245,11 @@ def chronicle():
 
 
 def attempt_dict(row):
-    return {k: row[k] for k in row.keys() if k != "fingerprint"}
+    return {k: row[k] for k in row.keys() if k not in ("fingerprint", "user_id")}
 
 
 def progress_insert(table, values, conflict=""):
+    values = (*values, g.user_id)
     marks = ",".join("?" for _ in values)
     get_db().execute(f"INSERT {conflict} INTO {table} VALUES ({marks})", values)
 
@@ -269,9 +261,9 @@ def snapshot(length):
         db.execute("BEGIN")
         questions = [json.loads(r[0]) for r in db.execute(
             "SELECT summary FROM questions WHERE active=1 ORDER BY position")]
-        attempts = [attempt_dict(r) for r in db.execute("SELECT * FROM attempts ORDER BY rowid")]
-        favorites = [r[0] for r in db.execute("SELECT qid FROM favorites")]
-        drafts = {r[0]: r[1] for r in db.execute("SELECT qid,text FROM drafts")}
+        attempts = [attempt_dict(r) for r in db.execute("SELECT * FROM attempts WHERE user_id=? ORDER BY rowid", (g.user_id,))]
+        favorites = [r[0] for r in db.execute("SELECT qid FROM favorites WHERE user_id=?", (g.user_id,))]
+        drafts = {r[0]: r[1] for r in db.execute("SELECT qid,text FROM drafts WHERE user_id=?", (g.user_id,))}
     return dict(questions=questions, attempts=attempts, favorites=favorites, drafts=drafts,
                 plan=build_plan(questions, attempts, minutes=length))
 
@@ -282,6 +274,7 @@ def state():
     if request.args.get("light") == "1":
         data.pop("questions")
     cfg = configured_provider()
+    data["profile"] = security.profile(g.account)
     data["usage"] = security.usage(get_db())
     data["aiEnabled"] = bool(cfg and not data["usage"]["paused"])
     data["aiModel"] = cfg[1] if cfg else ""
@@ -311,7 +304,7 @@ def attempt():
     db = get_db()
     with db:
         db.execute("BEGIN IMMEDIATE")
-        previous = db.execute("SELECT * FROM attempts WHERE id=?", (key,)).fetchone()
+        previous = db.execute("SELECT * FROM attempts WHERE id=? AND user_id=?", (key, g.user_id)).fetchone()
         if previous:
             if previous["fingerprint"] != fp:
                 raise Invalid("该记录已保存，请勿使用同一编号提交不同答案", 409)
@@ -325,8 +318,8 @@ def attempt():
             score = float(answer == q["answer"])
         progress_insert("attempts", (
             key, qid, int(time.time()), q["kind"], score, answer, confidence, reason, int(duration), fp))
-        db.execute("DELETE FROM drafts WHERE qid=?", (qid,))
-        result = db.execute("SELECT * FROM attempts WHERE id=?", (key,)).fetchone()
+        db.execute("DELETE FROM drafts WHERE qid=? AND user_id=?", (qid, g.user_id))
+        result = db.execute("SELECT * FROM attempts WHERE id=? AND user_id=?", (key, g.user_id)).fetchone()
     return jsonify(attempt_dict(result))
 
 
@@ -337,8 +330,8 @@ def save_reason():
     db = get_db()
     with db:
         # Leave the initial submission fingerprint intact so retries remain idempotent.
-        db.execute("UPDATE attempts SET reason=? WHERE id=?", (reason, key))
-        result = db.execute("SELECT * FROM attempts WHERE id=?", (key,)).fetchone()
+        db.execute("UPDATE attempts SET reason=? WHERE id=? AND user_id=?", (reason, key, g.user_id))
+        result = db.execute("SELECT * FROM attempts WHERE id=? AND user_id=?", (key, g.user_id)).fetchone()
         if not result:
             raise Invalid("未找到该次作答记录", 404)
     return jsonify(attempt_dict(result))
@@ -356,7 +349,7 @@ def favorite():
         if active:
             progress_insert("favorites", (qid,), "OR IGNORE")
         else:
-            db.execute("DELETE FROM favorites WHERE qid=?", (qid,))
+            db.execute("DELETE FROM favorites WHERE qid=? AND user_id=?", (qid, g.user_id))
     return jsonify(ok=True)
 
 
@@ -370,7 +363,7 @@ def draft():
         if text:
             progress_insert("drafts", (qid, text), "OR REPLACE")
         else:
-            db.execute("DELETE FROM drafts WHERE qid=?", (qid,))
+            db.execute("DELETE FROM drafts WHERE qid=? AND user_id=?", (qid, g.user_id))
     return jsonify(ok=True)
 
 

@@ -20,7 +20,7 @@ with TemporaryDirectory() as work:
 
     def post(path, payload, origin=base):
         return client.post(
-            path, base_url=base, headers={"Origin": origin}, json=payload
+            path, base_url=base, headers={"Origin": origin, "X-Study-Account":"demo"}, json=payload
         )
 
     def get(path):
