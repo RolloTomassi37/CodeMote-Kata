@@ -78,6 +78,7 @@ async function run(){
     for(const skin of process.env.QUICK?[]:['rose','wind','tide']){
       if(skin!=='rose')await tap(`[data-skin-key="${skin}"]`)
       await motion('login')
+      assert.match(await pg.locator('.pal-panel h2').textContent(),/ツナコ/)
       const stage=pg.locator('.pal-stage')
       await pg.waitForTimeout(400)
       await snap(skin+'-login')
@@ -192,6 +193,9 @@ async function run(){
     await act('back')
     await act('coach')
     await cue('coach','main_2')
+    assert.equal(await pg.locator('.pal-name strong').textContent(),'ツナコ')
+    assert.match(await pg.locator('.modelName').first().textContent(),/^ツナコ/)
+    assert.equal(await pg.locator('study-reader').count(),0)
     await act('theme:atom')
     for(const width of [320,375,430,834,1024,1440]){
       await pg.setViewportSize({width,height:width>950?1000:900})
@@ -222,7 +226,7 @@ async function run(){
     const cached=await pg.evaluate(async()=> {
       const names=await caches.keys()
       const items=await Promise.all(names.map(async key=>(await(await caches.open(key)).keys()).map(r=>r.url)))
-      return [names.includes('arch-shell-12'),items.flat().some(url=>url.includes('/api/'))]
+      return [names.includes('arch-shell-13'),items.flat().some(url=>url.includes('/api/'))]
     })
     assert.deepEqual(cached,[true,false])
     console.log('case, chronicle, navigation, width checks, logout and PWA passed')

@@ -36,7 +36,7 @@ function controls(){
   if($('#writing'))$('#writing').readOnly=!!result||busy
   if(!state)return
   const u=state.usage
-  $('#model').textContent=state.aiEnabled?(state.aiModel==='gpt-6.3-astra'?'6.3 Astra':state.aiModel):'本地私教'
+  $('#model').textContent=state.aiEnabled?'ツナコ':'ツナコ · 本地'
   $('#usage').textContent='本机今日 AI '+u.day+' / '+u.daily+' 次'
   $('#ask').placeholder=result?'继续追问这道题…':'问私教，先不揭晓答案…'
   $('#hint').hidden=!!result

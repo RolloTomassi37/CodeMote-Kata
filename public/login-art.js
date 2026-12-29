@@ -1,8 +1,9 @@
+import {tutorName} from './tutor-name.js?v=1'
 // Optional, device-local sign-in artwork. The player never reads form values.
 const scenes = {
-  rose: {name:'贝尔法斯特', title:'彩云之玫瑰', lines:['欢迎回来，','指挥官。']},
-  tide: {name:'企业', title:'天际的潜水者', lines:['准备好','出发了吗？']},
-  wind: {name:'企业', title:'Wind Catcher', lines:['下一程，','一起走吧。']}
+  rose: {title:'彩云之玫瑰', lines:['欢迎回来，','指挥官。']},
+  tide: {title:'天际的潜水者', lines:['准备好','出发了吗？']},
+  wind: {title:'Wind Catcher', lines:['下一程，','一起走吧。']}
 }
 const glyph = path => '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg>'
 const pause = glyph('<path fill="currentColor" d="M6 4h4v16H6zm8 0h4v16h-4z"/>')
@@ -199,8 +200,8 @@ export async function mount(form,signal){
     v.setAttribute('webkit-playsinline','')
     art.dataset.clip=id
     caption.firstElementChild.innerText=scene.lines.join('\n')
-    caption.lastElementChild.textContent=scene.name
-    next.title=scene.name+' · '+scene.title
+    caption.lastElementChild.textContent=tutorName
+    next.title=tutorName+' · '+scene.title
     next.setAttribute('aria-label','切换角色，当前为'+next.title)
     control.hidden=false
     state(false)

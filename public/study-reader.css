@@ -1,0 +1,57 @@
+/* Keep the portrait in the tutor column, away from the question and answer controls. */
+study-reader {
+ --paper:#f7f0e7;--ruby:#873832;--wash:#ecd8bf;
+ container:reader / inline-size;
+ display:flex;align-items:center;position:relative;isolation:isolate;
+ margin:18px 0;background:var(--paper);border-radius:16px;
+ color:var(--ink);overflow:hidden
+}
+[data-theme=atom] study-reader {--paper:#322e34;--ruby:#ffc4b0;--wash:#684843}
+.reader-coach study-reader {margin:0 0 24px}
+.reader-portrait {
+ flex:0 0 42%;align-self:stretch;align-items:flex-end;position:relative;
+ min-height:135px;padding:0;color:var(--ruby);background:radial-gradient(ellipse at 50% 63%,var(--wash),transparent 72%)
+}
+.reader-portrait::before {
+ content:"";position:absolute;z-index:-1;bottom:7%;width:92%;aspect-ratio:1;border-radius:50%;
+ background:var(--wash);opacity:.7
+}
+.reader-portrait :is(canvas,video) {
+ display:block;width:100%;height:auto;object-fit:contain;object-position:center bottom;
+ max-height:205px;pointer-events:none
+}
+.reader-portrait>svg {align-self:center}
+.reader-info {flex:1;min-width:0;padding:16px 18px 16px 10px}
+.reader-heading,.reader-links {display:flex;align-items:center;flex-wrap:wrap;column-gap:10px}
+.reader-heading strong {font-size:15px;color:var(--ruby);margin-right:auto;letter-spacing:.04em}
+.reader-heading button,.reader-more {font-size:12px;min-height:32px;color:var(--muted)}
+.reader-note {font-size:15px;line-height:1.65;margin:6px 0 12px;overflow-wrap:anywhere}
+.reader-action {
+ display:inline-flex;align-items:center;gap:3px;min-height:36px;border-radius:10px;padding:0 11px 0 14px;
+ color:var(--paper);background:var(--ruby);font-size:13px
+}
+.reader-action:hover {filter:brightness(1.1)}
+.reader-heading button:hover,.reader-more:hover {color:var(--ruby);text-decoration:underline}
+study-reader[folded] {background:var(--ghost)}
+study-reader[folded] .reader-info {padding:3px 14px}
+study-reader[folded] :is(.reader-portrait,.reader-note,.reader-links,.reader-play),
+study-reader[data-state=missing] :is(.reader-portrait,.reader-play) {display:none}
+study-reader[data-state=missing]:not([folded]) .reader-info {padding:10px 14px}
+study-reader button:focus-visible {outline:2px solid var(--ruby);outline-offset:-3px}
+@container reader (max-width:420px) {
+ .reader-info {padding:9px 12px 10px 6px}
+ .reader-heading {column-gap:7px}
+ .reader-heading strong {font-size:14px;letter-spacing:0}
+ .reader-note {font-size:13px;line-height:1.55;margin:3px 0 9px}
+ .reader-portrait {flex-basis:39%;min-height:116px}
+ .reader-links {column-gap:8px}
+ .reader-action {padding:0 6px 0 9px;font-size:12px;min-height:32px}
+}
+@container reader (max-width:290px) {
+ .reader-portrait {flex-basis:36%}
+ .reader-links .reader-action svg {display:none}
+ .reader-heading {column-gap:6px}
+}
+@media(max-width:850px) {
+ .duo .reader-coach {order:-1}
+}

@@ -1,7 +1,8 @@
 import {actions, cue} from './study-cues.js?v=1'
 import {createPlayer} from './study-player.js?v=1'
+import {tutorName} from './tutor-name.js?v=1'
 
-const skins={rose:['贝尔法斯特','彩云之玫瑰'],wind:['企业','Wind Catcher'],tide:['企业','天际的潜水者']}
+const skins={rose:'彩云之玫瑰',wind:'Wind Catcher',tide:'天际的潜水者'}
 const envelope='<svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3 6 8 6q1 1 2 0l8-6"/></svg>'
 const pref='arch.studyPal.'
 function get(key){try{return localStorage.getItem(pref+key)}catch{return null}}
@@ -34,9 +35,9 @@ export function companion({available,icon,signal,due}){
   const labels={start:'出题',right:'答对',wrong:'答错',finish:'结算',home:'返航'}
   panel.className='pal-panel'
   panel.setAttribute('aria-label','伴学设置')
-  panel.innerHTML=`<div class="pal-title"><h2>我的伴学</h2><button type="button" data-pal="close" aria-label="关闭伴学设置">${icon('x')}</button></div>
+  panel.innerHTML=`<div class="pal-title"><h2>${tutorName} · 伴学设置</h2><button type="button" data-pal="close" aria-label="关闭伴学设置">${icon('x')}</button></div>
     <div class="pal-stage"></div><div class="pal-caption" aria-live="polite"></div>
-    <div class="pal-skins" role="group" aria-label="切换形象">${choices.map(k=>`<button type="button" data-skin-key="${k}"><img alt=""><b>${skins[k][0]}</b><span>${skins[k][1]}</span></button>`).join('')}</div>
+    <div class="pal-skins" role="group" aria-label="切换形象">${choices.map(k=>`<button type="button" data-skin-key="${k}"><img alt=""><b>${skins[k]}</b></button>`).join('')}</div>
     <div class="pal-title"><b>动作预览</b><span class="pal-status"></span></div>
     <div class="pal-preview">${previews.map(key=>`<button type="button" data-pal="${key}">${labels[key]||actions[cue(key).motion]}</button>`).join('')}</div>
     <div class="pal-title"><button type="button" data-pal="pause"></button><button type="button" data-pal="off">${icon('eye-off',16)}隐藏伴学</button></div>`
@@ -69,7 +70,7 @@ export function companion({available,icon,signal,due}){
     const {motion,label,line,event}=current
     bar.dataset.event=event
     bar.dataset.action=motion
-    bar.querySelector('strong').textContent=skins[skin][0]
+    bar.querySelector('strong').textContent=tutorName
     bar.querySelector('.pal-name span').textContent=label
     bar.querySelector('.pal-line').textContent=line
     panel.querySelector('.pal-caption').textContent=label+' · '+line

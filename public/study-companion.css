@@ -103,13 +103,12 @@ dialog.pal-panel {
 }
 .pal-panel .pal-skins button[aria-pressed=true] {border-color:var(--focus);box-shadow:0 0 0 1px var(--focus)}
 .pal-skins img {width:100%;height:clamp(52px,15vw,78px);object-fit:cover;object-position:center 38%;margin-bottom:5px}
-.pal-skins :is(b,span) {margin-inline:8px;overflow:hidden;text-overflow:ellipsis}
-.pal-skins span {font-size:11px;color:var(--muted)}
+.pal-skins b {margin-inline:7px;white-space:normal;text-wrap:balance;font-size:12px}
 .pal-preview {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:6px}
 .pal-panel .pal-preview button {font-size:13px;min-height:42px;padding:0 3px}
 @media(max-width:480px){
   dialog.pal-panel {padding:8px 13px 6px}
   .pal-stage {margin-top:0}
   .pal-panel .pal-skins {gap:6px}
-  .pal-skins :is(b,span){margin-inline:5px}
+  .pal-skins b{margin-inline:5px}
 }

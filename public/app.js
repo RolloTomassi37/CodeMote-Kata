@@ -1,5 +1,6 @@
 import icons from './icons.js?v=4'
-import {companion} from './study-companion.js?v=1'
+import {companion} from './study-companion.js?v=2'
+import {tutorName} from './tutor-name.js?v=1'
 import {resultEvent} from './study-cues.js?v=1'
 const $=s=>document.querySelector(s),root=$('#root'),sheet=$('#sheet')
 const icon=(s,size=20)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${icons[s]||''}</svg>`
@@ -51,6 +52,7 @@ async function sync(full=false){
 let unsaved
 let chronicle
 let pal
+let readerCue=()=>{}
 const react=(event,data)=>pal?.react(event,data)
 function auth(){
  greeting?.abort()
@@ -105,7 +107,7 @@ function authView(step,data={}){
   const form=$('#login')
   greeting=new AbortController()
   const {signal}=greeting
-  import('./login-art.js?v=1').then(({mount})=>mount(form,signal)).catch(()=>{})
+  import('./login-art.js?v=2').then(({mount})=>mount(form,signal)).catch(()=>{})
  }
  if(['otp','setup','activate','recover'].includes(step))$('#login input')?.focus()
 }
@@ -190,7 +192,7 @@ function home(){
  <div class="tiles courses"><article class="tile metric">${head(1,'今日进度','DAILY PROGRESS','review')}
  <div class="meter"><b>${pad(used)}</b><span>/ ${mins} 分钟</span><em>${pct}%</em></div><div class="progress"><i style="width:${pct}%"></i></div><div class="spread detail"><span>已练 <b>${done}</b></span><span>待复习 <b>${p.due.length}</b></span><span>收藏 <b>${S.favorites.length}</b></span></div></article>
  <article class="tile section">${head(2,'练习目录','PRACTICE INDEX','bank')}<div class="catalog">${ks.map(k=>btn('kind:'+k,icon(glyph[k],19)+'<b>'+kind[k]+'</b><span>'+fmt(all().filter(t=>t.kind===k).length)+' 题</span>'+icon('chevron-right',16),'unit')).join('')}</div></article>
- <article class="tile mentor">${head(3,'AI 私教','AI TUTOR','coach')}<div class="seal">${star(80)}<b>✦</b></div><div class="copy"><h3>${esc(p.headline)}</h3><p>${esc(p.message)}</p></div>${btn('coach','查看学习建议 '+out,'inklink')}</article></div>
+ <article class="tile mentor">${head(3,tutorName+' · 私教','AI TUTOR','coach')}<div class="seal">${star(80)}<b>✦</b></div><div class="copy"><h3>${esc(p.headline)}</h3><p>${esc(p.message)}</p></div>${btn('coach','问 '+tutorName+' '+out,'inklink')}</article></div>
  <article class="tile schedule"><div class="line"><h2>今日计划</h2>${timeControl()}</div>${tasks()}<div class="line"><small>${day(new Date())}</small>${primary('plan','按计划练习')}</div></article>`
 }
 function timeControl(){return `<div class="seg glass" aria-label="计划时长">${[15,30,60].map(n=>btn('time:'+n,n+' 分钟',mins===n?'on':'')).join('')}</div>`}
@@ -231,19 +233,50 @@ function noahLink(current){
  const url='./noah/'+(current?'?qid='+encodeURIComponent(current.id):'')
  return '<div class="line row"><a class="primary" style="display:inline-flex;align-items:center;text-decoration:none" href="'+url+'" target="_blank" rel="noopener noreferrer">'+icon('sparkles',18)+(current?' 用 2006 辅导本题':' 2006 · Live2D 真题陪练')+'</a><small>本机体验 · 进度单独保存</small></div>'
 }
+function readerPanel(){
+ if(!S.studyReader||pal)return ''
+ const practice=!!q
+ let note=S.plan.headline
+ if(practice){
+  if(q.blocked)note='这题先核对资料，不会计入成绩。'
+  else if(!shown)note=({choice:'先找题干里的限制词。卡住了就点我看下一步。',case:'先标出问题里的动词，再回材料找证据。',essay:'先想一个你做过的项目，再列出关键取舍。'})[q.kind]
+  else if(q.kind!=='choice')note='对照参考要点，看看哪里还缺依据。'
+  else note=answer===q.answer?'答对啦！试着说说其他选项错在哪里。':'别急，回到题干里找一找漏掉的条件。'
+ }
+ const tap=practice?(shown?'继续追问':'切换思路提示'):'换一条学习建议'
+ const start=!practice&&S.plan.tasks.length
+ const cta=practice?(shown?'继续追问':'问 '+tutorName):start?'按计划练习':'换条建议'
+ const target=practice?'reader:ask':start?'plan':'reader'
+ return `<study-reader${practice&&shown?' review':''}>
+  <button type="button" class="reader-portrait" data-do="reader" title="${tap}" aria-label="点击伴读，${tap}">${icon('sparkles',30)}</button>
+  <div class="reader-info">
+   <div class="reader-heading"><strong>${tutorName}</strong><button type="button" class="reader-play"></button><button type="button" class="reader-fold"></button></div>
+   <div class="reader-note" role="status">${esc(note)}</div>
+   <div class="reader-links">${btn(target,cta+icon('chevron-right',15),'reader-action')}${start?btn('reader','换条建议','reader-more'):''}</div>
+  </div></study-reader>`
+}
+let suggestion=0
+function interactReader(mode){
+ if(!q){
+  const tips=[...S.plan.tasks.map(t=>t.title+' · '+t.minutes+' 分钟'),S.plan.review.advice,S.plan.headline]
+  return readerCue(tips[suggestion++%tips.length],true)
+ }
+ if(!shown&&mode!=='ask')return action('tip',String((step+1)%3))
+ readerCue('把你没想通的地方写下来，我们一起看。',true)
+ $('#ask input')?.focus()
+}
 function coach(){
  return `<div class="heading"><h1>学习私教</h1><span class="modelName">${coachLabel()}</span></div>
  ${learnEntry()}
  ${noahLink()}
- ${new URLSearchParams(location.search).get('live2d')==='1'?'<div class="line row"><a class="primary" style="display:inline-flex;align-items:center;text-decoration:none" href="./live2d/index.html" target="_blank" rel="noopener noreferrer">'+icon('sparkles',18)+' Live2D 陪练</a><small>三道示例题 · 不记分</small></div>':''}
- ${new URLSearchParams(location.search).get('companion')==='1'?'<div class="line row">'+btn('companion',icon('sparkles',18)+' 对话陪练','primary')+'<small>实验模式 · 不记分，不消耗 AI 额度</small></div>':''}
+ ${location.hostname==='127.0.0.1'&&new URLSearchParams(location.search).get('live2d')==='1'?'<div class="line row"><a class="primary" style="display:inline-flex;align-items:center;text-decoration:none" href="./live2d/index.html" target="_blank" rel="noopener noreferrer">'+icon('sparkles',18)+' Live2D 陪练</a><small>三道示例题 · 不记分</small></div>':''}
+ ${location.hostname==='127.0.0.1'&&new URLSearchParams(location.search).get('companion')==='1'?'<div class="line row">'+btn('companion',icon('sparkles',18)+' 对话陪练','primary')+'<small>实验模式 · 不记分，不消耗 AI 额度</small></div>':''}
  <div class="duo"><article class="glass"><div class="line"><h2>学习建议</h2>${timeControl()}</div><p>${esc(S.plan.message)}</p>${tasks()}
  <h2 class="spaced">三科诊断</h2>${S.plan.subjects.map(s=>`<div class="row">${badge(s.kind)}<div class="grow"><strong>${kind[s.kind]} · ${s.skill}</strong><small>${esc(s.advice)}</small></div><b>${percent(s.accuracy)}</b></div>`).join('')}
  ${S.plan.weak.length?'<h2 class="spaced">需要巩固</h2>'+S.plan.weak.slice(0,4).map((w,i)=>btn('weak:'+i,`<span>${esc(w.module)} · ${kind[w.kind]}</span><b>${percent(w.accuracy)}</b>`,'line row')).join(''):''}</article>
- <article class="glass"><h2>问私教</h2>${chatPanel()}</article></div>`
+ <article class="glass reader-coach">${readerPanel()}<h2>问私教</h2>${chatPanel()}</article></div>`
 }
-const modelName=()=>S.aiModel==='gpt-6.3-astra'?'6.3 Astra':S.aiModel||'AI 私教'
-const coachLabel=()=>S.aiEnabled?esc(modelName()):'本地私教'
+const coachLabel=(ai=S.aiEnabled)=>ai?tutorName:tutorName+' · 本地'
 const stamp=t=>new Date(t*1000).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})
 function privateRow(){
  if(noahLocal)return btn('security','本机演示 · AI 用量与暂停','row wide')
@@ -282,13 +315,13 @@ async function securityPanel(){
  const {usage:u,sessions,profile,members}=await api('security')
  S.profile=profile
  S.aiEnabled=Boolean(S.aiModel&&!u.paused); S.usage=u
- document.querySelectorAll('.modelName').forEach(el=>el.textContent=S.aiEnabled?modelName():'本地私教')
- if($('#ask input'))$('#ask input').placeholder=S.aiEnabled?'问 '+modelName()+'…':'输入学习问题…'
+ document.querySelectorAll('.modelName').forEach(el=>el.textContent=coachLabel())
+ if($('#ask input'))$('#ask input').placeholder='问 '+tutorName+'…'
  if($('#sharing'))$('#sharing').textContent=sharingText()
  const meter=(label,used,max)=>`<div class="line"><span>${label}</span><b>${used} / ${max} 次</b></div><progress value="${used}" max="${Math.max(max,1)}" aria-label="${label}"></progress>`
  if(noahLocal)return dialog('本机 AI 用量',`<div class="security"><p>仅统计这份本地演示。每分钟最多 ${u.rpm} 次，与线上分开计数。</p>${meter('今日',u.day,u.daily)}${meter('本月',u.month,u.monthly)}${btn('localbudget',u.paused?'恢复本机 AI':'暂停本机 AI','soft')}</div>`)
  dialog('安全管理',`<div class="security">
- <div class="row">${icon('sparkles')}<div class="grow"><strong>${esc(modelName())} · ${u.paused?'已暂停':S.aiEnabled?'已开启':'未配置'}</strong><small>全员共享 · 每分钟 ${u.rpm} 次</small></div>${profile.admin?btn(u.paused?'guard:resume':'pause',u.paused?'恢复 AI':'暂停 AI','soft'):''}</div>
+ <div class="row">${icon('sparkles')}<div class="grow"><strong>${tutorName} · ${u.paused?'已暂停':S.aiEnabled?'已开启':'未配置'}</strong><small>全员共享 · 每分钟 ${u.rpm} 次</small></div>${profile.admin?btn(u.paused?'guard:resume':'pause',u.paused?'恢复 AI':'暂停 AI','soft'):''}</div>
  <div class="line"><span>我的用量 · ${esc(profile.username)}</span><b>今日 ${u.personalDay} 次　/　本月 ${u.personalMonth} 次</b></div>
  ${meter('全员今日',u.day,u.daily)}${meter('全员本月',u.month,u.monthly)}
  ${memberList(members)}
@@ -321,7 +354,7 @@ const sharingText=()=>S.aiEnabled?'仅在发送时转交提问、同题最近 3 
 function chatPanel(){return `<div class="modelLine"><b>${icon('sparkles',15)} <span class="modelName">${coachLabel()}</span></b></div>
  <p id="sharing">${sharingText()}</p><div id="chat" aria-live="polite"></div>
  <div class="chips">${(chatQ?['给我一点提示','讲解本题']:['今天怎么练','复盘错题','怎么练案例','论文建议']).map(s=>btn('ask:'+s,s,'soft small')).join('')}</div>
- <form id="ask" class="input"><input required maxlength="4000" placeholder="${S.aiEnabled?'问 '+esc(modelName())+'…':'输入学习问题…'}" aria-label="询问私教"><button aria-label="发送">${icon('send-horizontal')}</button></form>`}
+ <form id="ask" class="input"><input required maxlength="4000" placeholder="${'问 '+tutorName+'…'}" aria-label="询问私教"><button aria-label="发送">${icon('send-horizontal')}</button></form>`}
 function renderChat(){
  const el=$('#chat');if(!el)return
  el.innerHTML=chat.filter(x=>x.q===chatQ).map(m=>`<div class="${m.user?'me':'reply'}">${m.mode?'<small>'+esc(m.label)+'</small>':''}${esc(m.text)}</div>`).join('')
@@ -331,26 +364,33 @@ function renderChat(){
 async function ask(message){
  if(!message.trim()||formBusy)return
  formBusy=true
- const qid=chatQ, ai=S.aiEnabled, name=modelName()
+ const qid=chatQ, ai=S.aiEnabled, name=tutorName
  const history=ai?chat.filter(m=>m.q===qid&&m.mode==='ai').slice(-3).map(m=>({question:m.question.slice(0,1200),reply:m.text.slice(0,1600)})):[]
  const reply={q:qid,question:message,text:ai?name+' 正在思考…':'正在查看练习记录…'}
  const stillHere=()=>chat.includes(reply)&&chatQ===qid&&(qid?!!q:page==='coach')
  chat.push({user:true,text:message,q:qid},reply);renderChat()
+ readerCue('我在看你的问题，稍等一下。')
  react('thinking')
  try{
   const data=await api('coach',{message,minutes:mins,qid,history,local:!ai})
   reply.mode=data.mode
-  reply.label=data.mode==='ai'?name:'本地私教'
+  reply.label=coachLabel(data.mode==='ai')
   reply.text=data.reply
  }catch(e){reply.text=e.message}
- finally{formBusy=false;renderChat();if(stillHere())react(reply.mode?'reply':'unavailable')}
+ finally{
+  formBusy=false;renderChat()
+  if(stillHere()){
+   readerCue(reply.mode?'回复写好了，看看还有哪里想追问。':'这次没能答复，请看下方提示。',true)
+   react(reply.mode?'reply':'unavailable')
+  }
+ }
 }
 function dialog(title,body){
  sheet.innerHTML=`<div class="line"><h2>${esc(title)}</h2>${round('close','x','关闭')}</div>${body}`
  if(!sheet.open)sheet.showModal()
 }
 function settings(){
- const palPref=pal?btn('studyPal',icon('messages-square')+'<span class="grow"><strong>Live2D 伴学</strong><small>仅在此设备上显示，独立于登录动画。</small></span><b>'+(pal.enabled?'关闭':'开启')+'</b>','row wide'):''
+ const palPref=pal?btn('studyPal',icon('messages-square')+'<span class="grow"><strong>'+tutorName+' · Live2D 伴学</strong><small>仅在此设备上显示，独立于登录动画。</small></span><b>'+(pal.enabled?'关闭':'开启')+'</b>','row wide'):''
  if(S.studyPreview)return dialog('本机伴学测试',`<p>使用本机题库和本地私教，作答记录不会同步到线上。退出后可从本机启动器再次进入。</p>${palPref}${btn('logout','退出本机测试','soft wide')}`)
  if(noahLocal)return dialog('本机演示',`${privateRow()}<p>此处作答、草稿、收藏仅保存在本机，不与线上账户同步。</p>${btn('status:blocked','待核对的资料 · '+all().filter(i=>i.blocked).length,'row wide')}${btn('logout','退出本机会话','soft wide')}`)
  dialog('自习室设置',`${profileRow()}${privateRow()}<div class="row">${icon('cloud-check')}<div><strong>已连接私人服务器</strong><small>题库、收藏、草稿和练习记录在登录后同步。答题需要网络。</small></div></div>
@@ -360,7 +400,7 @@ function settings(){
  ${btn('status:blocked','待核对的资料 · '+all().filter(i=>i.blocked).length+icon('chevron-right',16),'row wide')}
  <p class="fine">个人学习使用。题目来自本地资料、<a href="https://github.com/AndyNull/ruankao-architect-practice/blob/main/NOTICE.md" target="_blank" rel="noopener">AndyNull</a>、<a href="https://github.com/wujiaming88/awesome-ruankao" target="_blank" rel="noopener">Awesome 软考</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>）和 <a href="https://github.com/PeterGuy326/senior-software-architect-review" target="_blank" rel="noopener">PeterGuy326</a>，经格式整理、归类和去重。回忆版与参考解析可能有误。</p>
  ${btn('logout',icon('log-out',17)+'退出登录','soft wide')}`)
- if($('#art-pref'))import('./login-art.js?v=1').then(m=>m.displaySettings()).catch(()=>{})
+ if($('#art-pref'))import('./login-art.js?v=2').then(m=>m.displaySettings()).catch(()=>{})
 }
 function size(){document.documentElement.style.setProperty('--reading',(localStorage.archSize||'18')+'px')}
 size()
@@ -404,7 +444,7 @@ function guide(){
  `
 }
 function tutoring(inSheet=false){return `<div class="tutor"><div class="spread">${head(at+1,'本题私教','AI TUTOR')}${inSheet?round('close','x','关闭'):round('fold','panel-right-close','收起私教','fold')}</div>
- ${noahLink(q)}<div class="guide">${guide()}</div><div class="follow"><small>继续追问</small>${chatPanel()}</div></div>`}
+ ${readerPanel()}${noahLink(q)}<div class="guide">${guide()}</div><div class="follow"><small>继续追问</small>${chatPanel()}</div></div>`}
 function showSheet(){
  const left=sheetPage*60, ids=session.ids.slice(left,left+60)
  dialog('答题卡 · '+session.ids.length+' 题',`<p class="fine">带勾的题目已提交，数字下划线表示有草稿。</p><div class="numbers">${ids.map((id,j)=>btn('jump:'+(j+left),String(left+j+1)+(session.done[id]?' ✓':''),(at===left+j?'on ':'')+(S.drafts[id]?'draft':''))).join('')}</div><div class="line">${left?btn('sheetpage:'+(sheetPage-1),'上一页','link'):'<span></span>'}${left+60<session.ids.length?btn('sheetpage:'+(sheetPage+1),'下一页','link'):''}</div>`)
@@ -543,6 +583,7 @@ async function action(a,b){
   root.append(room)
   return
  }
+ if(a==='reader'&&S?.studyReader)return interactReader(b)
  if(a==='close')return sheet.close()
  if(a==='retry')return boot()
  if(a==='showpass'){const reveal=$('#pass').type==='password';$('#pass').type=reveal?'text':'password';$('[data-do="showpass"]').outerHTML=round('showpass',reveal?'eye-off':'eye',reveal?'隐藏密码':'显示密码');return}
@@ -557,7 +598,12 @@ async function action(a,b){
  if(a==='sheet'){sheetPage=Math.floor(at/60);return showSheet()}
  if(a==='sheetpage'){sheetPage=Number(b);return showSheet()}
  if(a==='jump'){sheet.close();return openq(Number(b))}
- if(a==='tip'){step=Number(b);document.querySelectorAll('.guide').forEach(el=>el.innerHTML=guide());react('hint');return}
+ if(a==='tip'){
+  step=Number(b);document.querySelectorAll('.guide').forEach(el=>el.innerHTML=guide())
+  const title=$('.tip h3')
+  if(title)readerCue('第 '+(step+1)+' 步，'+title.textContent+'。',true)
+  react('hint');return
+ }
  if(a==='fold'||a==='unfold'){
   hideTutor=a==='fold';$('.workspace').classList.toggle('narrow',hideTutor)
   if(hideTutor)$('.qtools').insertAdjacentHTML('beforeend',round('unfold','panel-right-open','展开私教','fold'))
@@ -602,7 +648,7 @@ async function action(a,b){
   return begin(a==='random'?shuffle(ids).slice(0,10):ids)
  }
  if(a==='select'&&shown)return
- if(a==='select'&&!shown){answer=b;document.querySelectorAll('.option').forEach(el=>el.classList.toggle('selected',el.dataset.do==='select:'+b));clearTimeout(saveTimer);saveTimer=setTimeout(queueDraft,650);return}
+ if(a==='select'&&!shown){readerCue('选了 '+b+'。提交前，再看一眼题目问的是什么。');answer=b;document.querySelectorAll('.option').forEach(el=>el.classList.toggle('selected',el.dataset.do==='select:'+b));clearTimeout(saveTimer);saveTimer=setTimeout(queueDraft,650);return}
  if(a==='confidence'){confidence=b;document.querySelectorAll('[data-do^="confidence:"]').forEach(e=>e.classList.toggle('self',e.dataset.do==='confidence:'+b));return}
  if(a==='submit')return submit()
  if(a==='reason'){attempt=await api('reason',{id:attempt.id,reason:b});last[q.id]=attempt;if(session.done[q.id])session.done[q.id]=attempt;renderQuestion();react('reason',{reason:b});return toast('错因已保存')}
@@ -681,12 +727,18 @@ async function boot(){
   greeting=new AbortController()
   const profile=S.profile,signal=greeting.signal
   pal=null
+  if(S.studyReader){
+   const reader=await import('./study-reader.js?v=8.3').catch(()=>null)
+   if(signal.aborted)return
+   if(reader)readerCue=reader.readerCue
+   else S.studyReader=false
+  }
   if(profile.admin&&S.studyArt?.length){
    try{pal=companion({available:S.studyArt,icon,signal,due:()=>S.plan.due.length})}
    catch{ /* Optional art must never block login or practice. */ }
   }
-  if(!S.studyPreview)import('./login-art.js?v=1').then(m=>m.prepare(profile,signal)).catch(()=>{})
-  page=noahLocal?'coach':'home'
+  if(!S.studyPreview)import('./login-art.js?v=2').then(m=>m.prepare(profile,signal)).catch(()=>{})
+  page=noahLocal||new URLSearchParams(location.search).get('reader')==='1'?'coach':'home'
   if(new URLSearchParams(location.search).get('learn')==='1'){
    await loadChronicle()
    page='learn'

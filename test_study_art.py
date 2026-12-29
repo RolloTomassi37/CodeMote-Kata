@@ -72,3 +72,29 @@ class StudyArtTests(unittest.TestCase):
         app.config["STUDY_ART_DIR"] = None
         self.assertEqual(self.client.get("/api/study-art/tide/model.moc3").status_code, 404)
         self.assertEqual(self.client.get("/api/state").status_code, 200)
+
+    def test_legacy_reader_is_private_and_exclusive(self):
+        with self.client.get("/portrait-motion.mjs") as script:
+            self.assertEqual(script.mimetype, "text/javascript")
+        folder = self.path / "reader"
+        folder.mkdir()
+        app.config["READER_DIR"] = folder
+        for name in ("engine.js", "model.moc", "texture_03.png", "reader.webm", "other.js"):
+            (folder / name).write_bytes(b"sample")
+        path = "/api/reader/"
+        self.assertEqual(self.client.get(path + "engine.js").status_code, 401)
+        other = self.activate()[0]
+        self.login()
+        self.assertNotIn("studyReader", self.client.get("/api/state").json)
+        self.assertTrue(other.get("/api/state").json["studyReader"])
+        for name, mime in (("engine.js", "text/javascript"), ("model.moc", "application/octet-stream"),
+                           ("texture_03.png", "image/png"), ("reader.webm", "video/webm")):
+            with other.get(path + name) as response:
+                self.assertEqual(response.data, b"sample")
+                self.assertEqual(response.mimetype, mime)
+                self.assertEqual(response.headers["Cache-Control"], "private, no-store")
+        for name in ("other.js", "texture_04.png", "../bank.json", "unknown/model.moc"):
+            self.assertEqual(self.client.get(path + name).status_code, 404)
+        self.assertEqual(self.client.get("/private/reader/engine.js").status_code, 404)
+        self.post("logout")
+        self.assertEqual(self.client.get(path + "engine.js").status_code, 401)
