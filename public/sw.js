@@ -1,5 +1,6 @@
-const v='arch-shell-11'
-const shell=['./','index.html','app.js?v=11','login-art.js?v=1','login-art.css?v=1','chronicle.js?v=3','chronicle.css?v=3','accounts.css?v=10','style.css?v=6','stylekit-themes.css?v=8','inter-latin.woff2?v=8','icons.js?v=4','mark.svg','app.webmanifest?v=8','lake.webp','icon-180.png?v=4','icon-192.png?v=4','icon-512.png?v=4']
+const v='arch-shell-12'
+const shell=['./','index.html','app.js?v=12','login-art.js?v=1','login-art.css?v=1','chronicle.js?v=4','chronicle.css?v=3','accounts.css?v=10','style.css?v=6','stylekit-themes.css?v=8','inter-latin.woff2?v=8','icons.js?v=4','mark.svg','app.webmanifest?v=8','lake.webp','icon-180.png?v=4','icon-192.png?v=4','icon-512.png?v=4',
+ 'study-companion.js?v=1','study-companion.css?v=1','study-cues.js?v=1','study-player.js?v=1']
 const urls=shell.map(path=>new URL(path,self.registration.scope).href)
 self.addEventListener('install',e=>e.waitUntil(caches.open(v).then(c=>c.addAll(urls)).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('arch-shell-')&&k!==v).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))

@@ -46,7 +46,7 @@ export function indexPractice(paths,bank){
 }
 
 // Navigation and teaching state live here; the existing practice session owns all graded answers.
-export function createChronicle({api,esc,btn,icon,questions,practice,toast}){
+export function createChronicle({api,esc,btn,icon,questions,practice,toast,react=()=>{}}){
  let course,reviews,today,active,group='',recalling=false,queue=[],choice=null,shown=false,draft=''
  let overview=true,path,cards=[],practiceIndex,lastPath='plan'
  let pathKey=new URLSearchParams(location.search).get('path')||'plan'
@@ -159,11 +159,12 @@ export function createChronicle({api,esc,btn,icon,questions,practice,toast}){
   }
   if(b)rail.scrollLeft=b.offsetLeft-(rail.clientWidth-b.offsetWidth)/2
  }
- function refresh(focus){
+ function refresh(focus,event){
   const box=document.querySelector('#chronicle')
   if(!box)return
   box.innerHTML=content()
   center()
+  react(event,{module:path?.module||'架构师编年史'})
   const target=box.querySelector(focus||'.era-stage')
   if(target){
    target.focus({preventScroll:true})
@@ -382,7 +383,7 @@ export function createChronicle({api,esc,btn,icon,questions,practice,toast}){
   }
   if(key==='overview'){
    overview=!overview
-   refresh('[data-do="chron:overview"]')
+   refresh('[data-do="chron:overview"]','learn')
    if(overview)focusCard(active)
    return
   }
@@ -394,7 +395,7 @@ export function createChronicle({api,esc,btn,icon,questions,practice,toast}){
    overview=true;group=''
    change('path-'+step)
    opened.add(active)
-   refresh()
+   refresh(undefined,'chapter')
    return focusCard(active)
   }
   if(key.startsWith('path-')){
@@ -404,7 +405,7 @@ export function createChronicle({api,esc,btn,icon,questions,practice,toast}){
    group=''
    overview=true;recalling=false;queue=[]
    change(id(selected()[0]))
-   refresh()
+   refresh(undefined,'chapter')
    document.querySelector('#chronicle').scrollIntoView({block:'start'})
    return
   }
@@ -420,7 +421,7 @@ export function createChronicle({api,esc,btn,icon,questions,practice,toast}){
   }else if(key.startsWith('go-')){
    overview=false
    change(key.slice(3))
-   refresh()
+   refresh(undefined,'start')
    document.querySelector('#chronicle').scrollIntoView({block:'start'})
    return
   }else if(key==='next'||key==='prev'){
@@ -438,13 +439,14 @@ export function createChronicle({api,esc,btn,icon,questions,practice,toast}){
    overview=false;recalling=true;group='';change(queue[0]||active)
   }else if(key==='exit'){
    recalling=false;overview=true;change(active)
-   refresh()
+   refresh(undefined,'learn')
    window.scrollTo(0,0)
    return resume()
   }else if(key==='reveal'||key.startsWith('pick')){
    shown=true
    if(key!=='reveal')choice=Number(key.slice(4))
-   return refresh('.era-result')
+   const event=key==='reveal'?'reference':choice===lookup(active).lesson.correct?'match':'reconsider'
+   return refresh('.era-result',event)
   }else if(key==='known'||key==='again'){
    if(!recalling||!shown||active!==queue[0])return
    let response
@@ -462,7 +464,8 @@ export function createChronicle({api,esc,btn,icon,questions,practice,toast}){
    change(queue[0]||active)
    toast(key==='known'?'已保存复习日期':'留在本轮，换个角度再试')
   }
-  refresh(key.startsWith('filter-')?'.era-filter [aria-pressed=true]':undefined)
+  const event=key==='again'||key==='known'||key==='recall'?key:'learn'
+  refresh(key.startsWith('filter-')?'.era-filter [aria-pressed=true]':undefined,event)
  }
  return {load,action,center,resume,render:()=>'<div id="chronicle">'+content()+'</div>'}
 }

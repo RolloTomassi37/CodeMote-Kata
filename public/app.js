@@ -1,4 +1,6 @@
 import icons from './icons.js?v=4'
+import {companion} from './study-companion.js?v=1'
+import {resultEvent} from './study-cues.js?v=1'
 const $=s=>document.querySelector(s),root=$('#root'),sheet=$('#sheet')
 const icon=(s,size=20)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${icons[s]||''}</svg>`
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
@@ -48,8 +50,11 @@ async function sync(full=false){
 }
 let unsaved
 let chronicle
+let pal
+const react=(event,data)=>pal?.react(event,data)
 function auth(){
  greeting?.abort()
+ pal=null
  authEpoch++;version++;chronicle=null
  if(sheet.open)sheet.close()
  if(q&&$('#writing')&&(saving||saveTimer||draftError))unsaved={account:S?.profile.username,qid:q.id,text:$('#writing').value}
@@ -147,12 +152,14 @@ function themeControls(){
 }
 function header(){return `<header><div class="wrap top">${btn('home',logo,'brand')}${nav()}<div class="tools">${btn('find',icon('search',17)+'<span>搜索题目</span><kbd>'+(navigator.platform.includes('Mac')?'⌘ K':'Ctrl K')+'</kbd>','searchButton','搜索题目')}${themeControls()}${round('settings','settings-2','自习室设置')}</div></div></header>`}
 function foot(){return `<footer><span>${esc(S.profile.username)}　 /　 <span class="modelName">${coachLabel()}</span>　 /　 ${fmt(all().length)} 题</span><div>ARCH STUDIO　<b>${pad(q?at+1:Math.max(1,Object.keys(tabs).indexOf(page)+1))}</b> / ${q?pad(session.ids.length):pad(Object.keys(tabs).length)}</div></footer>`}
-function paint(scroll=true){
+function paint(scroll=true,event,context){
  document.body.className=page
  root.innerHTML=header()+'<main class="wrap '+page+'">'+({home,bank,review,coach,learn:()=>chronicle.render()}[page])()+foot()+'</main>'+nav(true)
  if(page==='learn')chronicle.center()
  if(page==='bank')list()
  if(page==='coach')renderChat()
+ const selected=page==='bank'&&filter.status==='fav'?'saved':page
+ react(event||(scroll?selected:null),context)
  if(scroll)window.scrollTo(0,0)
  if(scroll&&page==='learn')chronicle.resume()
 }
@@ -169,7 +176,7 @@ function deck(){
  const label=resuming?'继续上次练习':(first?.module&&first.module.length<=14&&!/未分类|其他|回忆版|综合知识/.test(first.module)?first.module:kind[k]+'专项')
  return `<section class="deck" aria-label="今日专题"><div class="sky"></div><div class="decktop"><span class="tag"><i></i>今日专题</span><div class="swipe">${round('photo','expand','查看完整封面','photoButton')}${round('prevSlide','chevron-left','上一个专题')}${round('nextSlide','chevron-right','下一个专题')}</div></div><div class="caption" aria-live="polite"><div class="overline">${kind[k]}　/　${ids.length} 题</div><h2>${esc(label)}</h2>${primary('start',resuming?'继续作答':'开始练习')}</div><div class="ticks">${ks.map((k,j)=>btn('slide:'+j,'',slide===j?'live':'',kind[k])).join('')}</div></section>`
 }
-function flip(n){slide=(n+3)%3;$('.deck').outerHTML=deck();$('.edition mark').textContent=pad(slide+1)}
+function flip(n){slide=(n+3)%3;$('.deck').outerHTML=deck();$('.edition mark').textContent=pad(slide+1);react('subject',{kind:ks[slide]})}
 function learnEntry(){
  return btn('learn',icon('history',22)+'<b>主动学习</b><span>问题时间轴 · 编年史</span><small>12 个模块 / 14 条路线</small>'+icon('arrow-right',19),'learn-entry')
 }
@@ -327,24 +334,28 @@ async function ask(message){
  const qid=chatQ, ai=S.aiEnabled, name=modelName()
  const history=ai?chat.filter(m=>m.q===qid&&m.mode==='ai').slice(-3).map(m=>({question:m.question.slice(0,1200),reply:m.text.slice(0,1600)})):[]
  const reply={q:qid,question:message,text:ai?name+' 正在思考…':'正在查看练习记录…'}
+ const stillHere=()=>chat.includes(reply)&&chatQ===qid&&(qid?!!q:page==='coach')
  chat.push({user:true,text:message,q:qid},reply);renderChat()
+ react('thinking')
  try{
   const data=await api('coach',{message,minutes:mins,qid,history,local:!ai})
   reply.mode=data.mode
   reply.label=data.mode==='ai'?name:'本地私教'
   reply.text=data.reply
  }catch(e){reply.text=e.message}
- finally{formBusy=false;renderChat()}
+ finally{formBusy=false;renderChat();if(stillHere())react(reply.mode?'reply':'unavailable')}
 }
 function dialog(title,body){
  sheet.innerHTML=`<div class="line"><h2>${esc(title)}</h2>${round('close','x','关闭')}</div>${body}`
  if(!sheet.open)sheet.showModal()
 }
 function settings(){
+ const palPref=pal?btn('studyPal',icon('messages-square')+'<span class="grow"><strong>Live2D 伴学</strong><small>仅在此设备上显示，独立于登录动画。</small></span><b>'+(pal.enabled?'关闭':'开启')+'</b>','row wide'):''
+ if(S.studyPreview)return dialog('本机伴学测试',`<p>使用本机题库和本地私教，作答记录不会同步到线上。退出后可从本机启动器再次进入。</p>${palPref}${btn('logout','退出本机测试','soft wide')}`)
  if(noahLocal)return dialog('本机演示',`${privateRow()}<p>此处作答、草稿、收藏仅保存在本机，不与线上账户同步。</p>${btn('status:blocked','待核对的资料 · '+all().filter(i=>i.blocked).length,'row wide')}${btn('logout','退出本机会话','soft wide')}`)
  dialog('自习室设置',`${profileRow()}${privateRow()}<div class="row">${icon('cloud-check')}<div><strong>已连接私人服务器</strong><small>题库、收藏、草稿和练习记录在登录后同步。答题需要网络。</small></div></div>
  <div class="row">${icon('smartphone')}<div><strong>添加到主屏幕</strong><small>iPhone 和 iPad 请在 Safari 点击分享，选择“添加到主屏幕”。Chrome 可通过地址栏安装。</small></div></div>
- ${S.profile.admin?'<div id="art-pref" hidden></div>':''}
+ ${palPref}${S.profile.admin?'<div id="art-pref" hidden></div>':''}
  <div class="line row"><strong>阅读字号</strong><div class="seg">${[16,18,20].map(n=>btn('size:'+n,n,(localStorage.archSize||'18')==n?'on':'')).join('')}</div></div>
  ${btn('status:blocked','待核对的资料 · '+all().filter(i=>i.blocked).length+icon('chevron-right',16),'row wide')}
  <p class="fine">个人学习使用。题目来自本地资料、<a href="https://github.com/AndyNull/ruankao-architect-practice/blob/main/NOTICE.md" target="_blank" rel="noopener">AndyNull</a>、<a href="https://github.com/wujiaming88/awesome-ruankao" target="_blank" rel="noopener">Awesome 软考</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>）和 <a href="https://github.com/PeterGuy326/senior-software-architect-review" target="_blank" rel="noopener">PeterGuy326</a>，经格式整理、归类和去重。回忆版与参考解析可能有误。</p>
@@ -356,7 +367,7 @@ size()
 function shuffle(arr){let l=arr.slice();for(let j=l.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[l[k],l[j]]=[l[j],l[k]]}return l}
 function begin(ids,history=false){
  if(!ids.length)return toast('当前条件下没有可练题目')
- session={ids,done:{},page,scroll:scrollY}
+ session={ids,done:{},page,scroll:scrollY,streak:0}
  return openq(0,history)
 }
 async function openq(n,history=false){
@@ -366,10 +377,13 @@ async function openq(n,history=false){
  const req=++version,id=session.ids[n]
  const question=await api('question/'+encodeURIComponent(id))
  if(req!==version)return
+ const previous=q
  q=question;at=n;started=Date.now();attemptPayload=null;attempt=session.done[id]||(history?last[id]:null);confidence=attempt?.confidence||'sure'
  answer=attempt?.answer||S.drafts[id]||'';shown=!!attempt||q.blocked
  document.body.className='practice';step=0;chatQ=q.id;slide=ks.indexOf(q.kind)
  renderQuestion();window.scrollTo(0,0)
+ const event=q.blocked?'blocked':attempt?'history':!previous?'start':previous.module!==q.module?'chapter':previous.kind!==q.kind?'subject':'next'
+ react(event,{kind:q.kind,module:q.module,count:n+1})
 }
 function guide(){
  const chapterName=chapter(q)||kind[q.kind],subjective=q.kind!=='choice'
@@ -455,6 +469,7 @@ function renderQuestion(){
  <div class="divider" role="separator" aria-label="调整私教栏宽度" aria-valuenow="${split}" aria-valuemin="28" aria-valuemax="46" aria-orientation="vertical" tabindex="0">${icon('grip-vertical',17)}</div>
  <aside class="tile">${tutoring()}</aside></div>${foot()}</main>`
  renderChat()
+ pal?.place()
 }
 function queueDraft(){
  clearTimeout(saveTimer);saveTimer=null
@@ -472,11 +487,18 @@ async function flush(){
  await pending
  if(draftError)throw Error('草稿未同步，请恢复网络后重试')
 }
+function showResult(event){
+ renderQuestion()
+ react(event,{streak:session.streak,confidence})
+ const buddy=$('.answer .study-pal')
+ if(buddy)buddy.scrollIntoView({block:'start'})
+ else $('#feedback').scrollIntoView({block:'center'})
+}
 async function submit(){
  if(attempt||q.blocked)return
  if(!answer.trim())return toast('请先'+(q.kind==='choice'?'选择一个选项':'填写作答'))
  await flush()
- if(q.kind!=='choice'&&!shown){shown=true;renderQuestion();$('#feedback').scrollIntoView({block:'center'});return}
+ if(q.kind!=='choice'&&!shown){shown=true;showResult('reference');return}
  let score=null
  if($('#score')&&$('#score').value!==''){
   if(!$('#score').checkValidity())return toast('请填写范围内的整数')
@@ -485,7 +507,9 @@ async function submit(){
  if(!attemptPayload||answer!==attemptPayload.answer||score!==attemptPayload.score||confidence!==attemptPayload.confidence)attemptPayload={id:uuid(),qid:q.id,answer,confidence,score,duration:Math.floor((Date.now()-started)/1000)}
  attempt=await api('attempt',attemptPayload)
  shown=true;delete S.drafts[q.id];session.done[q.id]=last[q.id]=attempt
- renderQuestion();$('#feedback').scrollIntoView({block:'center'})
+ const event=resultEvent(q.kind,attempt.score)
+ session.streak=event==='right'?session.streak+1:0
+ showResult(event)
 }
 async function finish(){
  await flush()
@@ -494,13 +518,14 @@ async function finish(){
  await sync()
  root.innerHTML=`<div class="welcome"><article class="glass entry"><div>${icon('circle-check',45)}</div><h1>本轮练习完成</h1><p>已作答 ${done.length} 题 · 得分率 ${percent(scored.length?Math.round(scored.reduce((sum,a)=>sum+a.score,0)*100/scored.length):null)}</p><p>${esc(S.plan.review.advice)}</p>${btn('back','返回'+tabs[session.page][1],'primary wide')}${btn('review','查看复习','soft wide')}</article></div>`
  q=null;chatQ=''
+ react('finish',{done:done.length})
 }
 async function back(){
  await flush();await sync();page=session.page;const y=session.scroll;session=q=null;chatQ='';paint();window.scrollTo(0,y)
 }
 async function loadChronicle(){
- const {createChronicle}=await import('./chronicle.js?v=3')
- chronicle??=createChronicle({api,esc,btn,icon,questions:all,practice:ids=>begin(ids),toast})
+ const {createChronicle}=await import('./chronicle.js?v=4')
+ chronicle??=createChronicle({api,esc,btn,icon,questions:all,practice:ids=>begin(ids),toast,react})
  await chronicle.load()
 }
 async function action(a,b){
@@ -532,15 +557,16 @@ async function action(a,b){
  if(a==='sheet'){sheetPage=Math.floor(at/60);return showSheet()}
  if(a==='sheetpage'){sheetPage=Number(b);return showSheet()}
  if(a==='jump'){sheet.close();return openq(Number(b))}
- if(a==='tip'){step=Number(b);document.querySelectorAll('.guide').forEach(el=>el.innerHTML=guide());return}
+ if(a==='tip'){step=Number(b);document.querySelectorAll('.guide').forEach(el=>el.innerHTML=guide());react('hint');return}
  if(a==='fold'||a==='unfold'){
   hideTutor=a==='fold';$('.workspace').classList.toggle('narrow',hideTutor)
   if(hideTutor)$('.qtools').insertAdjacentHTML('beforeend',round('unfold','panel-right-open','展开私教','fold'))
   else $('.qtools .fold')?.remove()
+  pal?.place()
   return
  }
  if(a==='hint'){
-  chatQ=q.id;sheet.className='help';$('aside').innerHTML='';sheet.innerHTML=tutoring(true);sheet.showModal();renderChat();return
+  chatQ=q.id;sheet.className='help';$('aside').innerHTML='';sheet.innerHTML=tutoring(true);sheet.showModal();renderChat();react('hint');return
  }
  if(a==='hit'||a==='seeall'||a==='browse'||a in tabs||a==='saved'||a==='status'){
   if(a==='browse'&&b===q?.kind)return
@@ -553,6 +579,7 @@ async function action(a,b){
   if(a==='saved'){a='status';b='fav'}
  }
  if(a==='settings')return settings()
+ if(a==='studyPal'){pal?.toggle();return settings()}
  if(a==='profile')return profileEditor()
  if(a==='localbudget'&&noahLocal){await api('noah-budget',{op:S.usage.paused?'resume':'pause'});return securityPanel()}
  if(a==='size'){localStorage.archSize=b;size();return settings()}
@@ -564,7 +591,7 @@ async function action(a,b){
  if(a==='pause')return updateSecurity('pause')
  if(a==='ask'){void ask(b);return}
  if(a==='figure'){sheet.className='zooming';dialog('题图','<div class="zoom"><img alt="题目配图" src="'+esc(q.figure)+'"></div>');return}
- if(a==='time'){mins=Number(b);localStorage.studyMinutes=b;await sync();return paint(false)}
+ if(a==='time'){mins=Number(b);localStorage.studyMinutes=b;await sync();return paint(false,'plan')}
  if(a==='start')return begin(focusSet())
  if(a==='plan')return begin(S.plan.tasks.flatMap(t=>t.ids))
  if(a==='task')return begin(S.plan.tasks[b].ids)
@@ -578,25 +605,26 @@ async function action(a,b){
  if(a==='select'&&!shown){answer=b;document.querySelectorAll('.option').forEach(el=>el.classList.toggle('selected',el.dataset.do==='select:'+b));clearTimeout(saveTimer);saveTimer=setTimeout(queueDraft,650);return}
  if(a==='confidence'){confidence=b;document.querySelectorAll('[data-do^="confidence:"]').forEach(e=>e.classList.toggle('self',e.dataset.do==='confidence:'+b));return}
  if(a==='submit')return submit()
- if(a==='reason'){attempt=await api('reason',{id:attempt.id,reason:b});last[q.id]=attempt;if(session.done[q.id])session.done[q.id]=attempt;renderQuestion();return toast('错因已保存')}
- if(a==='favorite'){const active=!fav(q.id);await api('favorite',{qid:q.id,active});S.favorites=active?[...S.favorites,q.id]:S.favorites.filter(id=>id!==q.id);const e=$('[data-do="favorite"]');e.outerHTML=round('favorite',active?'bookmark-check':'bookmark',active?'取消收藏':'收藏题目',active?'marked':'');return toast(active?'已收藏':'已取消收藏')}
- if(a==='redo'||a==='edit'){shown=q.blocked;attempt=attemptPayload=null;if(a==='redo'){answer='';confidence='sure';started=Date.now()}renderQuestion();return window.scrollTo(0,0)}
+ if(a==='reason'){attempt=await api('reason',{id:attempt.id,reason:b});last[q.id]=attempt;if(session.done[q.id])session.done[q.id]=attempt;renderQuestion();react('reason',{reason:b});return toast('错因已保存')}
+ if(a==='favorite'){const active=!fav(q.id);await api('favorite',{qid:q.id,active});S.favorites=active?[...S.favorites,q.id]:S.favorites.filter(id=>id!==q.id);const e=$('[data-do="favorite"]');e.outerHTML=round('favorite',active?'bookmark-check':'bookmark',active?'取消收藏':'收藏题目',active?'marked':'');if(active)react('favorite');return toast(active?'已收藏':'已取消收藏')}
+ if(a==='redo'||a==='edit'){shown=q.blocked;attempt=attemptPayload=null;if(a==='redo'){answer='';confidence='sure';started=Date.now();session.streak=0}renderQuestion();react('redo');return window.scrollTo(0,0)}
  if(a==='prev'||a==='next')return openq(at+(a==='prev'?-1:1))
  if(a==='back')return back()
  if(a==='more'){limit+=30;return page==='bank'?list():paint(false)}
- if(a==='pick'){filter.kind=b;limit=30;return paint(false)}
+ if(a==='pick'){filter.kind=b;limit=30;return paint(false,b?'subject':'bank',filter)}
  if(a==='clear'){filter={};limit=30;return paint(false)}
  if(sheet.open)sheet.close()
  limit=30;chatQ=''
  if(a in tabs){await sync();page=a;filter={};session=q=null}
  else if(a==='kind'||a==='status'){filter={[a]:b};page='bank'}
  else if(a==='weak'){let w=S.plan.weak[b];filter={kind:w.kind,module:w.module};page='bank'}
- paint()
+ paint(true,a==='kind'?'subject':a==='weak'?'chapter':undefined,filter)
 }
 sheet.addEventListener('close',()=>{
  if(sheet.open)return
  if(sheet.classList.contains('help')&&q&&$('aside')){$('aside').innerHTML=tutoring()}
  sheet.innerHTML='';sheet.className='';renderChat()
+ pal?.place()
 })
 sheet.addEventListener('click',e=>{if(e.target!==sheet)return;const r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close()})
 let dragging,swipe
@@ -619,7 +647,7 @@ async function run(fn){
  try{await fn()}catch(e){toast(e.message)}finally{busy=false}
 }
 document.addEventListener('click',e=>{let b=e.target.closest('[data-do]');if(b)run(()=>action(...b.dataset.do.split(':')))})
-document.addEventListener('change',e=>{if(e.target.matches('.filter select')){filter[e.target.name]=e.target.value;limit=30;list()}})
+document.addEventListener('change',e=>{if(e.target.matches('.filter select')){filter[e.target.name]=e.target.value;limit=30;list();if(e.target.name==='module')react(filter.module?'chapter':'bank',filter)}})
 document.addEventListener('input',e=>{
  if(e.target.id==='find')hits()
  if(e.target.id==='search'){filter.text=e.target.value;limit=30;list()}
@@ -633,6 +661,7 @@ document.addEventListener('submit',e=>{
  if(e.target.id==='login')run(()=>signIn(e.target))
 })
 document.addEventListener('keydown',e=>{
+ if($('.pal-panel[open]'))return
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&S&&!sheet.open){e.preventDefault();run(find);return}
  if(e.target.id==='find'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();$('#hits button')?.click();return}
  if(e.target.matches('.divider')&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();resize(split+(e.key==='ArrowLeft'?2:-2));return}
@@ -651,13 +680,18 @@ async function boot(){
   greeting?.abort()
   greeting=new AbortController()
   const profile=S.profile,signal=greeting.signal
-  import('./login-art.js?v=1').then(m=>m.prepare(profile,signal)).catch(()=>{})
+  pal=null
+  if(profile.admin&&S.studyArt?.length){
+   try{pal=companion({available:S.studyArt,icon,signal,due:()=>S.plan.due.length})}
+   catch{ /* Optional art must never block login or practice. */ }
+  }
+  if(!S.studyPreview)import('./login-art.js?v=1').then(m=>m.prepare(profile,signal)).catch(()=>{})
   page=noahLocal?'coach':'home'
   if(new URLSearchParams(location.search).get('learn')==='1'){
    await loadChronicle()
    page='learn'
   }
-  paint()
+  paint(true,page==='home'?'login':page)
   if(unsaved?.account!==S.profile.username)unsaved=null
   if(unsaved){
    dialog('找回未同步的草稿','<p>登录过期时还有内容未保存。请复制后核对，服务器上的草稿没有被覆盖。</p><textarea readonly></textarea>')

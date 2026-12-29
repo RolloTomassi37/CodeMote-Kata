@@ -25,7 +25,7 @@ class ApiTest(unittest.TestCase):
         self.addCleanup(td.cleanup)
         self.bank = Path(td.name) / "bank.json"
         self.db = Path(td.name) / "storage.sqlite3"
-        self.config = patch.dict(app.config, DATABASE=str(self.db), LOCAL=True,
+        self.config = patch.dict(app.config, DATABASE=str(self.db), LOCAL=True, STUDY_ART_DIR=None,
                                  TESTING=True, AUTH_KEY=Fernet.generate_key().decode(), RPM=6, DAILY=40, MONTHLY=600)
         self.config.start()
         self.addCleanup(self.config.stop)

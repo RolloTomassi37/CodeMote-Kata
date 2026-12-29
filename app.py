@@ -6,6 +6,7 @@ import gzip
 import hashlib
 import accounts
 import security
+import study_art
 import http.client
 import json
 import os
@@ -117,6 +118,7 @@ app = Flask(__name__, static_folder=None)
 app.config.update(
     DATABASE=os.getenv("ARCH_DB", str(PRIVATE / "studio.sqlite3")),
     LOGIN_ART_DIR=os.getenv("ARCH_LOGIN_ART_DIR", str(PRIVATE / "login-art")),
+    STUDY_ART_DIR=os.getenv("ARCH_STUDY_ART_DIR", str(PRIVATE / "study-art")),
     LOCAL=os.getenv("ARCH_DEV") == "1",
     MAX_CONTENT_LENGTH=192 * 1024,
     JSON_AS_ASCII=False,
@@ -172,7 +174,8 @@ def headers(response):
         response.headers["Cache-Control"] = "private, no-store"
         # Compress large catalog responses even if a reverse proxy leaves gzip disabled.
         # Do not compress authentication data or responses reflecting free-text POSTs.
-        if request.method == "GET" and response.status_code == 200 and response.is_json:
+        if (request.method == "GET" and response.status_code == 200 and response.is_json
+                and not response.direct_passthrough):
             response.vary.add("Accept-Encoding")
             if (request.accept_encodings["gzip"] > 0 and "Content-Encoding" not in response.headers
                     and (response.content_length or 0) >= 1024):
@@ -206,6 +209,20 @@ def login_art(name):
         return error("没有找到该内容", 404)
     return send_from_directory(folder, name, mimetype="video/mp4" if ext == ".mp4" else "image/jpeg",
                                conditional=True)
+
+
+@app.get("/api/study-art/<path:name>")
+def study_asset(name):
+    if g.user_id != 1:
+        return error("仅限管理员使用本机伴学", 403)
+    directory = app.config.get("STUDY_ART_DIR")
+    if not study_art.allowed(directory, name):
+        return error("没有找到该内容", 404)
+    mime = {".moc3": "application/octet-stream", ".js": "text/javascript",
+            ".jpg": "image/jpeg", ".json": "application/json", ".png": "image/png"}
+    response = send_from_directory(directory, name, mimetype=mime[Path(name).suffix])
+    response.headers["Cross-Origin-Resource-Policy"] = "same-origin"
+    return response
 
 
 @app.route("/")
@@ -296,6 +313,12 @@ def state():
     data = snapshot(minutes(request.args.get("minutes", 30)))
     if request.args.get("light") == "1":
         data.pop("questions")
+    elif g.user_id == 1:
+        skins = study_art.available(app.config.get("STUDY_ART_DIR"))
+        if skins:
+            data["studyArt"] = skins
+        if app.config.get("STUDY_PREVIEW"):
+            data["studyPreview"] = True
     cfg = configured_provider()
     data["profile"] = security.profile(g.account)
     data["usage"] = security.usage(get_db())
