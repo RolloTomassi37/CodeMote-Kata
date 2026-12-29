@@ -50,6 +50,17 @@ $env:ARCH_AUTH_KEY = .\.venv\Scripts\python.exe -c "from cryptography.fernet imp
 
 正式部署时关闭 `ARCH_DEV`，使用 HTTPS，并在服务端配置持久化的 `ARCH_DB` 和 `ARCH_AUTH_KEY`。可参考 `deploy/` 内的进程、反向代理与备份示例。可选的模型设置包括 `ARCH_AI_BASE_URL`、`ARCH_AI_MODEL` 和 `ARCH_AI_KEY`。主动提问会向配置的模型服务发送问题及相关学习上下文。请求上限由 `ARCH_RPM`、`ARCH_DAILY`、`ARCH_MONTHLY` 控制。
 
+### 同时使用 HTTPS 子目录和独立域名
+
+两个入口共用同一服务和数据库。原站使用 `/arch/`，独立域名从 `/` 打开。两个域名分别登录，使用同一账号和已绑定的验证器。PWA 从各自的入口安装，清单、图标和 Service Worker 都使用相对路径。原来的图标可继续使用。
+
+1. 在源站 Nginx 的 `http` 中先加载 [入口映射](deploy/arch-studio-map.conf)，再在原站 HTTPS 的 `server` 中加载 [题库路由](deploy/arch-studio.conf)。这两个文件需要一起更新。仅使用原站时保留默认映射即可。
+2. 新入口应由自己控制的固定出口代理提供，整个域名专用于题库。代理将 `/` 转发到原站 HTTPS 的 `/arch/`，校验上游证书，使用原站的 Host 和端口。透传浏览器的 Origin、Cookie、Set-Cookie 和账号请求头，关闭接口缓存。
+3. 在源站映射文件中启用示例行，替换为实际的代理出口 IP、回源 Host（含非默认端口）与新入口主机名。源站需能通过 `$remote_addr` 识别专用代理。不要使用共享出口、请求自报的转发头或通配域名。出口 IP 或回源 Host 变更时需同步更新映射。
+4. 备份现有配置，通过 `nginx -t` 后平滑重载。原站登录凭据的路径保持为 `/arch/`，新入口使用 `/`。保留来源检查和两步验证。回退时恢复原路由和原映射，再检查并重载。无需迁移数据库。
+
+在已安装 Nginx 与项目依赖的 Linux 上运行 `python tests/nginx_entries.py`，可用临时数据库和仅监听本机的代理测试双入口、来源检查、动态码、草稿同步和退出。
+
 ## 资源
 
 公开版使用随附的湖景示例封面。图标授权见 [Lucide 许可](public/LUCIDE-LICENSE.txt)，Inter 字体许可见 [双主题样式表](public/stylekit-themes.css) 开头。可选题源包括 [AndyNull](https://github.com/AndyNull/ruankao-architect-practice/blob/main/NOTICE.md)、[PeterGuy326](https://github.com/PeterGuy326/senior-software-architect-review) 和 [wujiaming88](https://github.com/wujiaming88/awesome-ruankao)。
