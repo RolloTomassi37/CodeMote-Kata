@@ -1,30 +1,36 @@
 import {portraitOptions} from './portrait-motion.mjs?v=8.3'
 
 // The app replaces whole views. Keep one canvas across questions and the mobile dialog.
-let engine, player, loading, active, resetPose
+let player, loading, active, resetPose
 let visible=false
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
 const paused=()=>localStorage.readerMotion ? localStorage.readerMotion==='off' : motion.matches
 const mediaURL=name=>new URL('./api/reader/'+name,import.meta.url).href
 
-function loadEngine(){
- if(!engine)engine=new Promise((resolve,reject)=>{
-  const script=document.createElement('script')
+function loadEngine(frame){
+ // The Cubism 2 bundle installs its own global PIXI. Isolate it from the study player's Cubism 4.
+ frame.hidden=true
+ document.body.append(frame)
+ const runtime=frame.contentWindow
+ return new Promise((resolve,reject)=>{
+  const script=runtime.document.createElement('script')
   script.src=mediaURL('engine.js')
-  script.onload=()=>resolve(window.ReadingCompanion)
-  script.onerror=()=>{engine=null;script.remove();reject(Error('伴读组件加载失败'))}
-  document.head.append(script)
+  script.onload=()=>resolve(runtime.ReadingCompanion)
+  script.onerror=()=>reject(Error('伴读组件加载失败'))
+  runtime.document.head.append(script)
  })
- return engine
 }
 
 async function createPlayer(){
  const canvas=document.createElement('canvas')
+ const frame=document.createElement('iframe')
  try{
-  const reader=await loadEngine()
+  const reader=await loadEngine(frame)
   const model=await reader.mount({canvas,...portraitOptions})
-  return {node:canvas,model,play:()=>model.play(),pause:()=>model.pause(),destroy:()=>model.destroy()}
+  return {node:canvas,model,play:()=>model.play(),pause:()=>model.pause(),
+   destroy(){try{model.destroy()}finally{frame.remove()}}}
  }catch{
+  frame.remove()
   // The fallback is rendered from the same forward-facing clip.
   const video=document.createElement('video')
   video.muted=video.loop=video.playsInline=true

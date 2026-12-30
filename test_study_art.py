@@ -73,20 +73,26 @@ class StudyArtTests(unittest.TestCase):
         self.assertEqual(self.client.get("/api/study-art/tide/model.moc3").status_code, 404)
         self.assertEqual(self.client.get("/api/state").status_code, 200)
 
-    def test_legacy_reader_is_private_and_exclusive(self):
+    def test_private_tutor_reader_coexists_with_owner_skins(self):
         with self.client.get("/portrait-motion.mjs") as script:
             self.assertEqual(script.mimetype, "text/javascript")
         folder = self.path / "reader"
         folder.mkdir()
         app.config["READER_DIR"] = folder
-        for name in ("engine.js", "model.moc", "texture_03.png", "reader.webm", "other.js"):
+        for name in ("engine.js", "model.moc", "texture_00.png", "texture_01.png",
+                     "texture_02.png", "texture_03.png", "reader.webm", "other.js"):
             (folder / name).write_bytes(b"sample")
         path = "/api/reader/"
         self.assertEqual(self.client.get(path + "engine.js").status_code, 401)
         other = self.activate()[0]
         self.login()
-        self.assertNotIn("studyReader", self.client.get("/api/state").json)
-        self.assertTrue(other.get("/api/state").json["studyReader"])
+        owner = self.client.get("/api/state").json
+        self.assertTrue(owner["studyReader"])
+        self.assertEqual(owner["studyArt"], list(study_art.SKINS))
+        self.assertNotIn("studyReader", self.client.get("/api/state?light=1").json)
+        member = other.get("/api/state").json
+        self.assertTrue(member["studyReader"])
+        self.assertNotIn("studyArt", member)
         for name, mime in (("engine.js", "text/javascript"), ("model.moc", "application/octet-stream"),
                            ("texture_03.png", "image/png"), ("reader.webm", "video/webm")):
             with other.get(path + name) as response:
@@ -96,5 +102,13 @@ class StudyArtTests(unittest.TestCase):
         for name in ("other.js", "texture_04.png", "../bank.json", "unknown/model.moc"):
             self.assertEqual(self.client.get(path + name).status_code, 404)
         self.assertEqual(self.client.get("/private/reader/engine.js").status_code, 404)
+        (folder / "reader.webm").unlink()
+        self.assertTrue(self.client.get("/api/state").json["studyReader"])
+        (folder / "texture_02.png").unlink()
+        fallback = self.client.get("/api/state").json
+        self.assertNotIn("studyReader", fallback)
+        self.assertEqual(fallback["studyArt"], list(study_art.SKINS))
+        (folder / "reader.webm").write_bytes(b"video")
+        self.assertTrue(self.client.get("/api/state").json["studyReader"])
         self.post("logout")
         self.assertEqual(self.client.get(path + "engine.js").status_code, 401)

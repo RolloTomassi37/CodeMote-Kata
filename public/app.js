@@ -1,5 +1,5 @@
 import icons from './icons.js?v=4'
-import {companion} from './study-companion.js?v=2'
+import {companion} from './study-companion.js?v=3'
 import {tutorName} from './tutor-name.js?v=1'
 import {resultEvent} from './study-cues.js?v=1'
 const $=s=>document.querySelector(s),root=$('#root'),sheet=$('#sheet')
@@ -234,7 +234,7 @@ function noahLink(current){
  return '<div class="line row"><a class="primary" style="display:inline-flex;align-items:center;text-decoration:none" href="'+url+'" target="_blank" rel="noopener noreferrer">'+icon('sparkles',18)+(current?' 用 2006 辅导本题':' 2006 · Live2D 真题陪练')+'</a><small>本机体验 · 进度单独保存</small></div>'
 }
 function readerPanel(){
- if(!S.studyReader||pal)return ''
+ if(!S.studyReader)return ''
  const practice=!!q
  let note=S.plan.headline
  if(practice){
@@ -728,7 +728,7 @@ async function boot(){
   const profile=S.profile,signal=greeting.signal
   pal=null
   if(S.studyReader){
-   const reader=await import('./study-reader.js?v=8.3').catch(()=>null)
+   const reader=await import('./study-reader.js?v=14').catch(()=>null)
    if(signal.aborted)return
    if(reader)readerCue=reader.readerCue
    else S.studyReader=false

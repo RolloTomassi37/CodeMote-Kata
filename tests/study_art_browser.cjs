@@ -11,7 +11,7 @@ const groups={
   finish:'complete',home:'home',idle:'Idle'
 }
 
-async function fallback(browser,mode){
+async function fallback(browser,mode,hasReader){
   const page=await browser.newPage({viewport:{width:430,height:932},isMobile:true,hasTouch:true,
     reducedMotion:mode==='paused'?'reduce':'no-preference'})
   const requests=[],errors=[]
@@ -35,6 +35,14 @@ async function fallback(browser,mode){
       await page.locator('[data-pal=expand]').click()
       await page.locator('[data-pal=pause]').click()
       await page.waitForSelector('.pal-face canvas[data-motion]')
+      await page.locator('[data-pal=close]').click()
+      if(hasReader){
+        await page.route('**/api/reader/engine.js',route=>route.abort())
+        await page.locator('[data-do=hint]:visible').first().click()
+        await page.waitForSelector('#sheet study-reader[data-state=loop] video')
+        await page.waitForFunction(()=>document.querySelector('#sheet video')?.currentTime>0)
+        assert.equal(await page.locator('#sheet .study-pal').count(),0)
+      }
     }
     assert.deepEqual(errors,[])
     console.log('static fallback and practice passed:',mode)
@@ -67,10 +75,12 @@ async function run(){
     }
     const fits=async()=>{
       const overflow=await pg.evaluate(()=>document.documentElement.scrollWidth>innerWidth||
-        Array.from(document.querySelectorAll('.pal-strip,.pal-panel,.pal-tools')).some(e=>e.scrollWidth>e.clientWidth+2))
+        Array.from(document.querySelectorAll('.pal-strip,.pal-panel,.pal-tools,study-reader,.reader-info')).some(e=>e.scrollWidth>e.clientWidth+2))
       assert.ok(!overflow,'horizontal overflow')
     }
+    const initial=pg.waitForResponse(r=>r.url().includes('/api/state?'))
     await pg.goto(launcher)
+    const hasReader=!!(await (await initial).json()).studyReader
     await cue('login','login')
     await snap('home')
     assert.equal(new URL(pg.url()).origin,'http://127.0.0.1:18753')
@@ -127,9 +137,18 @@ async function run(){
     if(await pg.locator('[data-do=favorite].marked').count()===0)await act('favorite')
     await cue('favorite','mail')
     await act('hint')
-    await cue('hint','main_1')
+    if(hasReader){
+      await pg.waitForSelector('#sheet study-reader[data-state=live] canvas')
+      assert.equal(await pg.locator('#sheet .study-pal').count(),0)
+      await tap('#sheet .reader-portrait')
+      assert.match(await pg.locator('#sheet .reader-note').textContent(),/第 2 步/)
+    }else await cue('hint','main_1')
     await tap('#sheet .chips [data-do^="ask:"]')
-    await cue('reply','mail')
+    await pg.waitForSelector('#sheet #chat .reply small')
+    if(hasReader){
+      assert.match(await pg.locator('#sheet .reader-note').textContent(),/回复写好了/)
+      assert.equal(await pg.locator('#sheet .study-pal').count(),0)
+    }else await cue('reply','mail')
     await snap('reply')
     await tap('#sheet [data-do=close]')
     await act('select:'+Object.keys(q.options).find(k=>k!==q.answer))
@@ -191,16 +210,38 @@ async function run(){
     await act('next')
     await cue('finish','complete')
     await act('back')
+    await pg.waitForSelector('main.review')
     await act('coach')
-    await cue('coach','main_2')
-    assert.equal(await pg.locator('.pal-name strong').textContent(),'ツナコ')
+    if(hasReader){
+      await pg.waitForSelector('.reader-coach study-reader[data-state=live] canvas')
+      assert.equal(await pg.locator('.study-pal').count(),0)
+      assert.equal(await pg.locator('.reader-heading strong').textContent(),'ツナコ')
+      const portrait=pg.locator('.reader-portrait')
+      const before=await portrait.screenshot()
+      await pg.waitForTimeout(515)
+      assert(!before.equals(await portrait.screenshot()),'tutor is not moving')
+      await tap('.reader-play')
+      assert.equal(await pg.locator('.reader-play').textContent(),'播放')
+      await tap('.reader-play')
+      await tap('.reader-fold')
+      assert.equal(await portrait.isVisible(),false)
+      await tap('.reader-fold')
+      await tap('.reader-coach .chips button')
+      await pg.waitForSelector('.reader-coach #chat .reply small')
+      assert.equal(await pg.locator('.study-pal').count(),0)
+      console.log('lantern portrait, phone dialog, tips, reply, pause and folding passed')
+    }else{
+      await cue('coach','main_2')
+      assert.equal(await pg.locator('.pal-name strong').textContent(),'ツナコ')
+      assert.equal(await pg.locator('study-reader').count(),0)
+    }
     assert.match(await pg.locator('.modelName').first().textContent(),/^ツナコ/)
-    assert.equal(await pg.locator('study-reader').count(),0)
     await act('theme:atom')
     for(const width of [320,375,430,834,1024,1440]){
       await pg.setViewportSize({width,height:width>950?1000:900})
       await fits()
       await snap('coach-'+width)
+      if(hasReader)continue
       await pal('expand')
       await fits()
       await pal('close')
@@ -211,6 +252,11 @@ async function run(){
     await act('pick:choice')
     await act('inorder')
     await cue('start','mission')
+    if(hasReader){
+      await pg.waitForSelector('aside study-reader[data-state=live] canvas')
+      assert.equal(await pg.locator('aside .study-pal').count(),0)
+      assert.equal(await pg.locator('.paper .pal-face canvas').count(),1)
+    }
     await pg.waitForTimeout(550)
     await snap('desktop')
     await act('settings')
@@ -222,17 +268,17 @@ async function run(){
     await act('settings')
     await act('logout')
     await pg.waitForSelector('#login')
-    assert.equal(await pg.locator('.pal-face, .study-pal').count(),0)
+    assert.equal(await pg.locator('.pal-face, .study-pal, study-reader, iframe').count(),0)
     const cached=await pg.evaluate(async()=> {
       const names=await caches.keys()
       const items=await Promise.all(names.map(async key=>(await(await caches.open(key)).keys()).map(r=>r.url)))
-      return [names.includes('arch-shell-13'),items.flat().some(url=>url.includes('/api/'))]
+      return [names.includes('arch-shell-14'),items.flat().some(url=>url.includes('/api/'))]
     })
     assert.deepEqual(cached,[true,false])
     console.log('case, chronicle, navigation, width checks, logout and PWA passed')
     assert.deepEqual(errors,[])
-    await fallback(browser,'paused')
-    await fallback(browser,'fallback')
+    await fallback(browser,'paused',hasReader)
+    await fallback(browser,'fallback',hasReader)
   }catch(e){
     console.error('Errors:',errors.slice(0,4))
     const page=browser.contexts()[0]?.pages()[0]

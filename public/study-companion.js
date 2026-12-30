@@ -80,9 +80,12 @@ export function companion({available,icon,signal,due}){
   // Keep the same canvas when the app replaces a question or opens its tutor sheet.
   function place(){
     if(!enabled||signal.aborted||panel.open)return
-    const sheet=document.querySelector('#sheet.help[open] .tutor')
+    // The lantern portrait owns the chat. Keep the selected skin on the exercise.
+    const reader=document.querySelector('study-reader')
+    if(reader?.closest('.reader-coach'))return bar.remove()
+    const sheet=!reader&&document.querySelector('#sheet.help[open] .tutor')
     const target=sheet||document.querySelector('.era-result')||document.querySelector('.era-body, .era-end, .welcome .entry')
-    const inChat=chat&&(sheet?.querySelector('#chat')||document.querySelector('.workspace:not(.narrow) aside .follow, .duo .modelLine'))
+    const inChat=!reader&&chat&&(sheet?.querySelector('#chat')||document.querySelector('.workspace:not(.narrow) aside .follow, .duo .modelLine'))
     const atTop=['history','blocked','favorite'].includes(current.event)
     const anchor=!atTop&&document.querySelector('#feedback')
     const after=document.querySelector('main .cover, main .heading, .era-head, .paper .meta')

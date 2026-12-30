@@ -190,11 +190,23 @@ def headers(response):
     return response
 
 
-# Existing reader for signed-in learners without an interactive model bundle.
+# The tutor portrait is available to signed-in learners independently of study skins.
 READER_FILES = {
     "engine.js": "text/javascript", "model.moc": "application/octet-stream",
     "reader.webm": "video/webm", **{f"texture_0{i}.png": "image/png" for i in range(4)},
 }
+
+
+def reader_available(folder):
+    if not folder or folder.is_symlink():
+        return False
+
+    def installed(name):
+        path = folder / name
+        return not path.is_symlink() and path.is_file()
+
+    return (all(installed(name) for name in READER_FILES if name != "reader.webm")
+            or installed("reader.webm"))
 
 
 @app.get("/api/reader/<name>")
@@ -336,9 +348,7 @@ def state():
             data["studyArt"] = skins
         if app.config.get("STUDY_PREVIEW"):
             data["studyPreview"] = True
-    reader = app.config.get("READER_DIR")
-    if ("questions" in data and not data.get("studyArt") and reader and
-            not reader.is_symlink() and (reader / "engine.js").is_file()):
+    if "questions" in data and reader_available(app.config.get("READER_DIR")):
         data["studyReader"] = True
     cfg = configured_provider()
     data["profile"] = security.profile(g.account)

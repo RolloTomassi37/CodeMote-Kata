@@ -1,6 +1,8 @@
 # ツナコ · Live2D 伴学
 
-正式版在管理员完成登录后提供实时伴学。三款外观共用「ツナコ」这一显示名。私教使用的模型仍由服务端配置决定。其他账号在服务器已安装原伴读素材时继续使用原组件。手机主屏幕应用若还显示旧页面，请完全关闭并重新打开。无需清理缓存或重新绑定验证器。
+「学习私教」、桌面端「本题私教」和手机私教弹窗使用原提灯角色的半身像。点击头像可换建议或切换解题提示，点「收起」后可以用「展开伴读」恢复。暂停和收起的偏好保存在当前设备上。三款可选伴学外观继续用于管理员的首页、题库、答题反馈等场景。它们与私教都显示为「ツナコ」，问答服务仍由服务端配置决定。
+
+登录后，私教形象从 `private/reader/` 加载，需要 `engine.js`、`model.moc` 和 `texture_00.png` 至 `texture_03.png`。原版 `reader.webm` 可在实时模型加载失败时播放。旧组件的 Cubism 2 运行库使用独立窗口环境，避免覆盖伴学栏的 Pixi 和 Cubism 4。若未安装伴读素材，私教仍可用，已安装的伴学栏会继续处理私教事件。手机主屏幕应用若还显示旧页面，请完全关闭并重新打开。无需清理缓存或重新绑定验证器。
 
 发布时保留非公开的 `private/reader/`、`private/login-art/`、`private/study-art/`，仅让服务进程具备读取权限。站点使用自有云海封面时，继续保留服务器的 `public/sky.jpg`，确保部署副本的 `index.html`、`style.css` 与 `sw.js` 都指向这张图。仓库默认封面为 `lake.webp`。不上传个人数据库、真实题目、私有素材或运行库到 Git。
 
@@ -45,7 +47,7 @@ python -B -X utf8 -m unittest discover -q
 node --test tests/study_cues.test.cjs tests/chronicle.test.cjs tests/companion.test.cjs
 ```
 
-集成测试需要 Chrome、完整的本机题库副本和三款皮肤。在单独的终端运行 `python -B -X utf8 tools/study_preview.py --check`，测试独立使用 `private/study-check/` 与端口 18753。再在项目根目录执行下列命令。
+集成测试需要 Chrome、完整的本机题库副本和三款皮肤。备齐上述伴读模型和备用视频后，还会测试私教头像、手机弹窗、切换提示、收起、播放及视频回退。在单独的终端运行 `python -B -X utf8 tools/study_preview.py --check`，测试独立使用 `private/study-check/` 与端口 18753。再在项目根目录执行下列命令。
 
 ```powershell
 npm install --prefix private --ignore-scripts --legacy-peer-deps playwright-core@1.56.1
